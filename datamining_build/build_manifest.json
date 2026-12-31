@@ -1,0 +1,53 @@
+{
+  "output": "/Coze/Drive/编程专家/数据挖掘_复习网站.html",
+  "bytes": 259031,
+  "counts": {
+    "knowledge": 44,
+    "questions": 65,
+    "by_type": {
+      "选择题": 14,
+      "判断题": 7,
+      "填空题": 6,
+      "简答题": 15,
+      "计算题": 23
+    }
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "数据挖掘基础概念",
+      "knowledge": 4,
+      "questions": 8
+    },
+    {
+      "id": "c2",
+      "title": "数据预处理",
+      "knowledge": 11,
+      "questions": 14
+    },
+    {
+      "id": "c3",
+      "title": "分类",
+      "knowledge": 11,
+      "questions": 15
+    },
+    {
+      "id": "c4",
+      "title": "聚类",
+      "knowledge": 6,
+      "questions": 9
+    },
+    {
+      "id": "c5",
+      "title": "关联分析",
+      "knowledge": 5,
+      "questions": 9
+    },
+    {
+      "id": "c6",
+      "title": "离群点检测",
+      "knowledge": 7,
+      "questions": 10
+    }
+  ]
+}

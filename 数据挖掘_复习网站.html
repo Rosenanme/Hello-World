@@ -1,0 +1,2511 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="数据挖掘期末复习：六章知识点、例题、章节练习、错题重做与本地进度保存。">
+  <title>数据挖掘 · 期末复习网站</title>
+  <style>:root {
+  --bg: #f4f1e8;
+  --surface: #fffdf8;
+  --surface-raised: #ffffff;
+  --surface-soft: #edf3f0;
+  --surface-warm: #fff5e3;
+  --ink: #182522;
+  --muted: #586661;
+  --faint: #616e69;
+  --line: #d7d5ca;
+  --line-strong: #b9c2bc;
+  --accent: #0b625a;
+  --accent-dark: #084942;
+  --accent-soft: #e1efeb;
+  --accent-ink: #ffffff;
+  --amber: #8d5208;
+  --amber-soft: #fff1d6;
+  --danger: #9d2d27;
+  --danger-soft: #fbe9e6;
+  --success: #17653a;
+  --success-soft: #e5f2e9;
+  --focus: #a96200;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --reading: 76ch;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow: 0 10px 30px rgba(31, 45, 40, 0.06);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.68;
+  -webkit-text-size-adjust: 100%;
+}
+button, input, select { font: inherit; }
+button, a, input, select, summary { -webkit-tap-highlight-color: transparent; }
+a { color: var(--accent-dark); text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+button { cursor: pointer; }
+img, svg { max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+::selection { background: #f2d49b; color: var(--ink); }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -80px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--focus);
+  border-radius: var(--radius-sm);
+}
+.skip-link:focus { top: 12px; }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(244, 241, 232, 0.97);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+.header-inner {
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  padding: 14px clamp(16px, 3vw, 36px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand:hover { color: var(--ink); }
+.brand-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.16);
+}
+.brand-text { min-width: 0; }
+.brand-title { display: block; margin: 0; font-size: 1.12rem; font-weight: 800; line-height: 1.25; }
+.brand-subtitle {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.top-nav { display: flex; align-items: center; gap: 4px; }
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.nav-link:hover { background: var(--surface-soft); color: var(--accent-dark); }
+.nav-link[aria-current="page"] { background: var(--accent-soft); color: var(--accent-dark); }
+.count-bubble {
+  display: inline-grid;
+  place-items: center;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+}
+.count-bubble[data-count="0"] { background: #e8e8e2; color: var(--muted); }
+
+.shell {
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  padding: 30px clamp(16px, 3vw, 36px) 56px;
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(26px, 4vw, 54px);
+}
+.sidebar {
+  position: sticky;
+  top: 91px;
+  min-width: 0;
+  padding-top: 6px;
+}
+.side-label {
+  margin: 0 0 10px 12px;
+  color: var(--faint);
+  font-size: 0.74rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+.side-nav { display: grid; gap: 5px; }
+.side-link {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 8px 11px;
+  border-left: 3px solid transparent;
+  border-radius: 0 8px 8px 0;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+.side-link:hover { background: rgba(255, 253, 248, 0.75); color: var(--ink); }
+.side-link[aria-current="page"] {
+  border-left-color: var(--accent);
+  background: var(--surface);
+  color: var(--accent-dark);
+  font-weight: 750;
+  box-shadow: var(--shadow);
+}
+.side-index { font-family: var(--font-mono); font-size: 0.75rem; color: var(--faint); }
+.side-mini {
+  grid-column: 2;
+  height: 3px;
+  margin-top: -3px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.side-mini span { display: block; height: 100%; background: var(--accent); }
+.side-tools { margin-top: 22px; padding: 16px 12px; border-top: 1px solid var(--line); }
+.side-tools p { margin: 0 0 10px; color: var(--muted); font-size: 0.8rem; }
+.text-link { font-size: 0.86rem; font-weight: 650; }
+.main { min-width: 0; }
+.page { animation: page-in 180ms ease-out; }
+@keyframes page-in { from { opacity: 0.5; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+.page-head { margin-bottom: 24px; }
+.breadcrumb { margin-bottom: 16px; color: var(--muted); font-size: 0.84rem; }
+.breadcrumb a { text-decoration: none; }
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+.page-title {
+  margin: 0;
+  font-size: clamp(1.85rem, 4vw, 2.8rem);
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+}
+.page-lede {
+  max-width: 72ch;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 650;
+  line-height: 1.55;
+  white-space: nowrap;
+}
+.tag--focus { border-color: #e4c184; background: var(--amber-soft); color: var(--amber); }
+.tag--chapter { border-color: #bfd5ce; background: var(--accent-soft); color: var(--accent-dark); }
+.tag--wrong { border-color: #e6b6b0; background: var(--danger-soft); color: var(--danger); }
+.tag--done { border-color: #b8d7c3; background: var(--success-soft); color: var(--success); }
+
+.progress-panel {
+  margin: 22px 0 28px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.progress-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px 28px;
+}
+.metric-label { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.82rem; }
+.metric-value { color: var(--ink); font-weight: 750; font-variant-numeric: tabular-nums; }
+.meter {
+  height: 8px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e6e4db;
+}
+.meter > span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.meter--amber > span { background: var(--amber); }
+.meter--success > span { background: var(--success); }
+.meter-text { margin-top: 6px; color: var(--faint); font-size: 0.76rem; font-variant-numeric: tabular-nums; }
+.stage-note {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.stage-note strong { color: var(--ink); }
+
+.wrong-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0 0 26px;
+  padding: 16px 20px;
+  border: 1px solid #e3c3bd;
+  border-left: 5px solid var(--danger);
+  border-radius: var(--radius-md);
+  background: var(--danger-soft);
+}
+.wrong-banner h2 { margin: 0; font-size: 1rem; }
+.wrong-banner p { margin: 3px 0 0; color: #6f4642; font-size: 0.85rem; }
+.wrong-banner .btn { flex: 0 0 auto; }
+
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 32px 0 15px;
+}
+.section-head h2 { margin: 0; font-size: 1.35rem; line-height: 1.3; letter-spacing: -0.02em; }
+.section-head p { margin: 4px 0 0; color: var(--muted); font-size: 0.85rem; }
+.section-head .text-link { flex: 0 0 auto; }
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  gap: 15px;
+}
+.chapter-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 160ms ease-out, border-color 160ms ease-out, box-shadow 160ms ease-out;
+}
+.chapter-card:hover {
+  transform: translateY(-2px);
+  border-color: #9fbdb4;
+  box-shadow: var(--shadow);
+  color: var(--ink);
+}
+.chapter-card:focus-visible { transform: translateY(-2px); }
+.chapter-top { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.chapter-number {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+.chapter-card h3 { margin: 10px 0 7px; font-size: 1.16rem; line-height: 1.35; }
+.chapter-card p { margin: 0 0 16px; color: var(--muted); font-size: 0.86rem; }
+.chapter-card .meta-row { margin: 0 0 15px; }
+.chapter-card-stats { margin-top: auto; }
+.chapter-stat-line { display: flex; justify-content: space-between; gap: 10px; font-size: 0.78rem; color: var(--muted); }
+.chapter-stat-line strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.chapter-card .meter { height: 5px; margin-top: 6px; }
+.chapter-wrong { margin-top: 10px; color: var(--danger); font-size: 0.76rem; font-weight: 650; }
+
+.focus-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr); gap: 16px; }
+.focus-panel { padding: 20px; border-radius: var(--radius-md); background: var(--accent-dark); color: #f7fbf9; }
+.focus-panel h2 { margin: 0 0 10px; font-size: 1.12rem; }
+.focus-panel ul { margin: 0; padding-left: 1.2em; }
+.focus-panel li { margin: 7px 0; color: #dcebe6; font-size: 0.88rem; }
+.focus-panel strong { color: #fff; }
+.exam-mini { padding: 20px; border: 1px solid #e2c58f; border-radius: var(--radius-md); background: var(--amber-soft); }
+.exam-mini h2 { margin: 0 0 9px; font-size: 1.05rem; color: #593707; }
+.exam-mini p { margin: 0 0 12px; color: #705126; font-size: 0.87rem; }
+
+.chapter-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+.tool-btn {
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+.tool-btn:hover { background: var(--surface); color: var(--accent-dark); }
+
+.knowledge-list { display: grid; gap: 18px; }
+.knowledge-card {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.knowledge-card.is-mastered { border-color: #b8d2c8; }
+.knowledge-index {
+  display: grid;
+  place-items: center;
+  align-self: start;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--surface-soft);
+  color: var(--accent-dark);
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  font-weight: 800;
+}
+.knowledge-card.is-mastered .knowledge-index { background: var(--accent); color: #fff; }
+.knowledge-body { min-width: 0; }
+.knowledge-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
+.knowledge-head h3 { margin: 0; font-size: 1.16rem; line-height: 1.4; }
+.content-block { max-width: var(--reading); margin: 10px 0; color: #34413d; }
+.content-block p { margin: 0; }
+.content-block ul, .content-block ol { margin: 6px 0; padding-left: 1.45em; }
+.content-block li { margin: 5px 0; }
+.formula-box {
+  max-width: 100%;
+  margin: 12px 0;
+  padding: 12px 15px;
+  overflow-x: auto;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--surface-soft);
+  color: #123f39;
+  font-family: var(--font-mono);
+  font-size: 0.91rem;
+  line-height: 1.75;
+  overflow-wrap: normal;
+  white-space: normal;
+}
+.formula-caption { display: block; margin-top: 6px; color: var(--muted); font-family: var(--font-body); font-size: 0.82rem; }
+.note-box {
+  margin: 12px 0;
+  padding: 11px 14px;
+  border: 1px solid #e4cfaa;
+  border-radius: var(--radius-sm);
+  background: var(--amber-soft);
+  color: #644519;
+  font-size: 0.88rem;
+}
+.table-wrap { max-width: 100%; margin: 14px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+table { width: 100%; border-collapse: collapse; font-size: 0.87rem; background: var(--surface); }
+caption { padding: 10px 12px; text-align: left; color: var(--muted); font-weight: 650; }
+th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { background: #efeee7; color: #37443f; font-weight: 750; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td { font-variant-numeric: tabular-nums; }
+
+.example {
+  margin: 18px 0 4px;
+  padding: 16px 18px;
+  border: 1px solid #e2d7c1;
+  border-radius: var(--radius-sm);
+  background: #fbf7ee;
+}
+.example-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 8px;
+  color: #6d4a16;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.example-question { margin: 0 0 10px; color: var(--ink); font-weight: 600; }
+.example details, .answer-details { margin-top: 10px; }
+summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--accent-dark);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.steps { margin: 8px 0 12px; padding-left: 1.4em; color: #37443f; font-size: 0.9rem; }
+.steps li { margin: 7px 0; }
+.answer-box {
+  margin-top: 10px;
+  padding: 10px 13px;
+  border-left: 3px solid var(--success);
+  background: var(--success-soft);
+  color: #184c30;
+  font-size: 0.9rem;
+}
+.caution-box {
+  margin-top: 10px;
+  padding: 10px 13px;
+  border-left: 3px solid var(--amber);
+  background: var(--amber-soft);
+  color: #644519;
+  font-size: 0.84rem;
+}
+.mastery-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 650;
+  user-select: none;
+}
+.mastery-toggle:hover { border-color: #9fbdb4; }
+.mastery-toggle input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.mastery-toggle:has(input:checked) { background: var(--success-soft); border-color: #b8d7c3; color: var(--success); }
+
+.practice-section { margin-top: 42px; scroll-margin-top: 90px; }
+.filter-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: #efede5;
+}
+.field { min-width: 0; }
+.field label { display: block; margin: 0 0 5px; color: var(--muted); font-size: 0.74rem; font-weight: 700; }
+.field select, .field input[type="search"], .fill-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.field input::placeholder { color: #7a8581; }
+.search-field { grid-column: span 2; }
+.filter-result { margin: 0 0 12px; color: var(--muted); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+.question-list { display: grid; gap: 15px; }
+.question-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.question-card.is-wrong { border-left: 4px solid var(--danger); }
+.question-card.is-correct { border-left: 4px solid var(--success); }
+.question-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 10px; }
+.q-number { margin-right: 3px; color: var(--faint); font-family: var(--font-mono); font-size: 0.78rem; }
+.q-stem { margin: 0 0 14px; color: var(--ink); font-weight: 620; line-height: 1.7; overflow-wrap: anywhere; white-space: pre-wrap; }
+.options { display: grid; gap: 8px; margin: 12px 0; padding: 0; border: 0; }
+.options legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffefb;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.option:hover { border-color: #9fbdb4; background: #f7fbf9; }
+.option input { flex: 0 0 18px; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--accent); }
+.option:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.option:has(input:disabled) { cursor: default; }
+.fill-wrap { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+.fill-wrap .fill-input { flex: 1 1 240px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 9px 15px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.86rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+.btn:hover { background: var(--accent-dark); color: #fff; }
+.btn--secondary { background: var(--surface); color: var(--accent-dark); border-color: var(--line-strong); }
+.btn--secondary:hover { background: var(--surface-soft); color: var(--accent-dark); }
+.btn--ghost { min-height: 36px; padding: 6px 10px; background: transparent; color: var(--muted); border-color: transparent; }
+.btn--ghost:hover { background: var(--surface-soft); color: var(--accent-dark); }
+.btn--danger-ghost { color: var(--danger); }
+.btn--small { min-height: 36px; padding: 6px 11px; font-size: 0.8rem; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.feedback {
+  margin-top: 13px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+}
+.feedback h4 { margin: 0 0 5px; font-size: 0.93rem; }
+.feedback p { margin: 4px 0; }
+.feedback--correct { background: var(--success-soft); color: #174d30; }
+.feedback--wrong { background: var(--danger-soft); color: #71322d; }
+.reference-box { margin-top: 12px; padding: 13px 15px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #f8f7f1; }
+.reference-box h4 { margin: 0 0 6px; font-size: 0.9rem; }
+.reference-box p { margin: 5px 0; }
+.subjective-actions { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.subjective-actions > p { margin: 0 0 8px; color: var(--muted); font-size: 0.82rem; }
+.question-mastered-note { color: var(--success); font-size: 0.8rem; font-weight: 700; }
+.empty-state {
+  padding: 34px 22px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  background: rgba(255, 253, 248, 0.65);
+  text-align: center;
+}
+.empty-state h3 { margin: 0 0 7px; font-size: 1.05rem; }
+.empty-state p { max-width: 54ch; margin: 0 auto 14px; color: var(--muted); font-size: 0.88rem; }
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); }
+.pager a { max-width: 48%; text-decoration: none; }
+.pager span { display: block; color: var(--faint); font-size: 0.74rem; }
+.pager strong { display: block; font-size: 0.88rem; }
+
+.exam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.info-panel { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+.info-panel h2 { margin: 0 0 12px; font-size: 1.1rem; }
+.info-panel ul, .info-panel ol { margin: 0; padding-left: 1.35em; }
+.info-panel li { margin: 8px 0; color: #37443f; font-size: 0.9rem; }
+.info-panel--wide { grid-column: 1 / -1; }
+.formula-groups { display: grid; gap: 18px; }
+.formula-group h3 { margin: 0 0 9px; font-size: 1rem; }
+.formula-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 10px; }
+.formula-item { padding: 13px 15px; border-left: 3px solid var(--accent); background: var(--surface-soft); border-radius: 0 7px 7px 0; }
+.formula-item strong { display: block; margin-bottom: 4px; font-size: 0.84rem; }
+.formula-item code { display: block; color: #17483f; font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.7; overflow-wrap: anywhere; }
+.source-note { color: var(--muted); font-size: 0.85rem; }
+.source-note li { margin: 9px 0; }
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+  font-size: 0.78rem;
+}
+.footer-inner { width: min(100%, 1440px); margin: auto; padding: 20px clamp(16px, 3vw, 36px); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 80;
+  max-width: min(90vw, 520px);
+  padding: 11px 18px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #173d37;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  font-size: 0.86rem;
+}
+.completion-dialog {
+  width: min(calc(100% - 32px), 520px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 80px rgba(13, 35, 30, 0.3);
+}
+.completion-dialog::backdrop { background: rgba(17, 31, 27, 0.55); }
+.completion-inner { padding: 30px; text-align: center; }
+.completion-mark { display: grid; place-items: center; width: 62px; height: 62px; margin: 0 auto 16px; border-radius: 50%; background: var(--success-soft); color: var(--success); font-size: 1.7rem; font-weight: 800; }
+.completion-dialog h2 { margin: 0 0 10px; font-size: 1.5rem; }
+.completion-dialog p { margin: 0 0 20px; color: var(--muted); }
+.noscript { margin: 20px; padding: 16px; border: 2px solid var(--danger); background: #fff; color: #111; }
+.noscript-chapter { margin: 24px 0; }
+.noscript-question { margin: 12px 0; padding: 12px; border: 1px solid #aaa; }
+
+@media (max-width: 980px) {
+  .shell { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 20px; }
+  .sidebar { position: static; padding: 0; }
+  .side-label, .side-tools { display: none; }
+  .side-nav { display: flex; gap: 7px; overflow-x: auto; padding: 2px 1px 10px; scrollbar-width: thin; }
+  .side-link {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 0.82rem;
+  }
+  .side-link[aria-current="page"] { border-color: var(--accent); box-shadow: none; }
+  .side-mini { display: none; }
+  .side-index { font-size: 0.7rem; }
+  .focus-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .site-header { position: static; }
+  .header-inner { align-items: flex-start; flex-direction: column; gap: 8px; padding-bottom: 8px; }
+  .brand-mark { width: 36px; height: 36px; flex-basis: 36px; border-radius: 8px; }
+  .brand-title { font-size: 1rem; }
+  .brand-subtitle { white-space: normal; }
+  .top-nav { width: 100%; overflow-x: auto; justify-content: flex-start; }
+  .nav-link { min-height: 38px; padding: 6px 10px; font-size: 0.84rem; }
+  .shell { padding-top: 14px; }
+  .page-title { font-size: 1.85rem; }
+  .progress-panel { padding: 15px; }
+  .wrong-banner { align-items: flex-start; flex-direction: column; }
+  .wrong-banner .btn { width: 100%; }
+  .section-head { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .knowledge-card { grid-template-columns: minmax(0, 1fr); padding: 17px; }
+  .knowledge-index { width: 34px; height: 34px; font-size: 0.7rem; }
+  .example { padding: 13px; }
+  .question-card { padding: 16px; }
+  .filter-bar { grid-template-columns: 1fr 1fr; }
+  .search-field { grid-column: 1 / -1; }
+  .pager { flex-direction: column; }
+  .pager a { max-width: 100%; }
+  .pager a:last-child { text-align: right; }
+  .formula-box { font-size: 0.84rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@media print {
+  @page { margin: 16mm; }
+  :root { --bg: #fff; --surface: #fff; --ink: #000; --muted: #333; --line: #aaa; }
+  body { background: #fff; font-size: 10.5pt; line-height: 1.5; }
+  .site-header, .sidebar, .site-footer, .chapter-toolbar, .filter-bar, .btn, .mastery-toggle,
+  .toast, .skip-link, .pager, .no-print, .completion-dialog { display: none !important; }
+  .shell { display: block; width: 100%; padding: 0; }
+  .main { max-width: none; }
+  .page { animation: none; }
+  .page-title { font-size: 22pt; }
+  .page-lede, .section-head p, .meter-text { color: #333; }
+  .progress-panel, .question-card, .info-panel, .chapter-card,
+  .reference-box, .formula-item, .note-box, .caution-box { break-inside: avoid; box-shadow: none; }
+  .knowledge-card, .question-card { border: 1px solid #999; }
+  .knowledge-head, .example-title, .q-stem { break-after: avoid; }
+  .steps li, tr { break-inside: avoid; }
+  .table-wrap, .formula-box { overflow: visible; }
+  table { font-size: 8.5pt; }
+  th, td { padding: 5pt 7pt; }
+  .knowledge-list, .question-list { gap: 10pt; }
+  .meter { border: 1px solid #777; background: #fff; }
+  .meter > span { background: #555 !important; print-color-adjust: exact; }
+  details > summary { display: none; }
+  details:not([open]) > *:not(summary) { display: block !important; }
+  a { color: #000; text-decoration: none; }
+  .tag { border-color: #777; color: #000; background: #fff; }
+  .question-card.is-wrong, .question-card.is-correct { border-left-width: 1px; }
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <div hidden aria-hidden="true"><span id="/"></span><span id="/practice"></span><span id="/wrong"></span><span id="/exam"></span></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#/" aria-label="数据挖掘复习首页">
+        <span class="brand-mark" aria-hidden="true">DM</span>
+        <span class="brand-text">
+          <h1 class="brand-title">数据挖掘</h1>
+          <span class="brand-subtitle">期末复习 · 知识例题 / 章节练习 / 错题重做</span>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="主导航">
+        <a class="nav-link" href="#/" data-nav="home">首页</a>
+        <a class="nav-link" href="#/practice" data-nav="practice">题库</a>
+        <a class="nav-link" href="#/wrong" data-nav="wrong">错题<span class="count-bubble" id="wrong-bubble" data-count="0">0</span></a>
+        <a class="nav-link" href="#/exam" data-nav="exam">公式与提示</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" aria-label="六章章节导航">
+      <p class="side-label">复习章节</p>
+      <nav class="side-nav" id="side-nav"></nav>
+      <div class="side-tools">
+        <p>进度自动保存在当前浏览器。</p>
+        <a class="text-link" href="#/exam">考前公式与范围说明 →</a>
+      </div>
+    </aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div id="app"></div>
+      <noscript>
+        <div class="noscript">
+          <h2>无脚本阅读模式</h2>
+          <p>当前浏览器未启用 JavaScript，因此不能使用勾选、答题、筛选和本地保存。以下保留完整知识点、例题、练习与参考答案；启用 JavaScript 后可使用全部交互。</p>
+          <section class="noscript-chapter"><h2>第一章 数据挖掘基础概念</h2><p>理解数据挖掘任务、KDD 流程、产生背景与典型应用；本章以概念辨析为主。</p>
+<article><h3>1. 数据挖掘与产生背景</h3><p>数据挖掘是从大量数据中提取隐含的、未知的、具有潜在价值的信息和知识的过程。</p>
+<p>产生背景可概括为「数据过剩」「信息爆炸」与「知识贫乏」：数据量过大，依靠人工难以完成大规模归纳，因此需要自动化、智能化的分析方法。</p>
+<aside class="example"><p><strong>例题：</strong>为什么需要数据挖掘？请从数据量与人工分析能力的关系回答。</p><ol class="steps">
+<li>已知：现实业务持续积累大量数据，仅凭人工难以完成大规模归纳。</li>
+<li>作答方向：指出数据过剩、信息爆炸与知识贫乏并存，目标是从数据中发现有价值的模式并辅助决策。</li>
+</ol><p><strong>参考答案：</strong>数据规模超过人工整理和分析能力，容易出现「淹没在数据中却缺少知识」的问题；数据挖掘用于自动发现隐含模式、规律和有用知识。</p>
+</aside></article>
+<article><h3>2. 知识发现 KDD 的主要步骤</h3><ol><li>数据清洗：清除噪声及与挖掘主题明显无关的数据。</li><li>数据集成：把来自多个数据源的相关数据组合起来。</li><li>数据转换：转换为适合数据挖掘的形式。</li><li>数据挖掘：利用智能方法挖掘数据模式或规律。</li><li>模式评估：依据评估标准筛选有意义的知识。</li><li>知识表示：用可视化和知识表达技术展示挖掘结果。</li></ol>
+<div class="note-box">顺序题先抓「清洗 → 集成 → 转换 → 挖掘 → 评估 → 表示」。数据挖掘只是 KDD 中的一个步骤，不等同于全过程。</div>
+<aside class="example"><p><strong>例题：</strong>将「模式评估、数据清洗、知识表示、数据挖掘、数据转换、数据集成」排成正确顺序。</p><ol class="steps">
+<li>先处理原始数据：清洗、集成、转换。</li>
+<li>再执行挖掘，随后评估模式，最后表示知识。</li>
+</ol><p><strong>参考答案：</strong>数据清洗 → 数据集成 → 数据转换 → 数据挖掘 → 模式评估 → 知识表示。</p>
+</aside></article>
+<article><h3>3. 预测任务与描述任务</h3><p>预测任务：根据其他属性预测特定属性，例如分类、回归、异常/离群检测。</p>
+<p>描述任务：寻找概括数据潜在联系的模式，例如聚类分析、关联分析。复习提纲同时把聚类列入典型任务，答题时按题干强调的「预测/描述」语境判断。</p>
+<div class="table-wrap"><table><thead><tr><th>任务</th><th>核心特点</th><th>典型例子</th></tr></thead><tbody><tr><td>分类</td><td>有监督；训练样本带类标号；预测离散类别</td><td>垃圾邮件识别、疾病诊断</td></tr><tr><td>回归</td><td>预测连续数值</td><td>房价、销售额预测</td></tr><tr><td>聚类</td><td>无监督；事先没有类标号；按相似度形成簇</td><td>客户群体划分</td></tr><tr><td>关联分析</td><td>发现项之间频繁共现关系，不等于因果关系</td><td>购物篮分析</td></tr><tr><td>离群点分析</td><td>发现偏离大部分数据的对象</td><td>欺诈、入侵检测</td></tr></tbody></table></div>
+<div class="note-box">分类 vs 聚类：分类有标签、有监督；聚类无预先标签、无监督。关联规则中的「尿布 → 啤酒」表示共现规律，不能直接解释为因果。</div>
+<aside class="example"><p><strong>例题：</strong>判断：①根据历史邮件标签识别垃圾邮件；②把未标注客户按消费行为分组；③发现购物篮中商品的共现关系；④预测下月销售额。分别属于什么任务？</p><ol class="steps">
+<li>有已知类别并预测离散类别：分类。</li>
+<li>无标签并按相似性分组：聚类。</li>
+<li>发现频繁共现：关联分析。</li>
+<li>预测连续数值：回归。</li>
+</ol><p><strong>参考答案：</strong>①分类；②聚类；③关联分析；④回归。其中①④偏预测，②③在通常的任务二分中用于描述。</p>
+</aside></article>
+<article><h3>4. 数据挖掘对象与应用领域</h3><p>数据对象可包括空间数据库、时间序列数据库、流数据、多媒体数据库、文本数据和万维网等。</p>
+<ul><li>商业：市场分析与管理、公司分析、风险管理、欺诈检测、自动趋势预测。</li><li>计算机：入侵检测、垃圾邮件过滤、互联网信息/使用挖掘、智能回答系统。</li><li>其他：工业制造、生物信息或基因数据挖掘等。</li></ul>
+<aside class="example"><p><strong>例题：</strong>「银行从交易记录中识别异常信用卡交易」和「电商分析哪些商品经常一起购买」分别对应什么应用？</p><ol class="steps">
+<li>异常交易识别偏离正常模式的记录，属于离群点/欺诈检测。</li>
+<li>商品共同购买属于关联分析和购物篮应用。</li>
+</ol><p><strong>参考答案：</strong>前者是金融欺诈/离群点检测；后者是关联分析，可用于促销、货架摆放和推荐。</p>
+</aside></article>
+<h3>章节练习</h3>
+<article class="noscript-question"><h4>1-1 [选择题] 知识发现 KDD 的正确顺序是哪一项？</h4>
+<ol type="A"><li>数据清洗 → 数据集成 → 数据转换 → 数据挖掘 → 模式评估 → 知识表示</li><li>数据集成 → 数据挖掘 → 数据清洗 → 知识表示 → 数据转换 → 模式评估</li><li>数据挖掘 → 数据清洗 → 模式评估 → 数据集成 → 知识表示 → 数据转换</li><li>数据清洗 → 数据挖掘 → 数据集成 → 数据转换 → 知识表示 → 模式评估</li></ol>
+<p><strong>答案：</strong>数据清洗 → 数据集成 → 数据转换 → 数据挖掘 → 模式评估 → 知识表示</p><p>先完成清洗、集成、转换等数据准备，再挖掘；评估有意义的模式后进行知识表示。</p>
+</article>
+<article class="noscript-question"><h4>1-2 [选择题] 关于分类和聚类，下列说法正确的是哪一项？</h4>
+<ol type="A"><li>分类无监督，聚类有监督</li><li>分类预测连续值，聚类预测离散类别</li><li>分类使用带类标号的训练数据，聚类通常没有预先给定的类标号</li><li>分类和聚类都必须事先知道全部簇结构</li></ol>
+<p><strong>答案：</strong>分类使用带类标号的训练数据，聚类通常没有预先给定的类标号</p><p>分类是有监督学习，预测离散类别；聚类是无监督学习，簇的数目和结构通常不预先给定。</p>
+</article>
+<article class="noscript-question"><h4>1-3 [判断题] 关联规则反映商品之间的频繁共现关系，因此可以直接证明一种商品的购买导致另一种商品的购买。</h4>
+<ol type="A"><li>正确</li><li>错误</li></ol>
+<p><strong>答案：</strong>错误</p><p>共现关系不等于因果关系。关联规则只说明统计上的联系，因果解释还需要额外实验或领域证据。</p>
+</article>
+<article class="noscript-question"><h4>1-4 [填空题] 在 KDD 中，根据评估标准从挖掘结果中选出有意义知识的步骤称为____。</h4>
+<p><strong>可接受答案：</strong>模式评估 / 模式评价 / pattern evaluation</p><p>模式评估位于数据挖掘之后、知识表示之前。</p>
+</article>
+<article class="noscript-question"><h4>1-5 [判断题] 离群点分析的对象是偏离大部分数据的数据点，商业欺诈、网络入侵和金融欺诈检测都可作为应用。</h4>
+<ol type="A"><li>正确</li><li>错误</li></ol>
+<p><strong>答案：</strong>正确</p><p>这是离群点分析的基本含义；但离群点是否真的异常仍需领域判断，第六章会进一步强调。</p>
+</article>
+<article class="noscript-question"><h4>1-6 [简答题] 简述数据挖掘中预测任务与描述任务的区别，并各举一个例子。</h4>
+<ol><li>预测：面向目标属性或类别，例如根据邮件特征判断是否为垃圾邮件、根据房屋数据预测价格。</li><li>描述：概括数据中的模式、结构或共现关系，例如客户分群、购物篮关联规则。</li></ol>
+<p><strong>参考答案：</strong>预测任务根据其他属性预测特定属性，如分类、回归；描述任务寻找数据中潜在的联系或模式，如关联分析、聚类分析。</p>
+</article>
+<article class="noscript-question"><h4>1-7 [简答题] 说明分类与回归的区别，并分别写出一个实际应用。</h4>
+<ol><li>分类：输出类别，例如垃圾邮件识别、疾病诊断、贷款是否拖欠。</li><li>回归：输出连续数值，例如销售额预测、房价预测。</li></ol>
+<p><strong>参考答案：</strong>分类预测离散类别值；回归预测连续数值。</p>
+</article>
+<article class="noscript-question"><h4>1-8 [简答题] 分别写出数据挖掘在商业、计算机和其他领域中的一个应用，并说明其所属任务。</h4>
+<ol><li>商业例：购物篮关联分析，用于发现商品共现关系并辅助促销。</li><li>计算机例：垃圾邮件过滤，利用带标签邮件训练分类模型。</li><li>其他例：基因数据挖掘或工业制造数据分析。答案合理、任务对应清楚即可。</li></ol>
+<p><strong>参考答案：</strong>商业：欺诈检测，属于离群点/分类应用；计算机：入侵检测或垃圾邮件过滤；其他：生物信息或基因数据挖掘、工业制造质量分析。</p>
+</article>
+</section>
+<section class="noscript-chapter"><h2>第二章 数据预处理</h2><p>掌握属性类型、预处理任务、抽样与噪声处理、中心趋势、规范化、特征归约及必背距离公式。</p>
+<article><h3>1. 数据对象与四种属性类型</h3><p>数据是数据对象及其属性的集合；属性也可称为特征、维或字段，用来描述对象某方面的特性。</p>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>能否排序</th><th>差值是否有意义</th><th>比值是否有意义</th><th>课程例子</th></tr></thead><tbody><tr><td>标称 Nominal</td><td>否</td><td>否</td><td>否</td><td>性别、颜色、产品编号</td></tr><tr><td>序数 Ordinal</td><td>是</td><td>通常无意义</td><td>无意义</td><td>好坏等级、优/良/中/及格</td></tr><tr><td>区间 Interval</td><td>是</td><td>是</td><td>否</td><td>日期时间、摄氏温度</td></tr><tr><td>比率 Ratio</td><td>是</td><td>是</td><td>是</td><td>长度、时间、速度、分数</td></tr></tbody></table></div>
+<div class="note-box">先分分类属性与数值属性：标称、序数属于分类属性；区间、比率属于数值属性。答题时按课程例子判断，不要只看数据是否写成数字。</div>
+<aside class="example"><p><strong>例题：</strong>分别判断：性别、成绩等级、日期时间、分数属于哪种属性类型？</p><ol class="steps">
+<li>性别只区分类别且无顺序：标称。</li>
+<li>等级有顺序但不能说等级之差具有确定数值意义：序数。</li>
+<li>日期可比较间隔，但两个日期相除没有通常意义：区间。</li>
+<li>分数按课程口径，差值和比值均可有意义：比率。</li>
+</ol><p><strong>参考答案：</strong>性别＝标称；成绩等级＝序数；日期时间＝区间；分数＝比率。</p>
+</aside></article>
+<article><h3>2. 为什么预处理，以及预处理做什么</h3><p>现实原始数据可能不完整（缺少属性值）、含噪声或孤立点、不一致（命名或编码存在差异）。没有高质量数据，就难以得到高质量挖掘结果。</p>
+<ul><li>数据清理：填写空缺、平滑噪声、识别或删除孤立点、处理不一致。</li><li>数据集成：合并多个数据库、数据立方体或文件，处理实体识别、冗余和冲突。</li><li>数据变换：规范化、离散化、特征构造等。</li><li>数据归约：用更小的表示获得近似相同的分析结果，包括维归约、数值归约、数据压缩等。</li><li>离散化与概念分层：减少连续值个数，或用高层概念替代底层值。</li><li>特征选择：从原有特征中选出有代表性的子集。</li></ul>
+<aside class="example"><p><strong>例题：</strong>某数据集存在缺失年龄、重复客户记录和量纲差异。分别对应哪些预处理工作？</p><ol class="steps">
+<li>缺失年龄需要数据清理中的缺失值处理。</li>
+<li>重复客户和多源记录需要数据集成及冗余处理。</li>
+<li>量纲差异可通过数据变换中的规范化处理。</li>
+</ol><p><strong>参考答案：</strong>缺失值 → 数据清理；重复/多源不一致 → 数据集成；量纲差异 → 数据变换（规范化）。</p>
+</aside></article>
+<article><h3>3. 集中趋势：均值、中位数、众数、中列数</h3><div class="formula-box">均值：x̄ = (1/N) Σxᵢ；加权均值：x̄ = Σwᵢxᵢ / Σwᵢ</div>
+<ul><li>中位数：升序排序后位于中间的值；N 为奇数取中间一个，N 为偶数取中间两个的平均。</li><li>众数：数据集中出现次数最多的值；可能有多个众数，也可能没有明显众数。</li><li>中列数（midrange）：(最大值 + 最小值) / 2。</li><li>截断均值：按指定比例去掉高端和低端数据后求均值；本课例题按给定数量两端各去掉相应数据。</li></ul>
+<div class="note-box">均值受极端值影响较大；中位数只看排序后的中间位置，偶数个时取中间两个数的平均，通常不直接使用极端值；中列数由最大值和最小值决定，受极端值影响很大。</div>
+<aside class="example"><p><strong>例题：</strong>数据 {1, 2, 3, 4, 5, 90}，求均值、中位数，以及按本课例题口径 p=40% 的截断均值（两端各去掉 1 个）。</p><ol class="steps">
+<li>均值：(1+2+3+4+5+90)/6 = 105/6 = 17.5。</li>
+<li>中位数：已排序，中间为第 3、4 个数 3 和 4，所以 (3+4)/2 = 3.5。</li>
+<li>截断均值：去掉最小值 1 和最大值 90，剩余 {2,3,4,5}，所以 (2+3+4+5)/4 = 14/4 = 3.5。</li>
+</ol><p><strong>参考答案：</strong>均值 17.5；中位数 3.5；截断均值 3.5。</p>
+</aside></article>
+<article><h3>4. 抽样与分层抽样</h3><p>抽样是用较小的随机样本表示较大的数据集。使用样本的原因是处理全部数据成本高、耗时长；有效抽样要求样本能提供接近全数据集的分析效果。</p>
+<ul><li>简单随机抽样：每个对象有相同机会被抽中，分为无放回抽样和有放回抽样。</li><li>分层抽样：总体由不同类别组成且各类别数量差别很大时，先按类别分层，再在各层中随机抽样，以保留原始分布比例。</li><li>也可先利用聚类得到若干不相交的类，再在各类上进行简单随机抽样。</li></ul>
+<aside class="example"><p><strong>例题：</strong>数据集90%为普通客户、10%为高价值客户。若随机抽取100人，高价值客户可能太少。应采用什么抽样方法？说明思路。</p><ol class="steps">
+<li>类别数量差别大，直接简单随机抽样可能漏掉少数关键类别。</li>
+<li>先按客户类别分层，再从普通客户层和高价值客户层分别随机抽样。</li>
+</ol><p><strong>参考答案：</strong>采用分层抽样。若按原比例抽取100人，可从普通客户层抽约90人、高价值客户层抽约10人；具体抽样数量按题目要求分配。</p>
+</aside></article>
+<article><h3>5. 噪声处理与等深分箱平滑</h3><p>噪声处理方法包括分箱、聚类和回归：分箱通过把数据放入箱中平滑；聚类可检测并去除孤立点；回归通过让数据适应回归函数来平滑。</p>
+<p>等深分箱按每箱相同数据个数划分；箱平均值平滑是把箱内每个值替换为该箱均值。边界平滑则把值替换为最近的箱边界。</p>
+<aside class="example"><p><strong>例题：</strong>排序数据 4, 8, 15, 21, 21, 24, 25, 28, 34，按等深方式分为3箱，用箱平均值平滑。</p><ol class="steps">
+<li>箱1 {4,8,15}：均值 27/3=9，替换为 9,9,9。</li>
+<li>箱2 {21,21,24}：均值 66/3=22，替换为 22,22,22。</li>
+<li>箱3 {25,28,34}：均值 87/3=29，替换为 29,29,29。</li>
+</ol><p><strong>参考答案：</strong>三箱平滑结果分别为 9,9,9；22,22,22；29,29,29。</p>
+</aside></article>
+<article><h3>6. Min-Max 规范化与 z-score</h3><div class="formula-box">Min-Max：x′ = (x − min_f) / (max_f − min_f)<br>将属性 f 的值映射到 [0,1]；考试不提供该公式。</div>
+<p>Min-Max 保持原有数据之间的联系；若之后的新输入超出原来的最小值到最大值范围，可能出现小于0或大于1的「越界」情况。</p>
+<div class="formula-box">z-score：z = (x − μ_f) / σ_f<br>只需看懂；μ_f 为均值，σ_f 为标准差，不要求背。适用于实际最大最小值未知或异常值明显影响 Min-Max 的情况。</div>
+<aside class="example"><p><strong>例题：</strong>PPT 数据 −2, 32, 100, 59, 48，已知 min=−2、max=100。用 Min-Max 公式计算规范化结果，保留3位小数。</p><ol class="steps">
+<li>分母：max−min = 100−(−2) = 102。</li>
+<li>−2 → (−2+2)/102 = 0.000。</li>
+<li>32 → (32+2)/102 = 34/102 ≈ 0.333。</li>
+<li>100 → 102/102 = 1.000。</li>
+<li>59 → 61/102 ≈ 0.598；48 → 50/102 ≈ 0.490。</li>
+</ol><p><strong>参考答案：</strong>按公式依次为 0.000，0.333，1.000，0.598，0.490。</p>
+<p><strong>待核实 / 注意：</strong>PPT另列 −0.02、0.32、1.00、0.59、0.48，恰好等于 x/100，相当于按 min=0、max=100 计算，与题给 min=−2、max=100 不一致，疑为PPT笔误，该处课堂口径「待核实」。考试应按题干给定的 min、max 代入。</p>
+</aside></article>
+<article><h3>7. 数据归约、特征提取与特征选择</h3><p>数据归约要得到数据集的简约表示，同时尽量产生相同或几乎相同的分析结果。归约所花时间不应抵消在归约后数据上挖掘所节省的时间。</p>
+<ul><li>行归约：减少数据对象数量，例如抽样。</li><li>列归约：减少属性或维数，例如删除不相关属性、特征选择。</li><li>数据压缩：用编码或变换压缩数据，例如小波变换、主成分分析。</li><li>数值归约、离散化与概念分层也是常见归约策略。</li></ul>
+<div class="table-wrap"><table><thead><tr><th>概念</th><th>关键动作</th><th>例子</th></tr></thead><tbody><tr><td>特征提取</td><td>由原始特征创建新的特征集，可映射到新空间</td><td>主成分分析、组合多个原始特征构造新特征</td></tr><tr><td>特征选择</td><td>从原有特征集合中选择最有代表性的子集，不创造新特征</td><td>删除不相关、冗余特征</td></tr></tbody></table></div>
+<aside class="example"><p><strong>例题：</strong>①从20个原始属性中选出8个最有代表性的属性；②把多个原始属性组合成新的综合指标。分别属于什么？</p><ol class="steps">
+<li>只筛选原有属性、不产生新属性：特征选择。</li>
+<li>由原始特征构造新特征或映射到新空间：特征提取。</li>
+</ol><p><strong>参考答案：</strong>①特征选择；②特征提取（也属于特征构造思路）。</p>
+</aside></article>
+<article><h3>8. 离散化与概念分层</h3><p>离散化通过把属性域划分为区间，减少连续属性值的个数。常见方法包括等宽离散化、等频（等深）离散化，以及聚类、基于熵的方法等。</p>
+<p>概念分层使用高层概念替代底层属性值，例如把实际年龄归为青年、中年、老年；也可以用树表示地区等概念层级。</p>
+<aside class="example"><p><strong>例题：</strong>把年龄值划分为「青年、中年、老年」，与把连续收入划分为若干等宽区间，分别强调什么？</p><ol class="steps">
+<li>年龄→高层概念是用高层语义替代具体值：概念分层。</li>
+<li>连续收入按固定宽度划区间：离散化中的等宽方法。</li>
+</ol><p><strong>参考答案：</strong>前者是概念分层；后者是等宽离散化。离散化强调减少连续值数量，概念分层强调用更高层概念规约数据。</p>
+</aside></article>
+<article><h3>9. 欧氏、曼哈顿与 Minkowski 距离</h3><div class="formula-box">欧氏距离：d₂(p,q) = sqrt(Σᵢ |pᵢ−qᵢ|²)</div>
+<div class="formula-box">曼哈顿距离：d₁(p,q) = Σᵢ |pᵢ−qᵢ|</div>
+<div class="formula-box">Minkowski：dₚ(p,q) = (Σᵢ |pᵢ−qᵢ|ᵖ)^(1/p)<br>p=1 为曼哈顿，p=2 为欧氏；Canberra 距离按素材要求能看懂即可。</div>
+<aside class="example"><p><strong>例题：</strong>p₁=(0,2)，p₂=(2,0)。求曼哈顿距离和欧氏距离。</p><ol class="steps">
+<li>曼哈顿：|0−2| + |2−0| = 2+2 = 4。</li>
+<li>欧氏：sqrt((0−2)²+(2−0)²) = sqrt(4+4) = sqrt8 = 2√2 ≈ 2.828。</li>
+</ol><p><strong>参考答案：</strong>d₁=4；d₂=2√2≈2.828。</p>
+</aside></article>
+<article><h3>10. 余弦相似度与相关系数</h3><div class="formula-box">cos(p,q) = (p·q)/(‖p‖₂‖q‖₂) = Σpᵢqᵢ / sqrt(Σpᵢ² · Σqᵢ²)</div>
+<p>余弦相似度用两个向量夹角的余弦衡量相似性，文本聚类中经常使用。相关系数是标准化后的夹角余弦，反映线性相关程度并具有平移不变性；Pearson 相关系数按课堂要求能看懂即可。</p>
+<aside class="example"><p><strong>例题：</strong>向量 p=(1,1,0,0)，q=(0,1,1,0)。求余弦相似度。</p><ol class="steps">
+<li>点积 p·q = 1×0+1×1+0×1+0×0 = 1。</li>
+<li>‖p‖=√2，‖q‖=√2，所以 cos=1/(√2×√2)=1/2。</li>
+</ol><p><strong>参考答案：</strong>余弦相似度为 0.5。</p>
+</aside></article>
+<article><h3>11. 二值属性：SMC 与 Jaccard</h3><div class="table-wrap"><table><thead><tr><th>p \ q</th><th>q=1</th><th>q=0</th></tr></thead><tbody><tr><td>p=1</td><td>n₁₁</td><td>n₁₀</td></tr><tr><td>p=0</td><td>n₀₁</td><td>n₀₀</td></tr></tbody></table></div>
+<div class="formula-box">SMC = (n₁₁+n₀₀) / (n₁₁+n₁₀+n₀₁+n₀₀)</div>
+<div class="formula-box">J(p,q) = n₁₁ / (n₁₁+n₁₀+n₀₁)<br>Jaccard 只关注双方同时为1及至少一方为1的情况，不计双方都为0的 n₀₀。</div>
+<div class="note-box">课件把该式记作 d(p,q)，复习时按 Jaccard 系数记忆；若题干明确要求 Jaccard 距离，再按题目给定的距离定义处理。</div>
+<aside class="example"><p><strong>例题：</strong>X=(1,0,0,0,0,0,0,0,0,0)，Y=(0,0,0,0,0,0,1,0,0,1)。求 n₁₁、n₁₀、n₀₁、n₀₀，以及 SMC 和 Jaccard。</p><ol class="steps">
+<li>没有同时为1的位置：n₁₁=0；X=1而Y=0有1处：n₁₀=1。</li>
+<li>X=0而Y=1有2处：n₀₁=2；同时为0有7处：n₀₀=7。</li>
+<li>SMC=(0+7)/(0+1+2+7)=0.7。</li>
+<li>J=n₁₁/(n₁₁+n₁₀+n₀₁)=0/(0+1+2)=0。</li>
+</ol><p><strong>参考答案：</strong>n₁₁=0，n₁₀=1，n₀₁=2，n₀₀=7；SMC=0.7，Jaccard=0。</p>
+</aside></article>
+<h3>章节练习</h3>
+<article class="noscript-question"><h4>2-1 [选择题] 按课程对属性类型的划分，日期时间主要属于哪一种？</h4>
+<ol type="A"><li>标称型</li><li>序数型</li><li>区间型</li><li>比率型</li></ol>
+<p><strong>答案：</strong>区间型</p><p>日期时间的差值（间隔）有意义，但两个日期的比值通常没有意义，因此归为区间型。</p>
+</article>
+<article class="noscript-question"><h4>2-2 [选择题] 下列哪一项最符合特征提取？</h4>
+<ol type="A"><li>从原有20个属性中删除不相关属性，保留8个</li><li>从原有特征构造新的综合特征，或将数据映射到新的特征空间</li><li>把连续年龄划分为青年、中年、老年</li><li>按类别从各层抽取样本</li></ol>
+<p><strong>答案：</strong>从原有特征构造新的综合特征，或将数据映射到新的特征空间</p><p>特征提取强调创建新特征或映射到新空间；只筛选原有属性属于特征选择。</p>
+</article>
+<article class="noscript-question"><h4>2-3 [判断题] 当总体由数量差别很大的不同类别组成时，分层抽样有助于保留各类别在原始总体中的分布比例。</h4>
+<ol type="A"><li>正确</li><li>错误</li></ol>
+<p><strong>答案：</strong>正确</p><p>分层抽样先按类别分层，再在各层随机抽样，适合类别分布不均衡的场景。</p>
+</article>
+<article class="noscript-question"><h4>2-4 [选择题] 关于 z-score 规范化，下列说法最恰当的是哪一项？</h4>
+<ol type="A"><li>必须逐字背诵且考试必考推导</li><li>它通过 (x−μ)/σ 进行标准化；按本课要求能看懂即可</li><li>它把所有值严格映射到[0,1]，且不会受异常值影响</li><li>它只能用于标称属性</li></ol>
+<p><strong>答案：</strong>它通过 (x−μ)/σ 进行标准化；按本课要求能看懂即可</p><p>z-score 使用均值和标准差，按录音要求只需看懂；Min-Max 才要求必背并映射到[0,1]。</p>
+</article>
+<article class="noscript-question"><h4>2-5 [填空题] 数据集中最大值与最小值的平均值称为____。</h4>
+<p><strong>可接受答案：</strong>中列数 / midrange / 中列数（midrange）</p><p>注意与中位数区分：中位数取排序后的中间位置，中列数取 (max+min)/2。</p>
+</article>
+<article class="noscript-question"><h4>2-6 [计算题] 数据为 {2, 4, 4, 6, 8, 10}。求均值、中位数、众数和中列数。</h4>
+<ol><li>已知：N=6，数据已按升序排列，max=10，min=2。</li><li>均值公式：x̄=(1/N)Σxᵢ。代入：(2+4+4+6+8+10)/6=34/6=17/3≈5.667。</li><li>中位数：偶数个，取第3、4个数4和6的平均，即(4+6)/2=5。</li><li>众数：4出现2次，次数最多，所以众数为4。</li><li>中列数公式：(max+min)/2。代入：(10+2)/2=6。</li></ol>
+<p><strong>参考答案：</strong>均值 17/3≈5.667；中位数 5；众数 4；中列数 6。</p>
+</article>
+<article class="noscript-question"><h4>2-7 [计算题] 排序数据为 2, 4, 6, 8, 10, 12。按等深方式分为2箱，每箱3个值，分别用箱平均值平滑，写出替换结果。</h4>
+<ol><li>已知：每箱3个值。箱1={2,4,6}，箱2={8,10,12}。</li><li>箱1均值：(2+4+6)/3=12/3=4，因此2、4、6都替换为4。</li><li>箱2均值：(8+10+12)/3=30/3=10，因此8、10、12都替换为10。</li><li>结果：4,4,4；10,10,10。</li></ol>
+<p><strong>参考答案：</strong>箱1变为4,4,4；箱2变为10,10,10。</p>
+</article>
+<article class="noscript-question"><h4>2-8 [计算题] 某属性训练数据的 min=5、max=25。使用 Min-Max 公式分别计算 x=15 和 x=30 的规范化值，并说明 x=30 反映的问题。</h4>
+<ol><li>必背公式：x′=(x−min)/(max−min)。分母为25−5=20。</li><li>x=15：x′=(15−5)/20=10/20=0.5。</li><li>x=30：x′=(30−5)/20=25/20=1.25。</li><li>结果：0.5和1.25。1.25大于1，说明新输入超出原始值域时，Min-Max 可能出现越界。</li></ol>
+<p><strong>参考答案：</strong>x=15 → 0.5；x=30 → 1.25。新值超出原最大值时可能越界。</p>
+</article>
+<article class="noscript-question"><h4>2-9 [计算题] 已知 p=(1,1)，q=(4,5)。分别计算曼哈顿距离 d₁(p,q) 和欧氏距离 d₂(p,q)。</h4>
+<ol><li>已知：p₁=1,p₂=1；q₁=4,q₂=5。</li><li>曼哈顿公式：d₁=Σ|pᵢ−qᵢ|。代入：|1−4|+|1−5|=3+4=7。</li><li>欧氏公式：d₂=sqrt(Σ(pᵢ−qᵢ)²)。代入：sqrt((−3)²+(−4)²)=sqrt(9+16)=sqrt25=5。</li></ol>
+<p><strong>参考答案：</strong>d₁=7；d₂=5。</p>
+</article>
+<article class="noscript-question"><h4>2-10 [计算题] 计算向量 p=(1,1,0,0) 与 q=(0,1,1,0) 的余弦相似度，并说明它是否适合文本向量相似性比较。</h4>
+<ol><li>公式：cos(p,q)=p·q/(‖p‖₂‖q‖₂)。</li><li>点积：1×0+1×1+0×1+0×0=1。</li><li>模长：‖p‖=sqrt(1²+1²)=√2；‖q‖=sqrt(1²+1²)=√2。</li><li>代入：cos=1/(√2×√2)=1/2=0.5。文本聚类常使用余弦相似度。</li></ol>
+<p><strong>参考答案：</strong>cos(p,q)=0.5；余弦相似度常用于文本聚类或文本向量比较。</p>
+</article>
+<article class="noscript-question"><h4>2-11 [计算题] 两个二值向量满足 n₁₁=2、n₁₀=1、n₀₁=3、n₀₀=4。计算 SMC 和 Jaccard 系数。</h4>
+<ol><li>已知：n₁₁=2，n₁₀=1，n₀₁=3，n₀₀=4，总属性数=2+1+3+4=10。</li><li>SMC=(n₁₁+n₀₀)/(n₁₁+n₁₀+n₀₁+n₀₀)=(2+4)/10=0.6。</li><li>Jaccard=n₁₁/(n₁₁+n₁₀+n₀₁)=2/(2+1+3)=2/6=1/3≈0.333。</li><li>注意：Jaccard 不计双方都为0的 n₀₀。</li></ol>
+<p><strong>参考答案：</strong>SMC=0.6；Jaccard=1/3≈0.333。</p>
+</article>
+<article class="noscript-question"><h4>2-12 [简答题] 辨析特征提取与特征选择，并各举一个例子。</h4>
+<ol><li>特征提取：产生新的特征表示，例如主成分分析或组合原始特征构造综合指标。</li><li>特征选择：保留原特征的一个子集，删除不相关或冗余特征，不创造新特征。</li></ol>
+<p><strong>参考答案：</strong>特征提取由原始特征创建新特征或映射到新空间；特征选择从原有特征中筛选代表性子集。</p>
+</article>
+<article class="noscript-question"><h4>2-13 [简答题] 什么情况下应使用分层抽样？说明其基本做法和目的。</h4>
+<ol><li>适用场景：不同类别的对象数量差别很大。</li><li>做法：按类别或聚类结果划分层，再在各层进行简单随机抽样。</li><li>目的：提高样本代表性，保留原始类别分布比例。</li></ol>
+<p><strong>参考答案：</strong>总体类别构成差异很大、少数类别数量很少时使用；先分层，再在各层随机抽样，以保留分布比例并避免少数类别被忽略。</p>
+</article>
+<article class="noscript-question"><h4>2-14 [简答题] 列出数据预处理中至少四项一般工作，并分别用一句话说明。</h4>
+<ol><li>数据清理：填缺失、平滑噪声、处理孤立点和不一致。</li><li>数据集成：组合多个数据源并处理冗余、冲突。</li><li>数据变换：规范化、特征构造等。</li><li>数据归约：压缩数据表示并尽量保持分析结果；离散化和特征选择也可用于归约。</li></ol>
+<p><strong>参考答案：</strong>数据清理、数据集成、数据变换、数据归约、离散化、特征选择等。</p>
+</article>
+</section>
+<section class="noscript-chapter"><h2>第三章 分类</h2><p>必考大题章节：重点掌握节点属性选择的熵、增益、增益率、Gini，以及朴素贝叶斯、KNN 和 P/R/F1。</p>
+<article><h3>1. 分类与回归、分类的一般步骤</h3><div class="table-wrap"><table><thead><tr><th>任务</th><th>预测输出</th><th>例子</th></tr></thead><tbody><tr><td>分类</td><td>离散类别值</td><td>是否拖欠贷款、垃圾邮件识别、疾病诊断</td></tr><tr><td>回归</td><td>连续数值</td><td>销售额、房价</td></tr></tbody></table></div>
+<ol><li>把数据集划分为训练集和测试集。</li><li>用训练集训练分类模型。</li><li>用测试集评估模型效果。</li><li>将模型用于未知类别的样本。</li></ol>
+<p>常见分类算法包括决策树、贝叶斯、KNN、神经网络和支持向量机等。</p>
+<aside class="example"><p><strong>例题：</strong>「根据房屋面积、地段预测房价」和「根据客户资料判断是否会拖欠贷款」分别是什么任务？写出分类流程。</p><ol class="steps">
+<li>房价是连续数值：回归。</li>
+<li>是否拖欠是离散类别：分类。</li>
+<li>分类流程按划分数据、训练建模、测试评估、预测新样本作答。</li>
+</ol><p><strong>参考答案：</strong>房价预测属于回归；拖欠预测属于分类。分类步骤：训练集/测试集划分 → 训练集建模 → 测试集评估 → 未知样本分类。</p>
+</aside></article>
+<article><h3>2. 决策树结构与信息熵</h3><p>决策树由决策节点（属性）、分支（属性取值）和叶节点（类标号）组成。ID3 使用信息增益，C4.5 使用信息增益率，CART 使用 Gini 系数。</p>
+<div class="formula-box">Entropy(S) = −Σⱼ pⱼ log₂ pⱼ<br>pⱼ 是第 j 类在节点 S 中的比例；熵越小，节点越纯。</div>
+<div class="formula-box">条件熵：Entropy_A(S) = Σᵥ (|Sᵥ|/|S|) Entropy(Sᵥ)</div>
+<aside class="example"><p><strong>例题：</strong>weather 数据共14个样本，play=yes 有9个、no 有5个。求 Entropy(S)。</p><ol class="steps">
+<li>已知：p_yes=9/14，p_no=5/14。</li>
+<li>代入：Entropy(S)=−(9/14)log₂(9/14)−(5/14)log₂(5/14)。</li>
+<li>计算得约0.940。</li>
+</ol><p><strong>参考答案：</strong>Entropy(S)≈0.940。</p>
+</aside></article>
+<article><h3>3. ID3 与信息增益</h3><div class="formula-box">Gain(S,A) = Entropy(S) − Entropy_A(S)</div>
+<p>ID3 在每个节点选择信息增益最大的属性。考试通常只考某一节点选哪个属性的中间计算，不要求建立完整决策树。ID3 偏向取值较多的属性，且原始版本主要处理离散属性。</p>
+<aside class="example"><p><strong>例题：</strong>已知 Entropy(S)=0.940。按 outlook 划分：sunny 5个（2 yes/3 no），overcast 4个（全 yes），rain 5个（3 yes/2 no）。求 Gain(S,outlook)。</p><ol class="steps">
+<li>sunny 与 rain 的类别比例分别为2/3和3/2，熵均约0.971；overcast 全为 yes，熵为0。</li>
+<li>条件熵=(5/14)×0.971+(4/14)×0+(5/14)×0.971≈0.694。</li>
+<li>Gain=0.940−0.694≈0.246（按已保留三位的熵相减）。</li>
+<li>若用未舍入熵：0.94028596−0.69353614=0.24674982，通常保留三位写0.247。</li>
+<li>若与 temperature≈0.029、humidity≈0.152、wind≈0.049 比较，outlook 的增益最大，因此根节点选 outlook。</li>
+</ol><p><strong>参考答案：</strong>按题给0.940与0.694的口径，Gain≈0.246；用未舍入熵计算约0.24675（三位小数为0.247）。差异来自舍入，outlook仍为增益最大的属性。</p>
+</aside></article>
+<article><h3>4. C4.5 与信息增益率</h3><div class="formula-box">SplitE(S,A) = −Σᵥ (|Sᵥ|/|S|) log₂(|Sᵥ|/|S|)</div>
+<div class="formula-box">GainRatio(S,A) = Gain(S,A) / SplitE(S,A)<br>C4.5 用增益率选择属性，并可通过连续属性相邻值中点作为分裂点处理连续属性。</div>
+<aside class="example"><p><strong>例题：</strong>outlook 的三个分支大小为5、5、4，Gain≈0.246。求 SplitE 和 GainRatio。</p><ol class="steps">
+<li>SplitE=−(5/14)log₂(5/14)−(5/14)log₂(5/14)−(4/14)log₂(4/14)≈1.577。</li>
+<li>GainRatio=0.246/1.577≈0.156。</li>
+<li>若其他属性的增益率更小，则选择 outlook。</li>
+</ol><p><strong>参考答案：</strong>SplitE≈1.577，GainRatio≈0.156。</p>
+<p><strong>待核实 / 注意：</strong>素材另列的0.44与0.16需分别核实其对应的是增益、分裂信息还是增益率，核实前不要把两者直接连写成一个分式。本卡按题给 Gain≈0.246、SplitE≈1.577 计算，GainRatio≈0.156；与PPT的差异标「待核实」。</p>
+</aside></article>
+<article><h3>5. CART 与 Gini 系数</h3><p>CART 构建二叉树，使用 Gini 系数衡量节点纯度。</p>
+<div class="formula-box">Gini(t) = 1 − Σⱼ pⱼ²</div>
+<div class="formula-box">分裂后加权 Gini = Σchildren (|S_c|/|S|) Gini(S_c)；选择使 Gini 减少量最大的二元分裂。</div>
+<aside class="example"><p><strong>例题：</strong>父节点10个样本，其中6个正类、4个负类。分裂A：两个子节点各5个，类别分别为(4+,1−)和(2+,3−)；分裂B：子节点为6个(3+,3−)和4个(3+,1−)。比较两种分裂。</p><ol class="steps">
+<li>父节点 Gini=1−(6/10)²−(4/10)²=0.48。</li>
+<li>A：G₁=1−0.8²−0.2²=0.32，G₂=1−0.4²−0.6²=0.48；加权值=0.5×0.32+0.5×0.48=0.40，减少0.08。</li>
+<li>B：左 G=1−0.5²−0.5²=0.50，右 G=1−0.75²−0.25²=0.375；加权值=0.6×0.50+0.4×0.375=0.45，减少0.03。</li>
+</ol><p><strong>参考答案：</strong>A 的 Gini 减少量0.08大于B的0.03，因此优先选择分裂A。</p>
+</aside></article>
+<article><h3>6. 决策树剪枝与过拟合</h3><p>过拟合表现为模型在训练集上效果很好，但在新样本或测试集上泛化较差。决策树分支过多、过细可能导致过拟合。</p>
+<ul><li>预剪枝：在树生长过程中提前停止或限制分裂。</li><li>后剪枝：先让树充分生长，再删去或合并多余分支。</li><li>核心作用：简化模型、防止过拟合、提高泛化能力。</li></ul>
+<aside class="example"><p><strong>例题：</strong>某决策树训练准确率99%，测试准确率只有70%。可采取什么树结构优化措施？其作用是什么？</p><ol class="steps">
+<li>训练与测试表现差距大，提示可能过拟合。</li>
+<li>可采用预剪枝或后剪枝，去除过细、冗余分支。</li>
+</ol><p><strong>参考答案：</strong>进行决策树剪枝；作用是简化模型、降低过拟合风险、提高对未见样本的泛化能力。</p>
+</aside></article>
+<article><h3>7. 朴素贝叶斯与「朴素」的含义</h3><div class="formula-box">贝叶斯定理：P(H|X) = P(X|H)P(H) / P(X)</div>
+<p>「朴素」指给定类别后，各属性之间条件独立。因此 P(X|Cᵢ)=∏ₖ P(xₖ|Cᵢ)。离散属性常用计数频率，连续属性可假设高斯分布。比较类别时，P(X) 对所有类别相同，可只比较 P(X|Cᵢ)P(Cᵢ)。</p>
+<aside class="example"><p><strong>例题：</strong>weather 数据中 X={rain,hot,normal,weak}。yes 类9个，对应概率因子依次为3/9、2/9、6/9、6/9，P(yes)=9/14；no 类5个，对应为2/5、2/5、1/5、2/5，P(no)=5/14。比较两类未归一化后验。</p><ol class="steps">
+<li>yes：(3/9)×(2/9)×(6/9)×(6/9)×(9/14)≈0.02116。</li>
+<li>no：(2/5)×(2/5)×(1/5)×(2/5)×(5/14)≈0.00457。</li>
+<li>0.02116&gt;0.00457，因此预测为 yes。</li>
+</ol><p><strong>参考答案：</strong>yes 约0.0212，no 约0.0046；预测 play=yes。</p>
+<p><strong>待核实 / 注意：</strong>素材中 no 类曾写0.0082，与所给频率连乘不一致；正确核算约0.00457，但不改变 yes 的结论。PPT 数值口径标为「待核实」。</p>
+</aside></article>
+<article><h3>8. K 近邻 KNN</h3><ol><li>计算待预测样本与训练样本的距离。</li><li>找出距离最近的 K 个样本。</li><li>统计这 K 个样本的类别，按少数服从多数预测。</li></ol>
+<p>KNN 不需要显式训练建模，属于惰性学习。缺点包括属性等权、样本较大时预测开销高，K 值和距离度量会影响结果。</p>
+<aside class="example"><p><strong>例题：</strong>训练样本：A(0,0)为+，B(1,0)为+，C(0,2)为−，D(3,0)为−。查询 X=(1,1)，取 K=3，按欧氏距离和多数表决预测。</p><ol class="steps">
+<li>d(X,A)=√2≈1.414，d(X,B)=1，d(X,C)=√2≈1.414，d(X,D)=√5≈2.236。</li>
+<li>最近3个为A、B、C，类别为+、+、−。</li>
+<li>两票+多于一票−。</li>
+</ol><p><strong>参考答案：</strong>X 预测为 + 类；KNN 无需先训练显式模型。</p>
+</aside></article>
+<article><h3>9. 混淆矩阵与 P、R、F1</h3><div class="table-wrap"><table><thead><tr><th>实际 \ 预测</th><th>预测为正</th><th>预测为负</th></tr></thead><tbody><tr><td>实际为正</td><td>TP 真正例</td><td>FN 假反例</td></tr><tr><td>实际为负</td><td>FP 假正例</td><td>TN 真反例</td></tr></tbody></table></div>
+<div class="formula-box">Accuracy = (TP+TN)/(TP+FN+FP+TN)</div>
+<div class="formula-box">查准率 P = TP/(TP+FP)；查全率 R = TP/(TP+FN)；F1 = 2PR/(P+R)</div>
+<div class="note-box">查准率看「预测为正的里面有多少真为正」；查全率看「实际为正的里面找回了多少」。</div>
+<aside class="example"><p><strong>例题：</strong>某分类器 TP=40、FN=10、FP=5、TN=45。求准确率、P、R、F1。</p><ol class="steps">
+<li>样本总数 C=40+10+5+45=100；准确率=(40+45)/100=0.85。</li>
+<li>P=40/(40+5)=40/45≈0.8889。</li>
+<li>R=40/(40+10)=0.8。</li>
+<li>F1=2×(40/45)×0.8/((40/45)+0.8)=16/19≈0.8421。</li>
+</ol><p><strong>参考答案：</strong>准确率85%；P≈0.889；R=0.8；F1≈0.842。</p>
+</aside></article>
+<article><h3>10. 数据集划分与交叉验证</h3><ul><li>保持法：按比例划分训练集和测试集，课堂常提约2/3训练、1/3测试。</li><li>随机子抽样：多次随机划分并重复评估。</li><li>k 折交叉验证：把数据分成 k 份，轮流用其中1份测试、其余 k−1份训练，最后汇总；常用 k=10。</li><li>留一法：每次只留1个样本作测试，是 k 折的特殊情况。</li></ul>
+<aside class="example"><p><strong>例题：</strong>简述10折交叉验证的基本过程。</p><ol class="steps">
+<li>将数据大致分成10份。</li>
+<li>第1次用第1份测试、其余9份训练；依次轮换10次。</li>
+<li>汇总10次评估结果。</li>
+</ol><p><strong>参考答案：</strong>轮流使用每1份作为测试集、其余9份作为训练集，共训练和评估10次，再汇总结果。</p>
+</aside></article>
+<article><h3>11. 回归概念与一元线性回归</h3><p>回归预测连续数值。一元线性回归形式为 y=w₀+w₁x，可用最小二乘估计参数；多元回归和非线性回归按课程要求只掌握概念与应用，不考大题。</p>
+<div class="formula-box">w₁ = Σ(xᵢ−x̄)(yᵢ−ȳ) / Σ(xᵢ−x̄)²；w₀ = ȳ−w₁x̄</div>
+<aside class="example"><p><strong>例题：</strong>判断：「根据历史面积和成交价格建立模型预测下一套房屋价格」属于分类还是回归？是否需要在本章准备完整回归大题？</p><ol class="steps">
+<li>预测目标是连续价格，因此是回归。</li>
+<li>按录音要求，回归只考概念与应用场景，不考大题。</li>
+</ol><p><strong>参考答案：</strong>属于回归；重点准备概念和应用场景，不按回归大题复习。</p>
+</aside></article>
+<h3>章节练习</h3>
+<article class="noscript-question"><h4>3-1 [选择题] 下列任务中，最适合用回归模型解决的是哪一项？</h4>
+<ol type="A"><li>判断邮件是否为垃圾邮件</li><li>预测下月销售额</li><li>判断贷款是否拖欠</li><li>识别图像中是否包含猫</li></ol>
+<p><strong>答案：</strong>预测下月销售额</p><p>销售额是连续数值；其余三项都是离散类别判断。</p>
+</article>
+<article class="noscript-question"><h4>3-2 [选择题] ID3、C4.5、CART 分别主要使用什么进行节点属性选择？</h4>
+<ol type="A"><li>信息增益、信息增益率、Gini系数</li><li>Gini系数、信息增益、欧氏距离</li><li>信息增益率、支持度、置信度</li><li>信息增益、Gini系数、Jaccard系数</li></ol>
+<p><strong>答案：</strong>信息增益、信息增益率、Gini系数</p><p>ID3＝信息增益，C4.5＝信息增益率，CART＝Gini系数。</p>
+</article>
+<article class="noscript-question"><h4>3-3 [填空题] 朴素贝叶斯中的「朴素」是指：给定类别后，各属性之间相互____。</h4>
+<p><strong>可接受答案：</strong>独立 / 条件独立 / 相互独立 / 条件相互独立</p><p>因此可以把各属性的条件概率连乘，但这一假设在实际数据中不一定完全成立。</p>
+</article>
+<article class="noscript-question"><h4>3-4 [判断题] KNN 需要先从训练数据中训练出一个显式的参数模型，才能对新样本进行预测。</h4>
+<ol type="A"><li>正确</li><li>错误</li></ol>
+<p><strong>答案：</strong>错误</p><p>KNN 不需要显式训练建模，预测时计算距离并寻找最近的 K 个样本进行多数表决。</p>
+</article>
+<article class="noscript-question"><h4>3-5 [选择题] 在10折交叉验证中，每一轮通常如何使用数据？</h4>
+<ol type="A"><li>10份全部用于训练，不再测试</li><li>用其中1份测试、其余9份训练，轮流进行10次</li><li>只用第1份训练，其余9份测试</li><li>每次随机选1个样本测试，只进行1次</li></ol>
+<p><strong>答案：</strong>用其中1份测试、其余9份训练，轮流进行10次</p><p>k折交叉验证轮流以每一份作为测试集，其余 k−1 份作为训练集，最后汇总。</p>
+</article>
+<article class="noscript-question"><h4>3-6 [计算题] 某节点S有10个样本，其中6个属于正类、4个属于负类。按属性A划分为两组：S₁有5个样本（4正1负），S₂有5个样本（2正3负）。求：①Entropy(S)；②两组的熵；③Gain(S,A)。参考：log₂0.4≈−1.322，log₂0.6≈−0.737，log₂0.8≈−0.322。</h4>
+<ol><li>已知：父节点 p₊=0.6、p₋=0.4；S₁为0.8/0.2；S₂为0.4/0.6。</li><li>父节点：Entropy(S)=−0.6log₂0.6−0.4log₂0.4≈0.442+0.529=0.971。</li><li>S₁：−0.8log₂0.8−0.2log₂0.2≈0.258+0.464=0.722（log₂0.2≈−2.322）。</li><li>S₂：−0.4log₂0.4−0.6log₂0.6≈0.529+0.442=0.971。</li><li>条件熵=(5/10)×0.722+(5/10)×0.971≈0.8465。</li><li>用未舍入的熵计算，条件熵≈0.846439，Gain≈0.124511，即约0.1245（保留三位小数为0.125）。</li></ol>
+<p><strong>参考答案：</strong>Entropy(S)≈0.971；Entropy(S₁)≈0.722；Entropy(S₂)≈0.971；Gain≈0.1245（保留三位小数约0.125）。</p>
+</article>
+<article class="noscript-question"><h4>3-7 [计算题] 某属性A把14个样本划分为5、5、4三组，已知 Gain(S,A)=0.246。计算 SplitE(S,A) 和 GainRatio(S,A)（结果保留3位小数，log₂(5/14)≈−1.485，log₂(4/14)≈−1.807）。</h4>
+<ol><li>公式：SplitE=−Σ(|Sᵥ|/|S|)log₂(|Sᵥ|/|S|)。</li><li>代入：−2×(5/14)×log₂(5/14)−(4/14)×log₂(4/14)。</li><li>计算：2×(5/14)×1.485+(4/14)×1.807≈1.061+0.516=1.577；用未舍入对数计算为1.577406，保留三位小数同样是1.577。</li><li>GainRatio=Gain/SplitE=0.246/1.577≈0.156。</li></ol>
+<p><strong>参考答案：</strong>SplitE≈1.577；GainRatio≈0.156。</p>
+</article>
+<article class="noscript-question"><h4>3-8 [计算题] 父节点有10个样本（6正4负）。属性A的二元分裂为：左5个（4正1负），右5个（2正3负）。计算父节点Gini、分裂后的加权Gini和Gini减少量。</h4>
+<ol><li>Gini(t)=1−Σpⱼ²。父节点=1−0.6²−0.4²=1−0.36−0.16=0.48。</li><li>左节点=1−0.8²−0.2²=1−0.64−0.04=0.32。</li><li>右节点=1−0.4²−0.6²=1−0.16−0.36=0.48。</li><li>加权Gini=(5/10)×0.32+(5/10)×0.48=0.40。</li><li>减少量=0.48−0.40=0.08。</li></ol>
+<p><strong>参考答案：</strong>父Gini=0.48；子节点Gini分别为0.32、0.48；加权Gini=0.40；减少量=0.08。</p>
+</article>
+<article class="noscript-question"><h4>3-9 [计算题] 给定类别C₁的先验 P(C₁)=0.6，且三个属性在C₁下的条件概率分别为0.8、0.5、0.4；类别C₂的先验 P(C₂)=0.4，对应条件概率分别为0.3、0.6、0.5。按朴素贝叶斯的条件独立假设，计算两类的 P(X|C)P(C)，并判断预测类别。</h4>
+<ol><li>朴素假设：P(X|C)=∏P(xₖ|C)。</li><li>C₁：P(X|C₁)P(C₁)=0.8×0.5×0.4×0.6=0.16×0.6=0.096。</li><li>C₂：P(X|C₂)P(C₂)=0.3×0.6×0.5×0.4=0.09×0.4=0.036。</li><li>0.096&gt;0.036；P(X)相同，无需归一化即可预测C₁。</li></ol>
+<p><strong>参考答案：</strong>C₁为0.096，C₂为0.036；预测C₁。</p>
+</article>
+<article class="noscript-question"><h4>3-10 [计算题] 训练样本：A(0,0)类别+，B(1,0)类别+，C(0,2)类别−，D(3,0)类别−。查询X=(1,1)，K=3，使用欧氏距离。写出距离、最近邻和预测类别。</h4>
+<ol><li>公式：d=sqrt((x₁−y₁)²+(x₂−y₂)²)。</li><li>d(X,A)=√((1−0)²+(1−0)²)=√2≈1.414；d(X,B)=√((1−1)²+(1−0)²)=1；d(X,C)=√((1−0)²+(1−2)²)=√2≈1.414；d(X,D)=√((1−3)²+(1−0)²)=√5≈2.236。</li><li>最近3个为A、B、C，类别+,+,−，多数票为+。</li></ol>
+<p><strong>参考答案：</strong>d(X,A)=√2≈1.414，d(X,B)=1，d(X,C)=√2≈1.414，d(X,D)=√5≈2.236；最近3个为A、B、C；预测+。</p>
+</article>
+<article class="noscript-question"><h4>3-11 [计算题] 混淆矩阵为 TP=40、FN=10、FP=5、TN=45。计算查准率P、查全率R和F1。</h4>
+<ol><li>P=TP/(TP+FP)=40/(40+5)=40/45≈0.8889。</li><li>R=TP/(TP+FN)=40/(40+10)=40/50=0.8。</li><li>F1=2PR/(P+R)=2×(40/45)×(4/5)/((40/45)+(4/5))=16/19≈0.8421。</li></ol>
+<p><strong>参考答案：</strong>P=40/45≈0.889；R=0.8；F1=16/19≈0.842。</p>
+</article>
+<article class="noscript-question"><h4>3-12 [计算题] A队获胜概率0.65，B队获胜概率0.35。A获胜时比赛在B主场的概率0.30，B获胜时在B主场的概率0.75。已知比赛在B主场，求A、B各自获胜的后验概率，并判断谁更可能获胜。</h4>
+<ol><li>设X表示在B主场。全概率：P(X)=0.30×0.65+0.75×0.35=0.195+0.2625=0.4575。</li><li>贝叶斯：P(A|X)=P(X|A)P(A)/P(X)=0.195/0.4575≈0.4262。</li><li>P(B|X)=0.2625/0.4575≈0.5738。</li><li>0.5738&gt;0.4262，因此B队胜出的可能性更大。</li></ol>
+<p><strong>参考答案：</strong>P(B主场)=0.4575；P(A胜|B主场)≈0.4262；P(B胜|B主场)≈0.5738；B更可能获胜。</p>
+</article>
+<article class="noscript-question"><h4>3-13 [简答题] 简述分类的一般步骤，并说明训练集和测试集的作用。</h4>
+<ol><li>划分数据。</li><li>训练集用于学习模型。</li><li>测试集用于评估泛化效果。</li><li>把通过评估的模型用于未知类别样本。</li></ol>
+<p><strong>参考答案：</strong>划分训练集和测试集；训练集用于建模，测试集用于评估；最后用于未知样本预测。</p>
+</article>
+<article class="noscript-question"><h4>3-14 [简答题] 什么是决策树剪枝？为什么要剪枝？</h4>
+<ol><li>树过深、分支过细可能拟合训练数据中的噪声。</li><li>预剪枝限制生长，后剪枝删除多余分支。</li><li>最终目的是简化模型并提高对新数据的预测能力。</li></ol>
+<p><strong>参考答案：</strong>删去或合并多余分支，以简化模型、防止过拟合、提高泛化能力。</p>
+</article>
+<article class="noscript-question"><h4>3-15 [简答题] 简述保持法、随机子抽样和k折交叉验证的基本思路，不要求计算。</h4>
+<ol><li>保持法：按比例一次性划分。</li><li>随机子抽样：重复随机划分，得到较稳定的评估。</li><li>k折：轮换测试折，使每个样本都有机会作为测试数据。</li></ol>
+<p><strong>参考答案：</strong>保持法一次划分训练/测试集；随机子抽样多次随机划分；k折交叉验证轮流使用k份中的1份测试、其余训练并汇总。</p>
+</article>
+</section>
+<section class="noscript-chapter"><h2>第四章 聚类</h2><p>必考大题章节：能逐轮写出 K-Means 的样本分配和质心更新；掌握一趟聚类、层次与 DBSCAN 基本思路。</p>
+<article><h3>1. 聚类定义与方法分类</h3><p>聚类把相似对象聚成簇，使簇内对象尽量相似、簇间对象尽量不同。簇不是事先给定的，簇的数目和结构通常也没有事先假定，因此属于无监督学习。</p>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>代表算法或思路</th></tr></thead><tbody><tr><td>基于划分</td><td>K-Means、K-Medoids</td></tr><tr><td>基于层次</td><td>凝聚（自下而上）、分裂（自上而下），如 BIRCH、CURE</td></tr><tr><td>基于密度</td><td>DBSCAN、OPTICS，可发现任意形状的簇并识别噪声</td></tr><tr><td>基于图</td><td>Chameleon、SNN；图方法计算量较大，考查概率很低</td></tr><tr><td>基于网格</td><td>STING 等</td></tr><tr><td>基于模型</td><td>EM 等，可用概率表示对象属于各簇的可能性</td></tr></tbody></table></div>
+<aside class="example"><p><strong>例题：</strong>把未带类别标签的客户按消费距离分成若干组，属于什么任务？它与分类最核心的区别是什么？</p><ol class="steps">
+<li>客户没有预先给定的类标号，目标是按相似性形成簇：聚类。</li>
+<li>分类有训练标签，聚类无监督且簇结构通常未知。</li>
+</ol><p><strong>参考答案：</strong>属于聚类。分类是有监督学习，聚类是无监督学习。</p>
+</aside></article>
+<article><h3>2. K-Means 完整迭代</h3><ol><li>选择 k 个初始簇中心。</li><li>分配步骤：把每个对象分到距离最近的中心所在簇。</li><li>更新步骤：把每个簇的均值作为新中心。</li><li>重复分配与更新，直到中心基本不变或达到停止条件。</li></ol>
+<p>缺点：k 较难事先确定、结果对初始中心敏感、难以发现非凸或大小差异很大的簇。</p>
+<div class="table-wrap"><table><thead><tr><th>点</th><th>x</th><th>y</th></tr></thead><tbody><tr><td>P1</td><td>3</td><td>4</td></tr><tr><td>P2</td><td>3</td><td>6</td></tr><tr><td>P3</td><td>7</td><td>3</td></tr><tr><td>P4</td><td>4</td><td>7</td></tr><tr><td>P5</td><td>3</td><td>8</td></tr><tr><td>P6</td><td>8</td><td>5</td></tr><tr><td>P7</td><td>4</td><td>5</td></tr><tr><td>P8</td><td>4</td><td>1</td></tr><tr><td>P9</td><td>7</td><td>4</td></tr><tr><td>P10</td><td>5</td><td>5</td></tr></tbody></table></div>
+<aside class="example"><p><strong>例题：</strong>对上表10个点取 k=2，初始中心为 P7(4,5)、P10(5,5)。按欧氏距离完成前两轮分配与中心更新。</p><ol class="steps">
+<li>第1轮分配：C1={P7,P1,P2,P4,P5,P8}，C2={P10,P3,P6,P9}。逐点比较到(4,5)和(5,5)的距离，例如P8到两中心为4与√17，所以入C1；P3为√13与√8，所以入C2。</li>
+<li>第1轮更新：C1中心=((4+3+3+4+3+4)/6,(5+4+6+7+8+1)/6)=(21/6,31/6)=(3.5,5.167)；C2中心=((5+7+8+7)/4,(5+3+5+4)/4)=(27/4,17/4)=(6.75,4.25)。</li>
+<li>PPT第2轮所列分配为：C1={P1,P2,P4,P5,P7,P10}，C2={P3,P6,P8,P9}，即P10转入C1、P8转入C2。</li>
+<li>按PPT这一分配更新：C1=(22/6,35/6)≈(3.667,5.833)；C2=(26/4,13/4)=(6.5,3.25)。</li>
+<li>严格按第1轮中心(3.5,5.167)与(6.75,4.25)复核，P8到两中心的距离约为4.197和4.257，仍应归入C1。因此欧氏距离直接计算时，第2轮为C1={P1,P2,P4,P5,P7,P8,P10}、C2={P3,P6,P9}，新中心为(26/7,36/7)≈(3.714,5.143)和(22/3,4)≈(7.333,4)。PPT该步归属与严格核算的差异待核实。</li>
+<li>之后继续执行「分配—更新」，直到中心不再明显变化；题目只要求前两轮时，写到新中心即可。考试以任课教师最终口径为准，同时应在答卷上保留距离比较与求和过程。</li>
+</ol><p><strong>参考答案：</strong>第1轮中心(3.5,5.167)、(6.75,4.25)；PPT第2轮中心约(3.667,5.833)、(6.5,3.25)。严格欧氏距离复核时P8仍属C1，第2轮修正中心约(3.714,5.143)、(7.333,4.000)，差异待核实。</p>
+</aside></article>
+<article><h3>3. 一趟聚类</h3><ol><li>按给定顺序读入对象。</li><li>将新对象与已有簇的质心比较，找到最近的簇。</li><li>若最小距离超过阈值 r，则新建一个簇；否则并入最近簇并更新质心。</li><li>只需扫描一遍数据，计算量近似线性，结果会受读入顺序和 r 影响。</li></ol>
+<aside class="example"><p><strong>例题：</strong>一维点按 1,2,8,9 的顺序读入，阈值 r=3。新点到簇质心的距离超过 r 就新建簇，否则加入并更新均值。写出聚类过程。</p><ol class="steps">
+<li>读入1：新建C1，质心1。</li>
+<li>读入2：|2−1|=1≤3，加入C1，新质心(1+2)/2=1.5。</li>
+<li>读入8：到C1质心距离|8−1.5|=6.5&gt;3，新建C2，质心8。</li>
+<li>读入9：到C2距离|9−8|=1≤3，加入C2，新质心8.5。</li>
+</ol><p><strong>参考答案：</strong>C1={1,2}，质心1.5；C2={8,9}，质心8.5。</p>
+</aside></article>
+<article><h3>4. 层次聚类：聚合与分裂</h3><ul><li>凝聚（聚合，自下而上）：开始把每个对象看作一个簇，逐步合并最相近的簇。</li><li>分裂（自上而下）：开始把所有对象看作一个簇，逐步分裂成较小的簇。</li></ul>
+<p>按录音要求，不要求掌握具体层次合并计算流程。</p>
+<aside class="example"><p><strong>例题：</strong>「最初每个样本各自成簇，然后不断合并相近簇」和「最初所有样本同属一簇，然后逐步拆分」分别是什么层次聚类思路？</p><ol class="steps">
+<li>自下而上、不断合并：凝聚/聚合。</li>
+<li>自上而下、不断拆分：分裂。</li>
+</ol><p><strong>参考答案：</strong>前者是凝聚（聚合）；后者是分裂。</p>
+</aside></article>
+<article><h3>5. DBSCAN 密度聚类</h3><p>DBSCAN 用 Eps 邻域和 MinPts 描述局部密度。核心点的 Eps 邻域内至少包含 MinPts 个点；边界点落在核心点邻域内但自身不一定满足核心点条件；不属于任何簇的点可视为噪声。</p>
+<p>需理解直接密度可达、密度可达、密度相连，以及密度相连点形成簇的思想。它可以发现任意形状的簇，并能识别噪声；具体计算掌握到课后作业难度。</p>
+<aside class="example"><p><strong>例题：</strong>若 MinPts=3（计数包含点自身），点p的Eps邻域内共有4个点，点q位于p的邻域内但q自身邻域只有2个点。p和q分别更可能是什么点？</p><ol class="steps">
+<li>p的邻域点数4≥3，满足核心点条件：核心点。</li>
+<li>q位于核心点p的邻域内，但自身不满足核心点条件：边界点。</li>
+</ol><p><strong>参考答案：</strong>p为核心点，q为边界点。是否为噪声还要看它是否属于某个密度相连的簇。</p>
+</aside></article>
+<article><h3>6. 图聚类、EM 与聚类评价</h3><p>Chameleon 可结合 k 近邻图、图划分和层次合并，用相对互连度 RI、相对紧密度 RC 衡量合并；因计算量大，考查概率很低。</p>
+<p>EM 是基于模型的软聚类思路：期望步计算对象属于各簇的概率，最大化步更新模型参数。聚类评价可使用 CH、DB、Dunn、Xie-Beni 等内部指标和外部指标；CH 通常越大越好，具体指标口径以课件为准。</p>
+<aside class="example"><p><strong>例题：</strong>判断：Chameleon 属于基于图的聚类，考试要求与 K-Means 一样掌握完整大规模计算。</p><ol class="steps">
+<li>Chameleon 确实属于图聚类。</li>
+<li>但录音明确说明图聚类计算量大、考的概率很低，只需掌握基础概念。</li>
+</ol><p><strong>参考答案：</strong>前半句正确，后半句不符合本课程复习要求；Chameleon 只需了解，不按 K-Means 大题准备。</p>
+</aside></article>
+<h3>章节练习</h3>
+<article class="noscript-question"><h4>4-1 [选择题] 关于聚类，下列说法正确的是哪一项？</h4>
+<ol type="A"><li>训练样本必须预先带有类别标号</li><li>簇的数目和结构通常事先完全确定</li><li>聚类是无监督学习，目标是使簇内相似、簇间相异</li><li>聚类只能发现球形簇，不能识别噪声</li></ol>
+<p><strong>答案：</strong>聚类是无监督学习，目标是使簇内相似、簇间相异</p><p>聚类无预先类标号，追求簇内高相似、簇间低相似；不同算法能力不同，例如 DBSCAN 可发现任意形状簇并识别噪声。</p>
+</article>
+<article class="noscript-question"><h4>4-2 [填空题] K-Means 在每次迭代中先把对象分配给最近的中心，再把每个簇的____作为新的簇中心。</h4>
+<p><strong>可接受答案：</strong>均值 / 平均值 / 均值中心 / 质心 / 均值（质心）</p><p>K-Means 的名称即来自用簇内对象均值更新中心。</p>
+</article>
+<article class="noscript-question"><h4>4-3 [判断题] 层次聚类只有自下而上的凝聚方式，没有自上而下的分裂方式。</h4>
+<ol type="A"><li>正确</li><li>错误</li></ol>
+<p><strong>答案：</strong>错误</p><p>层次聚类包括凝聚（聚合）和分裂两种基本思路。</p>
+</article>
+<article class="noscript-question"><h4>4-4 [简答题] 写出 K-Means 的基本迭代步骤，并列出至少两个缺点。</h4>
+<ol><li>初始化：确定k并选择初始中心。</li><li>分配：每个点加入最近中心对应的簇。</li><li>更新：重新计算各簇均值作为中心。</li><li>迭代：重复分配和更新，直到中心稳定或达到停止条件。</li><li>缺点任选两个：k难确定、初值敏感、对非凸/大小差异簇效果差、可能受离群点影响。</li></ol>
+<p><strong>参考答案：</strong>选初始k个中心 → 按最近中心分配 → 按簇均值更新中心 → 迭代至稳定。缺点：k难定、对初始中心敏感、难发现非凸或大小差异大的簇。</p>
+</article>
+<article class="noscript-question"><h4>4-5 [计算题] 10个点为P1(3,4)、P2(3,6)、P3(7,3)、P4(4,7)、P5(3,8)、P6(8,5)、P7(4,5)、P8(4,1)、P9(7,4)、P10(5,5)。k=2，初始中心为P7(4,5)和P10(5,5)。按欧氏距离完成前两轮分配和中心更新。</h4>
+<ol><li>第1轮分配：逐点比较到(4,5)与(5,5)的距离，得到C1={P7,P1,P2,P4,P5,P8}，C2={P10,P3,P6,P9}。</li><li>第1轮C1更新：x和=21，y和=31，n=6，所以中心=(21/6,31/6)=(3.5,5.167)。</li><li>第1轮C2更新：x和=27，y和=17，n=4，所以中心=(27/4,17/4)=(6.75,4.25)。</li><li>PPT第2轮分配：C1={P1,P2,P4,P5,P7,P10}，C2={P3,P6,P8,P9}。</li><li>按PPT分配，第2轮C1：x和=22，y和=35，n=6，中心=(22/6,35/6)≈(3.667,5.833)；C2：x和=26，y和=13，n=4，中心=(26/4,13/4)=(6.5,3.25)。</li><li>严格距离复核：P8到C1中心约4.197，到C2中心约4.257，应仍属C1；此时第2轮C1增加P8，共7点，x和=26、y和=36，中心=(26/7,36/7)≈(3.714,5.143)，C2={P3,P6,P9}，中心=(22/3,4)≈(7.333,4.000)。PPT该步差异待核实。</li><li>若题目要求继续迭代，应重复上述过程直到中心不再变化；不能仅凭前两轮就声称已经收敛。</li></ol>
+<p><strong>参考答案：</strong>第1轮：C1={P7,P1,P2,P4,P5,P8}，中心(3.5,5.167)；C2={P10,P3,P6,P9}，中心(6.75,4.25)。PPT第2轮：C1={P1,P2,P4,P5,P7,P10}，中心(3.667,5.833)；C2={P3,P6,P8,P9}，中心(6.5,3.25)。严格欧氏距离复核的P8归属差异见解析，待核实。</p>
+</article>
+<article class="noscript-question"><h4>4-6 [计算题] 一维点按1,2,8,9顺序读入，阈值r=3。若新点到最近簇质心的距离≤r则加入并更新均值，否则新建簇。写出最终簇及质心。</h4>
+<ol><li>1读入后新建C1，质心1。</li><li>2到1的距离1≤3，加入C1，质心更新为1.5。</li><li>8到1.5的距离6.5&gt;3，新建C2，质心8。</li><li>9到8的距离1≤3，加入C2，质心更新为8.5。</li><li>最终：C1={1,2}，质心1.5；C2={8,9}，质心8.5。</li></ol>
+<p><strong>参考答案：</strong>C1={1,2}，质心1.5；C2={8,9}，质心8.5。</p>
+</article>
+<article class="noscript-question"><h4>4-7 [选择题] 在 DBSCAN 中，判断一个点是否为核心点，主要依据是什么？</h4>
+<ol type="A"><li>它是否位于所有簇的几何中心</li><li>其Eps邻域内的点数是否达到MinPts</li><li>它的类别标号是否已知</li><li>它到所有其他点的距离是否完全相等</li></ol>
+<p><strong>答案：</strong>其Eps邻域内的点数是否达到MinPts</p><p>核心点要求 Eps 邻域内的点数达到 MinPts；边界点可位于核心点邻域内但自身不满足核心点条件。</p>
+</article>
+<article class="noscript-question"><h4>4-8 [简答题] 简述 DBSCAN 中核心点、边界点和噪声点的区别，并说明其发现任意形状簇的能力。</h4>
+<ol><li>核心点：Eps邻域内点数≥MinPts。</li><li>边界点：在核心点邻域内，但自身不满足核心点条件。</li><li>噪声点：不属于任何簇的点。</li><li>算法沿密度可达关系扩展簇，因此不局限于球形簇。</li></ol>
+<p><strong>参考答案：</strong>核心点邻域密度达到MinPts；边界点位于核心点邻域但自身密度不足；噪声点不属于任何密度相连的簇。按密度相连关系扩展，可发现非凸、任意形状的簇。</p>
+</article>
+<article class="noscript-question"><h4>4-9 [选择题] 下列关于聚类方法的说法，符合本课程复习要求的是哪一项？</h4>
+<ol type="A"><li>Chameleon属于基于密度的算法，必须完成大规模手算</li><li>EM可通过期望步和最大化步进行基于概率的软聚类</li><li>层次聚类只要求掌握K-Means质心更新</li><li>DBSCAN只能发现球形簇且不能处理噪声</li></ol>
+<p><strong>答案：</strong>EM可通过期望步和最大化步进行基于概率的软聚类</p><p>EM通过期望步计算归属概率、最大化步更新参数。Chameleon属图聚类且只作低概率了解；层次聚类考聚合/分裂思路；DBSCAN可发现任意形状簇并识别噪声。</p>
+</article>
+</section>
+<section class="noscript-chapter"><h2>第五章 关联分析</h2><p>必考大题：掌握支持度、置信度、强规则、Apriori 剪枝和频繁项集生成；计算时可用字母代替商品。</p>
+<article><h3>1. 项集、支持度与置信度</h3><p>项集是项的集合，包含 k 个项的项集称为 k-项集。支持度计数 σ(X) 是事务库中包含 X 的事务数；支持度 s(X)=σ(X)/|T|。</p>
+<p>关联规则形如 X→Y，其中 X⊂I、Y⊂I，且 X∩Y=∅。</p>
+<div class="formula-box">支持度：s(X→Y) = σ(X∪Y) / |T|</div>
+<div class="formula-box">置信度：c(X→Y) = σ(X∪Y) / σ(X)</div>
+<div class="note-box">支持度看整条规则在全部事务中出现的比例；置信度看包含 X 的事务中同时包含 Y 的比例。分母不同，考试务必写清。</div>
+<aside class="example"><p><strong>例题：</strong>4条事务：T100={Cola,Egg,Ham}，T200={Cola,Diaper,Beer}，T300={Cola,Diaper,Beer,Ham}，T400={Diaper,Beer}。求 {Diaper}→{Beer} 的支持度和置信度。</p><ol class="steps">
+<li>总事务数 |T|=4。同时包含 Diaper 和 Beer 的是T200、T300、T400，所以 σ(Diaper∪Beer)=3。</li>
+<li>包含 Diaper 的事务也是T200、T300、T400，所以 σ(Diaper)=3。</li>
+<li>支持度 s=3/4=0.75=75%。</li>
+<li>置信度 c=3/3=1=100%。</li>
+</ol><p><strong>参考答案：</strong>支持度75%，置信度100%。</p>
+</aside></article>
+<article><h3>2. 强关联规则与关联分析两步任务</h3><p>若规则的支持度和置信度都大于或等于给定最小阈值（按题干的「大于」或「不小于」表述执行），称为强关联规则。</p>
+<ol><li>找出所有满足最小支持度的频繁项集。</li><li>由频繁项集产生满足最小置信度的关联规则。</li></ol>
+<p>关联分析可用于购物篮促销、货架摆放、医疗症状与疾病共现分析、网页联系挖掘等；发现的是共现关系，不自动代表因果。</p>
+<aside class="example"><p><strong>例题：</strong>若 minsup=0.5、minconf=0.75，上一例 {Diaper}→{Beer} 的 s=0.75、c=1。它是否为强规则？</p><ol class="steps">
+<li>比较支持度：0.75≥0.5。</li>
+<li>比较置信度：1≥0.75。</li>
+<li>两个条件同时满足。</li>
+</ol><p><strong>参考答案：</strong>是强关联规则。本题0.75&gt;0.5、1&gt;0.75，即使题干要求严格「大于」也满足；只有指标恰好等于阈值时，才需要区分「大于」和「大于等于」。</p>
+</aside></article>
+<article><h3>3. Apriori 先验原理与候选剪枝</h3><p>Apriori 性质：频繁项集的所有子集都是频繁的；反过来，若一个项集是非频繁的，则包含它的所有超集也一定非频繁。</p>
+<p>支持度具有反单调性：项集扩大时，其支持度计数不会增加。因此可以在扫描数据库前删除含有非频繁子集的候选，减少计算量。</p>
+<aside class="example"><p><strong>例题：</strong>已知 L2={AB,AC,BC,CE}。候选 ABC 的所有2-子集为AB、AC、BC；候选 ACE 的2-子集为AC、AE、CE，其中AE不在L2。哪个候选应被前剪枝？</p><ol class="steps">
+<li>ABC 的所有2-子集都频繁，保留并扫描计数。</li>
+<li>ACE 含有非频繁子集AE，因此ACE本身必非频繁，直接剪枝。</li>
+</ol><p><strong>参考答案：</strong>ACE 被剪枝；ABC 可保留进入计数。</p>
+</aside></article>
+<article><h3>4. 频繁项集生成流程</h3><ol><li>扫描事务库，统计候选1-项集 C1 的支持度，得到频繁1-项集 L1。</li><li>由 Lₖ₋₁ 产生候选 k-项集 Cₖ。</li><li>根据先验原理进行前剪枝：若候选的某个(k−1)-子集不频繁，则删除。</li><li>扫描数据库统计剩余候选的支持度，保留满足 minsup 的项集得到 Lₖ。</li><li>重复直到不能产生新的频繁项集；最终合并各阶 Lₖ。</li></ol>
+<aside class="example"><p><strong>例题：</strong>教材例题最小支持度计数为2。C1中面包A、牛奶B、啤酒C、花生D、尿布E的计数为3、3、3、1、2；C2统计后得到AB=3、AC=2、AE=1、BC=2、BE=1、CE=2。继续说明L1、L2和C3剪枝。</p><ol class="steps">
+<li>L1={A,B,C,E}；D花生计数1&lt;2，被删除。</li>
+<li>L2={AB,AC,BC,CE}；AE和BE计数1&lt;2，被删除。</li>
+<li>由L2列举候选C3={ABC,ACE,BCE}。</li>
+<li>ABC的2-子集AB、AC、BC都在L2中，保留；ACE含非频繁子集AE，BCE含非频繁子集BE，均前剪枝。</li>
+<li>扫描ABC，计数为2，满足阈值，所以L3={ABC}。最终频繁项集为L1∪L2∪L3。</li>
+</ol><p><strong>参考答案：</strong>L1={A,B,C,E}，L2={AB,AC,BC,CE}，L3={ABC}；ACE、BCE因非频繁子集被剪枝。</p>
+</aside></article>
+<article><h3>5. 提升度 Lift 与规则兴趣度</h3><div class="formula-box">Lift(X→Y) = c(X→Y) / s(Y) = s(X∪Y) / (s(X)s(Y))</div>
+<ul><li>Lift&gt;1：正相关；Lift&lt;1：负相关；Lift≈1：接近独立。</li><li>高置信度不一定代表规则有用：若Y本身就很常见，即使置信度高，Lift也可能小于1。</li><li>其他兴趣度还包括兴趣因子、相关系数φ、余弦IS等，按课件要求理解。</li></ul>
+<aside class="example"><p><strong>例题：</strong>5000人中，打篮球3000人，吃麦片3750人，两者都有2000人。规则{打篮球}→{吃麦片}的置信度为2000/3000≈0.667，求Lift并解释。</p><ol class="steps">
+<li>吃麦片的先验支持度 s(Y)=3750/5000=0.75。</li>
+<li>c(X→Y)=2000/3000≈0.667。</li>
+<li>Lift=0.667/0.75≈0.889&lt;1。</li>
+<li>虽然置信度约66.7%，但低于全体人群吃麦片的先验比例75%，因此Lift&lt;1、呈负相关，规则可能误导。</li>
+<li>若单独看不打篮球者，其中吃麦片的比例为(3750−2000)/(5000−3000)=1750/2000=87.5%。</li>
+</ol><p><strong>参考答案：</strong>Lift≈0.89&lt;1，为负相关；仅看支持度和置信度不足以判断规则是否有趣。</p>
+</aside></article>
+<h3>章节练习</h3>
+<article class="noscript-question"><h4>5-1 [选择题] 关联规则 X→Y 中，X与Y应满足什么关系？</h4>
+<ol type="A"><li>X和Y必须完全相同</li><li>X⊂I、Y⊂I，且X∩Y=∅</li><li>X必须包含Y的全部项</li><li>X和Y都只能含一个项</li></ol>
+<p><strong>答案：</strong>X⊂I、Y⊂I，且X∩Y=∅</p><p>X、Y都是项集I的子集且互不相交；它们可以包含多个项。</p>
+</article>
+<article class="noscript-question"><h4>5-2 [判断题] 若一个项集是非频繁的，则包含它的所有超集也一定是非频繁的。</h4>
+<ol type="A"><li>正确</li><li>错误</li></ol>
+<p><strong>答案：</strong>正确</p><p>这是Apriori先验原理的反向表述，利用支持度反单调性进行剪枝。</p>
+</article>
+<article class="noscript-question"><h4>5-3 [填空题] 规则X→Y的支持度等于包含X∪Y的事务数除以____。</h4>
+<p><strong>可接受答案：</strong>总事务数 / 事务总数 / |T| / N / 全部事务数</p><p>支持度分母是全部事务数；置信度分母才是包含X的事务数σ(X)。</p>
+</article>
+<article class="noscript-question"><h4>5-4 [简答题] 什么是强关联规则？关联分析通常分为哪两个主要步骤？</h4>
+<ol><li>第一步：找出所有满足最小支持度的频繁项集。</li><li>第二步：从频繁项集产生满足最小置信度的规则。</li><li>强规则必须同时满足支持度和置信度阈值。</li></ol>
+<p><strong>参考答案：</strong>支持度和置信度同时达到给定阈值的规则为强规则；先产生频繁项集，再由频繁项集产生高置信度规则。</p>
+</article>
+<article class="noscript-question"><h4>5-5 [计算题] 事务库有5条事务：T1={A,B}，T2={A,B,C}，T3={A,C}，T4={B,C}，T5={A,B,C}。求规则A→B的支持度和置信度。若minsup=0.6、minconf=0.7，且阈值要求「达到」，判断是否为强规则。</h4>
+<ol><li>已知：总事务数|T|=5。</li><li>同时包含A和B的事务：T1、T2、T5，所以σ(A∪B)=3。</li><li>包含A的事务：T1、T2、T3、T5，所以σ(A)=4。</li><li>支持度公式：s=σ(A∪B)/|T|=3/5=0.6。</li><li>置信度公式：c=σ(A∪B)/σ(A)=3/4=0.75。</li><li>比较阈值：s=0.6达到0.6，c=0.75≥0.7，因此是强规则。</li></ol>
+<p><strong>参考答案：</strong>σ(A∪B)=3，σ(A)=4，|T|=5；s=0.6，c=0.75；两项均达到阈值，是强规则。</p>
+</article>
+<article class="noscript-question"><h4>5-6 [计算题] 已知频繁2-项集L2={AB,AC,BC,CE}。候选3-项集为ABC、ACE、BCE。分别检查它们的2-子集，指出哪些应在前剪枝阶段删除，并说明理由。</h4>
+<ol><li>ABC的2-子集为AB、AC、BC，均在L2中，保留。</li><li>ACE的2-子集为AC、AE、CE，其中AE不在L2，说明AE非频繁，因此ACE必非频繁，删除。</li><li>BCE的2-子集为BC、BE、CE，其中BE不在L2，因此BCE必非频繁，删除。</li><li>保留的ABC再进入数据库扫描计数。</li></ol>
+<p><strong>参考答案：</strong>ABC保留；ACE和BCE删除。ACE含非频繁AE，BCE含非频繁BE。</p>
+</article>
+<article class="noscript-question"><h4>5-7 [计算题] 最小支持度计数为2。C1中A、B、C、D、E的计数依次为3、3、3、1、2；扫描后L1去掉D。由L1得到C2，计数AB=3、AC=2、AE=1、BC=2、BE=1、CE=2。请写出L1、L2，以及由L2列举的候选ABC、ACE、BCE的前剪枝结果；若ABC扫描计数为2，写出L3和最终频繁项集。</h4>
+<ol><li>C1计数与2比较：A、B、C、E保留，D=1删除，所以L1={A,B,C,E}。</li><li>C2中AB=3、AC=2、BC=2、CE=2均达到2；AE=1、BE=1删除，所以L2={AB,AC,BC,CE}。</li><li>ABC的子集AB、AC、BC均频繁，保留；ACE含非频繁AE，BCE含非频繁BE，均前剪枝。</li><li>ABC扫描计数2，达到阈值，所以L3={ABC}。</li><li>没有新的频繁项集继续生成时，最终频繁项集为L1∪L2∪L3。</li></ol>
+<p><strong>参考答案：</strong>L1={A,B,C,E}；L2={AB,AC,BC,CE}；仅ABC保留并成为L3；最终L=L1∪L2∪L3。</p>
+</article>
+<article class="noscript-question"><h4>5-8 [计算题] 某事务库共200条事务，包含A的有80条，包含B的有100条，同时包含A和B的有60条。求A→B的支持度、置信度和Lift，并判断A与B呈正相关还是负相关。</h4>
+<ol><li>已知：|T|=200，σ(A)=80，σ(B)=100，σ(A∪B)=60。</li><li>支持度：s=60/200=0.3。</li><li>置信度：c=60/80=0.75。</li><li>B的支持度：s(B)=100/200=0.5。</li><li>Lift=c/s(B)=0.75/0.5=1.5&gt;1，因此呈正相关。</li></ol>
+<p><strong>参考答案：</strong>s=0.3，c=0.75，s(B)=0.5，Lift=1.5；正相关。</p>
+</article>
+<article class="noscript-question"><h4>5-9 [简答题] 为什么高置信度的关联规则仍可能具有误导性？请结合Lift说明。</h4>
+<ol><li>置信度只比较包含X的事务中Y的比例。</li><li>还需与Y在全部事务中的常见程度比较。</li><li>Lift&gt;1为正相关，Lift&lt;1为负相关，Lift≈1接近独立；因此不能只看置信度。</li></ol>
+<p><strong>参考答案：</strong>若后件Y本身非常常见，即使c(X→Y)较高，也可能不高于Y的先验比例；Lift=c/s(Y)可能小于1，此时呈负相关。</p>
+</article>
+</section>
+<section class="noscript-chapter"><h2>第六章 离群点检测</h2><p>理解离群点与异常的区别，掌握统计、距离、密度、聚类思路及 OF1～OF4 的含义和计算。</p>
+<article><h3>1. 离群点不等于异常</h3><p>离群点是明显偏离其他对象的数据对象；它可能来自测量、输入或系统错误，也可能是数据内在特性或客体特殊行为造成的。</p>
+<div class="note-box">离群点 ≠ 异常。有些离群点可能是正常的特殊样本，例如高管的高工资。检测算法只提供可疑对象，是否为真正异常仍需领域知识判断。</div>
+<aside class="example"><p><strong>例题：</strong>判断：被距离算法判为离群点的记录一定是错误数据，应直接删除。</p><ol class="steps">
+<li>距离远只说明它与多数对象不同。</li>
+<li>它可能是真实但少见的正常样本，是否错误需要核实。</li>
+</ol><p><strong>参考答案：</strong>错误。离群点不等于异常或错误，不能未经领域核查直接删除。</p>
+</aside></article>
+<article><h3>2. 四类基本检测思路</h3><div class="table-wrap"><table><thead><tr><th>思路</th><th>基本逻辑</th></tr></thead><tbody><tr><td>基于统计</td><td>假定数据符合某种概率分布，把出现概率很低或偏离分布的点视为可疑，例如正态分布的3σ思路；只掌握基本思路。</td></tr><tr><td>基于距离</td><td>用k近邻距离等衡量远离程度，近邻距离越大，越可能离群，如OF1。</td></tr><tr><td>基于密度</td><td>比较局部密度或相对密度，处于稀疏区域、且与邻域密度差异大的对象更可疑，如OF2。</td></tr><tr><td>基于聚类</td><td>先聚类，再根据对象到簇中心或簇之间的距离计算离群因子，如OF3、OF4。</td></tr></tbody></table></div>
+<p>此外还有基于偏差、深度等方法。离群因子越大，通常表示越可疑；具体阈值需结合分布和题目给定规则。</p>
+<aside class="example"><p><strong>例题：</strong>「若对象附近很稀疏，其邻域平均密度与自身密度的比值较大」最接近哪一类检测思路？</p><ol class="steps">
+<li>关键词是局部密度和相对密度。</li>
+<li>因此属于基于密度的方法，而不是仅看分布的统计方法。</li>
+</ol><p><strong>参考答案：</strong>基于密度的离群点检测，例如OF2。</p>
+</aside></article>
+<article><h3>3. OF1：k近邻距离均值</h3><div class="formula-box">OF1(x) = (1/k) · Σ(y∈Nₖ(x)) d(x,y)</div>
+<p>Nₖ(x) 是x的k个最近邻，d是题目指定的距离（如欧氏或曼哈顿距离）。OF1越大，说明x整体离近邻越远，越可能是离群点。</p>
+<aside class="example"><p><strong>例题：</strong>采用PPT已列出的近邻距离：P1的两个近邻距离为6.08、1.41，P2的两个近邻距离为5、2，k=2。求OF1并比较。</p><ol class="steps">
+<li>公式：OF1=(两个近邻距离之和)/2。</li>
+<li>OF1(P1)=(6.08+1.41)/2=7.49/2=3.745。</li>
+<li>OF1(P2)=(5+2)/2=7/2=3.5。</li>
+<li>3.745&gt;3.5，因此按该组距离，P1比P2更可能离群。</li>
+</ol><p><strong>参考答案：</strong>OF1(P1)=3.745，OF1(P2)=3.5；P1更可疑。</p>
+<p><strong>待核实 / 注意：</strong>PPT此处的点号与坐标存在对应疑义；以上严格使用题给的两组距离。若从(5,2)等坐标重新找k=2近邻，可能得到不同结果，考试以题干坐标和教师口径为准，该页待核实。</p>
+</aside></article>
+<article><h3>4. 局部密度与 OF2：相对密度</h3><div class="formula-box">density(x,k) = [ (1/|N|) · Σ(y∈N) d(x,y) ]⁻¹</div>
+<div class="formula-box">OF2(x) = 邻域中各点密度的平均值 / density(x,k)</div>
+<p>自身平均近邻距离越大，密度越小。若周围邻居密度较高而x自身密度很低，OF2较大，x更可能处于稀疏区域。</p>
+<aside class="example"><p><strong>例题：</strong>k=2、曼哈顿距离。P4=(2,1)的近邻P5=(2,2)、P8=(3,1)到它的距离均为1，且P5、P8密度均为1；P15=(5,0)的近邻距离为2和1，两个近邻密度均为1。求OF2(P4)和OF2(P15)。</p><ol class="steps">
+<li>P4平均距离=(1+1)/2=1，所以density(P4)=1⁻¹=1；OF2(P4)=(1+1)/2÷1=1。</li>
+<li>P15平均距离=(2+1)/2=1.5，所以density(P15)=1/1.5=2/3。</li>
+<li>OF2(P15)=(1+1)/2÷(2/3)=1×3/2=1.5。</li>
+<li>1.5&gt;1，因此P15比P4更可能离群。</li>
+</ol><p><strong>参考答案：</strong>OF2(P4)=1，OF2(P15)=1.5；P15更可疑。</p>
+<p><strong>待核实 / 注意：</strong>PPT第(2)问曾把OF2称为基于距离的离群因子，名称表述不准确；其计算对象是相对密度OF2。</p>
+</aside></article>
+<article><h3>5. OF3：基于聚类的对象离群因子</h3><p>聚类完成后，OF3衡量对象p到各簇中心距离的加权和：OF3(p)=Σⱼ wⱼ·d(p,cⱼ)，其中cⱼ为簇中心。若共有N个对象，本课例题采用的常见口径是 wⱼ=|Cⱼ|/N，即按簇大小加权；其他教材若给出不同归一化方式，以题干为准。</p>
+<div class="formula-box">判定阈值：E = Ave_OF + β·Dev_OF；OF3(p) ≥ E 时判为可疑（β常取1或1.285，按题干）。</div>
+<div class="note-box">本例三簇大小为|C1|=2、|C2|=1、|C3|=8，按|Cⱼ|/11应得权重2/11、1/11、8/11，总和为1。PPT写作3/11、1/11、8/11，总和为12/11，首项疑为笔误，标记「待核实」。两种权重都代入比较，可看出结论不变。</div>
+<aside class="example"><p><strong>例题：</strong>本例共有11个对象，三簇大小为|C1|=2、|C2|=1、|C3|=8。P1到三个簇中心的距离约为0.71、6.08、7.15。分别按PPT原列权重3/11、1/11、8/11和按簇大小权重2/11、1/11、8/11计算OF3(P1)，并与PPT的约5.9比较。</p><ol class="steps">
+<li>按簇大小加权：OF3(P1)=(2/11)×0.71+(1/11)×6.08+(8/11)×7.15。</li>
+<li>按PPT原列权重：OF3(P1)=(3/11)×0.71+(1/11)×6.08+(8/11)×7.15。</li>
+<li>按簇大小：分子=1.42+6.08+57.20=64.70，64.70/11≈5.88。</li>
+<li>按PPT权重：分子=2.13+6.08+57.20=65.41，65.41/11≈5.95。</li>
+<li>两种口径保留一位小数都约为5.9，P1离群程度较高的结论不变。</li>
+</ol><p><strong>参考答案：</strong>按簇大小权重OF3(P1)≈5.88；按PPT原列权重≈5.95；保留一位小数均为5.9。PPT首项权重3/11疑为2/11之笔误，待核实。</p>
+</aside></article>
+<article><h3>6. OF4：基于聚类的类离群因子</h3><p>OF4衡量一个类Cᵢ与其他类的疏远程度：OF4(Cᵢ)=Σ(j≠i) wᵢⱼ·d(cᵢ,cⱼ)。本课例题可统一写成 wᵢⱼ=|Cⱼ|/N，即用“其他簇的大小/对象总数”加权；计算Cᵢ时只对其他簇求和，所以权重随i改变。</p>
+<div class="note-box">本页三组权重均符合 |Cⱼ|/11：C1对其他簇C2、C3用1/11、8/11；C2对C1、C3用2/11、8/11；C3对C1、C2用2/11、1/11。每组权重之和为(11−|Cᵢ|)/11，并不要求等于1，因此应称“按簇大小加权的加权和”。</div>
+<aside class="example"><p><strong>例题：</strong>三簇大小为|C1|=2、|C2|=1、|C3|=8，簇心C1(5.5,7.5)、C2(5,2)、C3(1.75,2.25)，距离d12≈5.52、d13≈6.45、d23≈3.26。按 wᵢⱼ=|Cⱼ|/11 计算OF4(C1)、OF4(C2)、OF4(C3)并比较。</p><ol class="steps">
+<li>OF4(C1)=(1/11)d12+(8/11)d13=(5.52+8×6.45)/11=57.12/11≈5.19。</li>
+<li>OF4(C2)=(2/11)d12+(8/11)d23=(2×5.52+8×3.26)/11=37.12/11≈3.37。</li>
+<li>OF4(C3)=(2/11)d13+(1/11)d23=(2×6.45+3.26)/11=16.16/11≈1.47。</li>
+<li>OF4(C1)最大，说明按该例结果C1最疏远；PPT据此把C1中的对象判为离群对象。</li>
+</ol><p><strong>参考答案：</strong>OF4(C1)≈5.19，OF4(C2)≈3.37，OF4(C3)≈1.47；C1最大。三组权重均符合“其他簇大小/11”。</p>
+</aside></article>
+<article><h3>7. 检测效果评价</h3><ul><li>检测率：真正离群对象中被检测出来的比例，越高越好。</li><li>误报率：正常对象中被误判为离群的比例，越低越好。</li><li>ROC曲线及曲线下面积用于观察不同阈值下检测率与误报率的权衡，按课件作概念理解。</li></ul>
+<aside class="example"><p><strong>例题：</strong>10个真正离群点中检出8个，100个正常点中有5个被误报。检测率和误报率分别是多少？</p><ol class="steps">
+<li>检测率=检出的真正离群点/全部真正离群点=8/10=0.8。</li>
+<li>误报率=被误报的正常点/全部正常点=5/100=0.05。</li>
+</ol><p><strong>参考答案：</strong>检测率80%，误报率5%。</p>
+</aside></article>
+<h3>章节练习</h3>
+<article class="noscript-question"><h4>6-1 [判断题] 离群点一定是错误数据，也就是真正的异常。</h4>
+<ol type="A"><li>正确</li><li>错误</li></ol>
+<p><strong>答案：</strong>错误</p><p>离群点可能是正常但少见的特殊样本；是否为异常或错误需要领域判断。</p>
+</article>
+<article class="noscript-question"><h4>6-2 [选择题] 基于统计的离群点检测的基本思想是什么？</h4>
+<ol type="A"><li>假定数据服从某种分布，把概率很低或明显偏离分布的对象视为可疑</li><li>只计算对象到k个近邻的平均距离</li><li>必须先知道每个对象的真实异常标签</li><li>只比较对象到两个固定簇中心的距离</li></ol>
+<p><strong>答案：</strong>假定数据服从某种分布，把概率很低或明显偏离分布的对象视为可疑</p><p>统计方法依赖分布假设，例如正态分布的3σ思路；本课程只要求掌握基本思路。</p>
+</article>
+<article class="noscript-question"><h4>6-3 [计算题] k=2时，对象x到两个最近邻的距离为4和8，对象y的两个最近邻距离为3和5。分别计算OF1，并判断谁更可能离群。</h4>
+<ol><li>已知k=2，OF1为两个最近邻距离的均值。</li><li>OF1(x)=(4+8)/2=12/2=6。</li><li>OF1(y)=(3+5)/2=8/2=4。</li><li>6&gt;4，所以x更可能离群。</li></ol>
+<p><strong>参考答案：</strong>OF1(x)=6，OF1(y)=4；x更可能离群。</p>
+</article>
+<article class="noscript-question"><h4>6-4 [填空题] 在OF2中，对象的局部密度定义为其近邻平均距离的____。</h4>
+<p><strong>可接受答案：</strong>倒数 / 倒数（逆） / 逆 / 倒数关系</p><p>近邻平均距离越大，局部密度越小；OF2再用邻域平均密度除以自身密度。</p>
+</article>
+<article class="noscript-question"><h4>6-5 [计算题] 对象x的两个近邻到x的距离分别为2和4，两个近邻的密度分别为3和5。求x的局部密度及OF2。</h4>
+<ol><li>平均近邻距离=(2+4)/2=3。</li><li>局部密度density(x)=3⁻¹=1/3。</li><li>邻域平均密度=(3+5)/2=4。</li><li>OF2(x)=4÷(1/3)=12。</li><li>OF2越大，通常越可能离群。</li></ol>
+<p><strong>参考答案：</strong>x的平均近邻距离为3，密度为1/3；邻域平均密度为4，OF2=12。</p>
+</article>
+<article class="noscript-question"><h4>6-6 [计算题] 某聚类结果中各对象OF3的均值Ave_OF=2.95，离群因子标准差Dev_OF=1.3，取β=1，判定条件为OF3≥Ave_OF+βDev_OF。求阈值E；若两个对象的OF3分别为5.9和3.4，是否被判为离群？</h4>
+<ol><li>公式：E=Ave_OF+βDev_OF。</li><li>代入：E=2.95+1×1.3=4.25。</li><li>比较5.9与4.25：5.9&gt;4.25，判为可疑/离群对象。</li><li>比较3.4与4.25：3.4&lt;4.25，不满足该阈值条件。</li><li>PPT个别OF3数值和点号存在疑义，本题只使用题目明确给出的OF3。</li></ol>
+<p><strong>参考答案：</strong>E=4.25；5.9≥4.25，判为离群；3.4&lt;4.25，不按该阈值判为离群。</p>
+</article>
+<article class="noscript-question"><h4>6-7 [计算题] 按某课件例题给定的加权项，OF4(C1)=(1/11)×5.52+(8/11)×6.45，OF4(C2)=(2/11)×5.52+(8/11)×3.26。计算两者（保留两位小数），并指出哪个类更疏远。</h4>
+<ol><li>OF4(C1)=(5.52+51.60)/11=57.12/11≈5.19。</li><li>OF4(C2)=(11.04+26.08)/11=37.12/11≈3.37。</li><li>5.19&gt;3.37，因此按给定权重C1更疏远。</li><li>三组权重均符合“其他簇大小/11”：C1对C2、C3用1/11、8/11，C2对C1、C3用2/11、8/11；权重和不必等于1。</li></ol>
+<p><strong>参考答案：</strong>OF4(C1)≈5.19，OF4(C2)≈3.37；C1的类离群因子更大。</p>
+</article>
+<article class="noscript-question"><h4>6-8 [简答题] OF3和OF4分别衡量什么？二者与聚类有什么关系？</h4>
+<ol><li>OF3的评价对象是单个对象p。</li><li>OF4的评价对象是整个类Ci。</li><li>两者都以簇中心和簇间距离为基础；本课例题权重为|Cⱼ|/11，具体以题干给定权重为准。</li></ol>
+<p><strong>参考答案：</strong>OF3是基于聚类的对象离群因子，衡量对象到各簇中心距离按簇大小加权的加权和；OF4是类离群因子，衡量一个类到其他类中心距离按其他簇大小加权的加权和。二者都先利用聚类结果。</p>
+</article>
+<article class="noscript-question"><h4>6-9 [选择题] 检测率与误报率分别描述什么？</h4>
+<ol type="A"><li>检测率是正常点被误报的比例，误报率是离群点被检出的比例</li><li>检测率是真正离群点被检出的比例，误报率是正常点被误判的比例</li><li>二者都等于正确分类的总比例</li><li>检测率只与簇中心有关，误报率只与k有关</li></ol>
+<p><strong>答案：</strong>检测率是真正离群点被检出的比例，误报率是正常点被误判的比例</p><p>检测率关注真正离群点找出了多少；误报率关注正常点被错判了多少。ROC用于观察不同阈值下二者的权衡。</p>
+</article>
+<article class="noscript-question"><h4>6-10 [简答题] 为什么不能把所有离群点直接当作异常删除？请结合检测结果和领域判断说明。</h4>
+<ol><li>离群点可能源于错误，也可能源于真实差异。</li><li>直接删除可能丢失重要信息，例如欺诈或特殊高收入样本。</li><li>应先标记、核查，再决定修正、保留或进一步处理。</li></ol>
+<p><strong>参考答案：</strong>离群只表示偏离多数数据，可能由测量错误造成，也可能是真实的特殊正常行为；算法结果是可疑线索，需要核查原因并由领域专家确认。</p>
+</article>
+</section>
+        </div>
+      </noscript>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner"><span>数据挖掘 · 六章期末复习工作簿</span><span>进度仅存储于本机浏览器 · 清除浏览器数据会删除记录</span></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog class="completion-dialog" id="completion-dialog" aria-labelledby="completion-title">
+    <div class="completion-inner">
+      <div class="completion-mark" aria-hidden="true">✓</div>
+      <h2 id="completion-title">恭喜您已完成全部复习！</h2>
+      <p>全部知识点均已勾选掌握，全部练习题均已答对。错题集是否移出不影响完成判定。</p>
+      <button class="btn" id="completion-close" type="button">继续巩固</button>
+    </div>
+  </dialog>
+
+  <script id="course-data" type="application/json">{"meta":{"title":"数据挖掘","subtitle":"期末复习 · 六章知识、例题与分章练习","storageKey":"data-mining-review-v1","exam":{"overview":["填空、判断等客观题约 30 分，计算题是主要分值来源。","必考大题重点：第三章分类、第四章聚类、第五章关联分析；第二章和第六章也有公式计算。","计算题不能只写结果，要写清已知、公式、代入和结果；结果有误但过程正确仍可能得到部分步骤分。","问答题答到得分点即可，不会的内容不要堆砌无关文字。"],"mustCalculate":[{"chapter":2,"text":"中位数、中列数、众数；Min-Max；欧氏、曼哈顿、余弦、Jaccard"},{"chapter":3,"text":"信息熵、信息增益、信息增益率、Gini；朴素贝叶斯、KNN；P/R/F1"},{"chapter":4,"text":"K-Means 每轮分配与质心更新；一趟聚类"},{"chapter":5,"text":"支持度、置信度、强规则判定、Apriori 频繁项集生成"},{"chapter":6,"text":"OF1～OF4 的距离、密度和加权计算逻辑"}],"understandOnly":["z-score 规范化：能看懂，不要求背公式。","Canberra 距离、Pearson 相关系数：能看懂。","回归：只考概念与应用场景，不考大题。","层次聚类：理解聚合与分裂，不要求具体计算。","Chameleon 等基于图的聚类：计算量大，考查概率很低。","基于统计的离群点检测：只掌握基本思路。"],"formulas":[{"chapter":2,"name":"Min-Max 规范化","formula":"x′ = (x − min_f) / (max_f − min_f)"},{"chapter":2,"name":"余弦相似度","formula":"cos(p,q) = (p·q) / (‖p‖₂ ‖q‖₂) = Σpᵢqᵢ / sqrt(Σpᵢ² · Σqᵢ²)"},{"chapter":2,"name":"欧氏距离","formula":"d₂(p,q) = sqrt(Σᵢ (pᵢ − qᵢ)²)"},{"chapter":2,"name":"曼哈顿距离","formula":"d₁(p,q) = Σᵢ |pᵢ − qᵢ|"},{"chapter":2,"name":"Jaccard 系数","formula":"J(p,q) = n₁₁ / (n₁₁ + n₁₀ + n₀₁)；不计 n₀₀"},{"chapter":3,"name":"信息熵","formula":"Entropy(S) = −Σⱼ pⱼ log₂ pⱼ"},{"chapter":3,"name":"信息增益","formula":"Gain(S,A) = Entropy(S) − Σᵥ (|Sᵥ|/|S|) Entropy(Sᵥ)"},{"chapter":3,"name":"信息增益率","formula":"GainRatio(S,A) = Gain(S,A) / SplitE(S,A)"},{"chapter":3,"name":"Gini 系数","formula":"Gini(t) = 1 − Σⱼ pⱼ²"},{"chapter":5,"name":"支持度","formula":"s(X→Y) = σ(X∪Y) / |T|"},{"chapter":5,"name":"置信度","formula":"c(X→Y) = σ(X∪Y) / σ(X)"},{"chapter":6,"name":"OF1","formula":"OF1(x,k) = k 个最近邻距离的均值"},{"chapter":6,"name":"OF2","formula":"OF2(x) = 邻域平均密度 / density(x)；density(x) = 近邻平均距离的倒数"},{"chapter":6,"name":"OF3 / OF4","formula":"OF3(p)=Σⱼ(|Cⱼ|/N)d(p,cⱼ)；OF4(Cᵢ)=Σ(j≠i)(|Cⱼ|/N)d(cᵢ,cⱼ)。N为对象总数；本课PPT的OF3首项权重疑为笔误，考试以题干给定权重为准。"}],"sourceNotes":["网站依据本轮可读取的录音、10 张照片、2 段课件视频及用户提供的详细复习提纲整理，不声称包含未提供的第 1～12 章教材全文。","例题中的自建数字仅用于练习公式，不代表新的考试真题或老师划定的新范围。","素材中 2-8、3-2、3-5、6-1、6-3、6-4 等位置存在 PPT 数值、坐标或权重不完全一致的情况。解析优先按公式正确核算；无法唯一确定的课堂口径标记为「待核实」，不把疑似笔误当成确定结论。"]}},"chapters":[{"id":"c1","number":1,"title":"数据挖掘基础概念","short":"导论与 KDD","description":"理解数据挖掘任务、KDD 流程、产生背景与典型应用；本章以概念辨析为主。","focus":"概念理解","knowledge":[{"id":"c1k1","title":"数据挖掘与产生背景","priority":"理解","blocks":[{"type":"p","text":"数据挖掘是从大量数据中提取隐含的、未知的、具有潜在价值的信息和知识的过程。"},{"type":"p","text":"产生背景可概括为「数据过剩」「信息爆炸」与「知识贫乏」：数据量过大，依靠人工难以完成大规模归纳，因此需要自动化、智能化的分析方法。"}],"example":{"question":"为什么需要数据挖掘？请从数据量与人工分析能力的关系回答。","steps":["已知：现实业务持续积累大量数据，仅凭人工难以完成大规模归纳。","作答方向：指出数据过剩、信息爆炸与知识贫乏并存，目标是从数据中发现有价值的模式并辅助决策。"],"answer":"数据规模超过人工整理和分析能力，容易出现「淹没在数据中却缺少知识」的问题；数据挖掘用于自动发现隐含模式、规律和有用知识。"}},{"id":"c1k2","title":"知识发现 KDD 的主要步骤","priority":"顺序要记","blocks":[{"type":"ol","items":["数据清洗：清除噪声及与挖掘主题明显无关的数据。","数据集成：把来自多个数据源的相关数据组合起来。","数据转换：转换为适合数据挖掘的形式。","数据挖掘：利用智能方法挖掘数据模式或规律。","模式评估：依据评估标准筛选有意义的知识。","知识表示：用可视化和知识表达技术展示挖掘结果。"]},{"type":"note","text":"顺序题先抓「清洗 → 集成 → 转换 → 挖掘 → 评估 → 表示」。数据挖掘只是 KDD 中的一个步骤，不等同于全过程。"}],"example":{"question":"将「模式评估、数据清洗、知识表示、数据挖掘、数据转换、数据集成」排成正确顺序。","steps":["先处理原始数据：清洗、集成、转换。","再执行挖掘，随后评估模式，最后表示知识。"],"answer":"数据清洗 → 数据集成 → 数据转换 → 数据挖掘 → 模式评估 → 知识表示。"}},{"id":"c1k3","title":"预测任务与描述任务","priority":"高频辨析","blocks":[{"type":"p","text":"预测任务：根据其他属性预测特定属性，例如分类、回归、异常/离群检测。"},{"type":"p","text":"描述任务：寻找概括数据潜在联系的模式，例如聚类分析、关联分析。复习提纲同时把聚类列入典型任务，答题时按题干强调的「预测/描述」语境判断。"},{"type":"table","headers":["任务","核心特点","典型例子"],"rows":[["分类","有监督；训练样本带类标号；预测离散类别","垃圾邮件识别、疾病诊断"],["回归","预测连续数值","房价、销售额预测"],["聚类","无监督；事先没有类标号；按相似度形成簇","客户群体划分"],["关联分析","发现项之间频繁共现关系，不等于因果关系","购物篮分析"],["离群点分析","发现偏离大部分数据的对象","欺诈、入侵检测"]]},{"type":"note","text":"分类 vs 聚类：分类有标签、有监督；聚类无预先标签、无监督。关联规则中的「尿布 → 啤酒」表示共现规律，不能直接解释为因果。"}],"example":{"question":"判断：①根据历史邮件标签识别垃圾邮件；②把未标注客户按消费行为分组；③发现购物篮中商品的共现关系；④预测下月销售额。分别属于什么任务？","steps":["有已知类别并预测离散类别：分类。","无标签并按相似性分组：聚类。","发现频繁共现：关联分析。","预测连续数值：回归。"],"answer":"①分类；②聚类；③关联分析；④回归。其中①④偏预测，②③在通常的任务二分中用于描述。"}},{"id":"c1k4","title":"数据挖掘对象与应用领域","priority":"理解","blocks":[{"type":"p","text":"数据对象可包括空间数据库、时间序列数据库、流数据、多媒体数据库、文本数据和万维网等。"},{"type":"ul","items":["商业：市场分析与管理、公司分析、风险管理、欺诈检测、自动趋势预测。","计算机：入侵检测、垃圾邮件过滤、互联网信息/使用挖掘、智能回答系统。","其他：工业制造、生物信息或基因数据挖掘等。"]}],"example":{"question":"「银行从交易记录中识别异常信用卡交易」和「电商分析哪些商品经常一起购买」分别对应什么应用？","steps":["异常交易识别偏离正常模式的记录，属于离群点/欺诈检测。","商品共同购买属于关联分析和购物篮应用。"],"answer":"前者是金融欺诈/离群点检测；后者是关联分析，可用于促销、货架摆放和推荐。"}}],"questions":[{"id":"c1q1","type":"选择题","topic":"KDD 流程","priority":"基础","stem":"知识发现 KDD 的正确顺序是哪一项？","options":["数据清洗 → 数据集成 → 数据转换 → 数据挖掘 → 模式评估 → 知识表示","数据集成 → 数据挖掘 → 数据清洗 → 知识表示 → 数据转换 → 模式评估","数据挖掘 → 数据清洗 → 模式评估 → 数据集成 → 知识表示 → 数据转换","数据清洗 → 数据挖掘 → 数据集成 → 数据转换 → 知识表示 → 模式评估"],"answerIndex":0,"explanation":"先完成清洗、集成、转换等数据准备，再挖掘；评估有意义的模式后进行知识表示。"},{"id":"c1q2","type":"选择题","topic":"分类与聚类","priority":"高频","stem":"关于分类和聚类，下列说法正确的是哪一项？","options":["分类无监督，聚类有监督","分类预测连续值，聚类预测离散类别","分类使用带类标号的训练数据，聚类通常没有预先给定的类标号","分类和聚类都必须事先知道全部簇结构"],"answerIndex":2,"explanation":"分类是有监督学习，预测离散类别；聚类是无监督学习，簇的数目和结构通常不预先给定。"},{"id":"c1q3","type":"判断题","topic":"关联分析","priority":"易混","stem":"关联规则反映商品之间的频繁共现关系，因此可以直接证明一种商品的购买导致另一种商品的购买。","options":["正确","错误"],"answerIndex":1,"explanation":"共现关系不等于因果关系。关联规则只说明统计上的联系，因果解释还需要额外实验或领域证据。"},{"id":"c1q4","type":"填空题","topic":"KDD 流程","priority":"基础","stem":"在 KDD 中，根据评估标准从挖掘结果中选出有意义知识的步骤称为____。","acceptedAnswers":["模式评估","模式评价","pattern evaluation"],"reference":"模式评估（pattern evaluation）。","explanation":"模式评估位于数据挖掘之后、知识表示之前。"},{"id":"c1q5","type":"判断题","topic":"离群点","priority":"高频","stem":"离群点分析的对象是偏离大部分数据的数据点，商业欺诈、网络入侵和金融欺诈检测都可作为应用。","options":["正确","错误"],"answerIndex":0,"explanation":"这是离群点分析的基本含义；但离群点是否真的异常仍需领域判断，第六章会进一步强调。"},{"id":"c1q6","type":"简答题","topic":"预测与描述","priority":"概念","stem":"简述数据挖掘中预测任务与描述任务的区别，并各举一个例子。","reference":"预测任务根据其他属性预测特定属性，如分类、回归；描述任务寻找数据中潜在的联系或模式，如关联分析、聚类分析。","steps":["预测：面向目标属性或类别，例如根据邮件特征判断是否为垃圾邮件、根据房屋数据预测价格。","描述：概括数据中的模式、结构或共现关系，例如客户分群、购物篮关联规则。"]},{"id":"c1q7","type":"简答题","topic":"分类与回归","priority":"必考概念","stem":"说明分类与回归的区别，并分别写出一个实际应用。","reference":"分类预测离散类别值；回归预测连续数值。","steps":["分类：输出类别，例如垃圾邮件识别、疾病诊断、贷款是否拖欠。","回归：输出连续数值，例如销售额预测、房价预测。"]},{"id":"c1q8","type":"简答题","topic":"应用领域","priority":"应用举例","stem":"分别写出数据挖掘在商业、计算机和其他领域中的一个应用，并说明其所属任务。","reference":"商业：欺诈检测，属于离群点/分类应用；计算机：入侵检测或垃圾邮件过滤；其他：生物信息或基因数据挖掘、工业制造质量分析。","steps":["商业例：购物篮关联分析，用于发现商品共现关系并辅助促销。","计算机例：垃圾邮件过滤，利用带标签邮件训练分类模型。","其他例：基因数据挖掘或工业制造数据分析。答案合理、任务对应清楚即可。"]}]},{"id":"c2","number":2,"title":"数据预处理","short":"属性、规范化与距离","description":"掌握属性类型、预处理任务、抽样与噪声处理、中心趋势、规范化、特征归约及必背距离公式。","focus":"概念 + 简单计算","knowledge":[{"id":"c2k1","title":"数据对象与四种属性类型","priority":"必考辨析","blocks":[{"type":"p","text":"数据是数据对象及其属性的集合；属性也可称为特征、维或字段，用来描述对象某方面的特性。"},{"type":"table","headers":["类型","能否排序","差值是否有意义","比值是否有意义","课程例子"],"rows":[["标称 Nominal","否","否","否","性别、颜色、产品编号"],["序数 Ordinal","是","通常无意义","无意义","好坏等级、优/良/中/及格"],["区间 Interval","是","是","否","日期时间、摄氏温度"],["比率 Ratio","是","是","是","长度、时间、速度、分数"]]},{"type":"note","text":"先分分类属性与数值属性：标称、序数属于分类属性；区间、比率属于数值属性。答题时按课程例子判断，不要只看数据是否写成数字。"}],"example":{"question":"分别判断：性别、成绩等级、日期时间、分数属于哪种属性类型？","steps":["性别只区分类别且无顺序：标称。","等级有顺序但不能说等级之差具有确定数值意义：序数。","日期可比较间隔，但两个日期相除没有通常意义：区间。","分数按课程口径，差值和比值均可有意义：比率。"],"answer":"性别＝标称；成绩等级＝序数；日期时间＝区间；分数＝比率。"}},{"id":"c2k2","title":"为什么预处理，以及预处理做什么","priority":"简答高频","blocks":[{"type":"p","text":"现实原始数据可能不完整（缺少属性值）、含噪声或孤立点、不一致（命名或编码存在差异）。没有高质量数据，就难以得到高质量挖掘结果。"},{"type":"ul","items":["数据清理：填写空缺、平滑噪声、识别或删除孤立点、处理不一致。","数据集成：合并多个数据库、数据立方体或文件，处理实体识别、冗余和冲突。","数据变换：规范化、离散化、特征构造等。","数据归约：用更小的表示获得近似相同的分析结果，包括维归约、数值归约、数据压缩等。","离散化与概念分层：减少连续值个数，或用高层概念替代底层值。","特征选择：从原有特征中选出有代表性的子集。"]}],"example":{"question":"某数据集存在缺失年龄、重复客户记录和量纲差异。分别对应哪些预处理工作？","steps":["缺失年龄需要数据清理中的缺失值处理。","重复客户和多源记录需要数据集成及冗余处理。","量纲差异可通过数据变换中的规范化处理。"],"answer":"缺失值 → 数据清理；重复/多源不一致 → 数据集成；量纲差异 → 数据变换（规范化）。"}},{"id":"c2k3","title":"集中趋势：均值、中位数、众数、中列数","priority":"必会计算","blocks":[{"type":"formula","text":"均值：x̄ = (1/N) Σxᵢ；加权均值：x̄ = Σwᵢxᵢ / Σwᵢ"},{"type":"ul","items":["中位数：升序排序后位于中间的值；N 为奇数取中间一个，N 为偶数取中间两个的平均。","众数：数据集中出现次数最多的值；可能有多个众数，也可能没有明显众数。","中列数（midrange）：(最大值 + 最小值) / 2。","截断均值：按指定比例去掉高端和低端数据后求均值；本课例题按给定数量两端各去掉相应数据。"]},{"type":"note","text":"均值受极端值影响较大；中位数只看排序后的中间位置，偶数个时取中间两个数的平均，通常不直接使用极端值；中列数由最大值和最小值决定，受极端值影响很大。"}],"example":{"question":"数据 {1, 2, 3, 4, 5, 90}，求均值、中位数，以及按本课例题口径 p=40% 的截断均值（两端各去掉 1 个）。","steps":["均值：(1+2+3+4+5+90)/6 = 105/6 = 17.5。","中位数：已排序，中间为第 3、4 个数 3 和 4，所以 (3+4)/2 = 3.5。","截断均值：去掉最小值 1 和最大值 90，剩余 {2,3,4,5}，所以 (2+3+4+5)/4 = 14/4 = 3.5。"],"answer":"均值 17.5；中位数 3.5；截断均值 3.5。"}},{"id":"c2k4","title":"抽样与分层抽样","priority":"必考应用","blocks":[{"type":"p","text":"抽样是用较小的随机样本表示较大的数据集。使用样本的原因是处理全部数据成本高、耗时长；有效抽样要求样本能提供接近全数据集的分析效果。"},{"type":"ul","items":["简单随机抽样：每个对象有相同机会被抽中，分为无放回抽样和有放回抽样。","分层抽样：总体由不同类别组成且各类别数量差别很大时，先按类别分层，再在各层中随机抽样，以保留原始分布比例。","也可先利用聚类得到若干不相交的类，再在各类上进行简单随机抽样。"]}],"example":{"question":"数据集90%为普通客户、10%为高价值客户。若随机抽取100人，高价值客户可能太少。应采用什么抽样方法？说明思路。","steps":["类别数量差别大，直接简单随机抽样可能漏掉少数关键类别。","先按客户类别分层，再从普通客户层和高价值客户层分别随机抽样。"],"answer":"采用分层抽样。若按原比例抽取100人，可从普通客户层抽约90人、高价值客户层抽约10人；具体抽样数量按题目要求分配。"}},{"id":"c2k5","title":"噪声处理与等深分箱平滑","priority":"计算 + 概念","blocks":[{"type":"p","text":"噪声处理方法包括分箱、聚类和回归：分箱通过把数据放入箱中平滑；聚类可检测并去除孤立点；回归通过让数据适应回归函数来平滑。"},{"type":"p","text":"等深分箱按每箱相同数据个数划分；箱平均值平滑是把箱内每个值替换为该箱均值。边界平滑则把值替换为最近的箱边界。"}],"example":{"question":"排序数据 4, 8, 15, 21, 21, 24, 25, 28, 34，按等深方式分为3箱，用箱平均值平滑。","steps":["箱1 {4,8,15}：均值 27/3=9，替换为 9,9,9。","箱2 {21,21,24}：均值 66/3=22，替换为 22,22,22。","箱3 {25,28,34}：均值 87/3=29，替换为 29,29,29。"],"answer":"三箱平滑结果分别为 9,9,9；22,22,22；29,29,29。"}},{"id":"c2k6","title":"Min-Max 规范化与 z-score","priority":"必背公式","blocks":[{"type":"formula","text":"Min-Max：x′ = (x − min_f) / (max_f − min_f)","caption":"将属性 f 的值映射到 [0,1]；考试不提供该公式。"},{"type":"p","text":"Min-Max 保持原有数据之间的联系；若之后的新输入超出原来的最小值到最大值范围，可能出现小于0或大于1的「越界」情况。"},{"type":"formula","text":"z-score：z = (x − μ_f) / σ_f","caption":"只需看懂；μ_f 为均值，σ_f 为标准差，不要求背。适用于实际最大最小值未知或异常值明显影响 Min-Max 的情况。"}],"example":{"question":"PPT 数据 −2, 32, 100, 59, 48，已知 min=−2、max=100。用 Min-Max 公式计算规范化结果，保留3位小数。","steps":["分母：max−min = 100−(−2) = 102。","−2 → (−2+2)/102 = 0.000。","32 → (32+2)/102 = 34/102 ≈ 0.333。","100 → 102/102 = 1.000。","59 → 61/102 ≈ 0.598；48 → 50/102 ≈ 0.490。"],"answer":"按公式依次为 0.000，0.333，1.000，0.598，0.490。","note":"PPT另列 −0.02、0.32、1.00、0.59、0.48，恰好等于 x/100，相当于按 min=0、max=100 计算，与题给 min=−2、max=100 不一致，疑为PPT笔误，该处课堂口径「待核实」。考试应按题干给定的 min、max 代入。"}},{"id":"c2k7","title":"数据归约、特征提取与特征选择","priority":"高频辨析","blocks":[{"type":"p","text":"数据归约要得到数据集的简约表示，同时尽量产生相同或几乎相同的分析结果。归约所花时间不应抵消在归约后数据上挖掘所节省的时间。"},{"type":"ul","items":["行归约：减少数据对象数量，例如抽样。","列归约：减少属性或维数，例如删除不相关属性、特征选择。","数据压缩：用编码或变换压缩数据，例如小波变换、主成分分析。","数值归约、离散化与概念分层也是常见归约策略。"]},{"type":"table","headers":["概念","关键动作","例子"],"rows":[["特征提取","由原始特征创建新的特征集，可映射到新空间","主成分分析、组合多个原始特征构造新特征"],["特征选择","从原有特征集合中选择最有代表性的子集，不创造新特征","删除不相关、冗余特征"]]}],"example":{"question":"①从20个原始属性中选出8个最有代表性的属性；②把多个原始属性组合成新的综合指标。分别属于什么？","steps":["只筛选原有属性、不产生新属性：特征选择。","由原始特征构造新特征或映射到新空间：特征提取。"],"answer":"①特征选择；②特征提取（也属于特征构造思路）。"}},{"id":"c2k8","title":"离散化与概念分层","priority":"理解 + 填空","blocks":[{"type":"p","text":"离散化通过把属性域划分为区间，减少连续属性值的个数。常见方法包括等宽离散化、等频（等深）离散化，以及聚类、基于熵的方法等。"},{"type":"p","text":"概念分层使用高层概念替代底层属性值，例如把实际年龄归为青年、中年、老年；也可以用树表示地区等概念层级。"}],"example":{"question":"把年龄值划分为「青年、中年、老年」，与把连续收入划分为若干等宽区间，分别强调什么？","steps":["年龄→高层概念是用高层语义替代具体值：概念分层。","连续收入按固定宽度划区间：离散化中的等宽方法。"],"answer":"前者是概念分层；后者是等宽离散化。离散化强调减少连续值数量，概念分层强调用更高层概念规约数据。"}},{"id":"c2k9","title":"欧氏、曼哈顿与 Minkowski 距离","priority":"必背公式","blocks":[{"type":"formula","text":"欧氏距离：d₂(p,q) = sqrt(Σᵢ |pᵢ−qᵢ|²)"},{"type":"formula","text":"曼哈顿距离：d₁(p,q) = Σᵢ |pᵢ−qᵢ|"},{"type":"formula","text":"Minkowski：dₚ(p,q) = (Σᵢ |pᵢ−qᵢ|ᵖ)^(1/p)","caption":"p=1 为曼哈顿，p=2 为欧氏；Canberra 距离按素材要求能看懂即可。"}],"example":{"question":"p₁=(0,2)，p₂=(2,0)。求曼哈顿距离和欧氏距离。","steps":["曼哈顿：|0−2| + |2−0| = 2+2 = 4。","欧氏：sqrt((0−2)²+(2−0)²) = sqrt(4+4) = sqrt8 = 2√2 ≈ 2.828。"],"answer":"d₁=4；d₂=2√2≈2.828。"}},{"id":"c2k10","title":"余弦相似度与相关系数","priority":"余弦必背","blocks":[{"type":"formula","text":"cos(p,q) = (p·q)/(‖p‖₂‖q‖₂) = Σpᵢqᵢ / sqrt(Σpᵢ² · Σqᵢ²)"},{"type":"p","text":"余弦相似度用两个向量夹角的余弦衡量相似性，文本聚类中经常使用。相关系数是标准化后的夹角余弦，反映线性相关程度并具有平移不变性；Pearson 相关系数按课堂要求能看懂即可。"}],"example":{"question":"向量 p=(1,1,0,0)，q=(0,1,1,0)。求余弦相似度。","steps":["点积 p·q = 1×0+1×1+0×1+0×0 = 1。","‖p‖=√2，‖q‖=√2，所以 cos=1/(√2×√2)=1/2。"],"answer":"余弦相似度为 0.5。"}},{"id":"c2k11","title":"二值属性：SMC 与 Jaccard","priority":"Jaccard 必背","blocks":[{"type":"table","headers":["p \\ q","q=1","q=0"],"rows":[["p=1","n₁₁","n₁₀"],["p=0","n₀₁","n₀₀"]]},{"type":"formula","text":"SMC = (n₁₁+n₀₀) / (n₁₁+n₁₀+n₀₁+n₀₀)"},{"type":"formula","text":"J(p,q) = n₁₁ / (n₁₁+n₁₀+n₀₁)","caption":"Jaccard 只关注双方同时为1及至少一方为1的情况，不计双方都为0的 n₀₀。"},{"type":"note","text":"课件把该式记作 d(p,q)，复习时按 Jaccard 系数记忆；若题干明确要求 Jaccard 距离，再按题目给定的距离定义处理。"}],"example":{"question":"X=(1,0,0,0,0,0,0,0,0,0)，Y=(0,0,0,0,0,0,1,0,0,1)。求 n₁₁、n₁₀、n₀₁、n₀₀，以及 SMC 和 Jaccard。","steps":["没有同时为1的位置：n₁₁=0；X=1而Y=0有1处：n₁₀=1。","X=0而Y=1有2处：n₀₁=2；同时为0有7处：n₀₀=7。","SMC=(0+7)/(0+1+2+7)=0.7。","J=n₁₁/(n₁₁+n₁₀+n₀₁)=0/(0+1+2)=0。"],"answer":"n₁₁=0，n₁₀=1，n₀₁=2，n₀₀=7；SMC=0.7，Jaccard=0。"}}],"questions":[{"id":"c2q1","type":"选择题","topic":"属性类型","priority":"必考","stem":"按课程对属性类型的划分，日期时间主要属于哪一种？","options":["标称型","序数型","区间型","比率型"],"answerIndex":2,"explanation":"日期时间的差值（间隔）有意义，但两个日期的比值通常没有意义，因此归为区间型。"},{"id":"c2q2","type":"选择题","topic":"特征提取","priority":"高频","stem":"下列哪一项最符合特征提取？","options":["从原有20个属性中删除不相关属性，保留8个","从原有特征构造新的综合特征，或将数据映射到新的特征空间","把连续年龄划分为青年、中年、老年","按类别从各层抽取样本"],"answerIndex":1,"explanation":"特征提取强调创建新特征或映射到新空间；只筛选原有属性属于特征选择。"},{"id":"c2q3","type":"判断题","topic":"分层抽样","priority":"必考","stem":"当总体由数量差别很大的不同类别组成时，分层抽样有助于保留各类别在原始总体中的分布比例。","options":["正确","错误"],"answerIndex":0,"explanation":"分层抽样先按类别分层，再在各层随机抽样，适合类别分布不均衡的场景。"},{"id":"c2q4","type":"选择题","topic":"规范化","priority":"理解","stem":"关于 z-score 规范化，下列说法最恰当的是哪一项？","options":["必须逐字背诵且考试必考推导","它通过 (x−μ)/σ 进行标准化；按本课要求能看懂即可","它把所有值严格映射到[0,1]，且不会受异常值影响","它只能用于标称属性"],"answerIndex":1,"explanation":"z-score 使用均值和标准差，按录音要求只需看懂；Min-Max 才要求必背并映射到[0,1]。"},{"id":"c2q5","type":"填空题","topic":"中列数","priority":"必会","stem":"数据集中最大值与最小值的平均值称为____。","acceptedAnswers":["中列数","midrange","中列数（midrange）"],"reference":"中列数（midrange）。","explanation":"注意与中位数区分：中位数取排序后的中间位置，中列数取 (max+min)/2。"},{"id":"c2q6","type":"计算题","topic":"集中趋势","priority":"必会","stem":"数据为 {2, 4, 4, 6, 8, 10}。求均值、中位数、众数和中列数。","reference":"均值 17/3≈5.667；中位数 5；众数 4；中列数 6。","steps":["已知：N=6，数据已按升序排列，max=10，min=2。","均值公式：x̄=(1/N)Σxᵢ。代入：(2+4+4+6+8+10)/6=34/6=17/3≈5.667。","中位数：偶数个，取第3、4个数4和6的平均，即(4+6)/2=5。","众数：4出现2次，次数最多，所以众数为4。","中列数公式：(max+min)/2。代入：(10+2)/2=6。"]},{"id":"c2q7","type":"计算题","topic":"分箱平滑","priority":"计算","stem":"排序数据为 2, 4, 6, 8, 10, 12。按等深方式分为2箱，每箱3个值，分别用箱平均值平滑，写出替换结果。","reference":"箱1变为4,4,4；箱2变为10,10,10。","steps":["已知：每箱3个值。箱1={2,4,6}，箱2={8,10,12}。","箱1均值：(2+4+6)/3=12/3=4，因此2、4、6都替换为4。","箱2均值：(8+10+12)/3=30/3=10，因此8、10、12都替换为10。","结果：4,4,4；10,10,10。"]},{"id":"c2q8","type":"计算题","topic":"Min-Max","priority":"必背","stem":"某属性训练数据的 min=5、max=25。使用 Min-Max 公式分别计算 x=15 和 x=30 的规范化值，并说明 x=30 反映的问题。","reference":"x=15 → 0.5；x=30 → 1.25。新值超出原最大值时可能越界。","steps":["必背公式：x′=(x−min)/(max−min)。分母为25−5=20。","x=15：x′=(15−5)/20=10/20=0.5。","x=30：x′=(30−5)/20=25/20=1.25。","结果：0.5和1.25。1.25大于1，说明新输入超出原始值域时，Min-Max 可能出现越界。"]},{"id":"c2q9","type":"计算题","topic":"欧氏与曼哈顿距离","priority":"必背","stem":"已知 p=(1,1)，q=(4,5)。分别计算曼哈顿距离 d₁(p,q) 和欧氏距离 d₂(p,q)。","reference":"d₁=7；d₂=5。","steps":["已知：p₁=1,p₂=1；q₁=4,q₂=5。","曼哈顿公式：d₁=Σ|pᵢ−qᵢ|。代入：|1−4|+|1−5|=3+4=7。","欧氏公式：d₂=sqrt(Σ(pᵢ−qᵢ)²)。代入：sqrt((−3)²+(−4)²)=sqrt(9+16)=sqrt25=5。"]},{"id":"c2q10","type":"计算题","topic":"余弦相似度","priority":"必背","stem":"计算向量 p=(1,1,0,0) 与 q=(0,1,1,0) 的余弦相似度，并说明它是否适合文本向量相似性比较。","reference":"cos(p,q)=0.5；余弦相似度常用于文本聚类或文本向量比较。","steps":["公式：cos(p,q)=p·q/(‖p‖₂‖q‖₂)。","点积：1×0+1×1+0×1+0×0=1。","模长：‖p‖=sqrt(1²+1²)=√2；‖q‖=sqrt(1²+1²)=√2。","代入：cos=1/(√2×√2)=1/2=0.5。文本聚类常使用余弦相似度。"]},{"id":"c2q11","type":"计算题","topic":"SMC 与 Jaccard","priority":"Jaccard 必背","stem":"两个二值向量满足 n₁₁=2、n₁₀=1、n₀₁=3、n₀₀=4。计算 SMC 和 Jaccard 系数。","reference":"SMC=0.6；Jaccard=1/3≈0.333。","steps":["已知：n₁₁=2，n₁₀=1，n₀₁=3，n₀₀=4，总属性数=2+1+3+4=10。","SMC=(n₁₁+n₀₀)/(n₁₁+n₁₀+n₀₁+n₀₀)=(2+4)/10=0.6。","Jaccard=n₁₁/(n₁₁+n₁₀+n₀₁)=2/(2+1+3)=2/6=1/3≈0.333。","注意：Jaccard 不计双方都为0的 n₀₀。"]},{"id":"c2q12","type":"简答题","topic":"特征提取与选择","priority":"高频","stem":"辨析特征提取与特征选择，并各举一个例子。","reference":"特征提取由原始特征创建新特征或映射到新空间；特征选择从原有特征中筛选代表性子集。","steps":["特征提取：产生新的特征表示，例如主成分分析或组合原始特征构造综合指标。","特征选择：保留原特征的一个子集，删除不相关或冗余特征，不创造新特征。"]},{"id":"c2q13","type":"简答题","topic":"抽样","priority":"必考应用","stem":"什么情况下应使用分层抽样？说明其基本做法和目的。","reference":"总体类别构成差异很大、少数类别数量很少时使用；先分层，再在各层随机抽样，以保留分布比例并避免少数类别被忽略。","steps":["适用场景：不同类别的对象数量差别很大。","做法：按类别或聚类结果划分层，再在各层进行简单随机抽样。","目的：提高样本代表性，保留原始类别分布比例。"]},{"id":"c2q14","type":"简答题","topic":"预处理任务","priority":"基础","stem":"列出数据预处理中至少四项一般工作，并分别用一句话说明。","reference":"数据清理、数据集成、数据变换、数据归约、离散化、特征选择等。","steps":["数据清理：填缺失、平滑噪声、处理孤立点和不一致。","数据集成：组合多个数据源并处理冗余、冲突。","数据变换：规范化、特征构造等。","数据归约：压缩数据表示并尽量保持分析结果；离散化和特征选择也可用于归约。"]}]},{"id":"c3","number":3,"title":"分类","short":"决策树、贝叶斯、KNN 与评估","description":"必考大题章节：重点掌握节点属性选择的熵、增益、增益率、Gini，以及朴素贝叶斯、KNN 和 P/R/F1。","focus":"必考大题","knowledge":[{"id":"c3k1","title":"分类与回归、分类的一般步骤","priority":"基础必考","blocks":[{"type":"table","headers":["任务","预测输出","例子"],"rows":[["分类","离散类别值","是否拖欠贷款、垃圾邮件识别、疾病诊断"],["回归","连续数值","销售额、房价"]]},{"type":"ol","items":["把数据集划分为训练集和测试集。","用训练集训练分类模型。","用测试集评估模型效果。","将模型用于未知类别的样本。"]},{"type":"p","text":"常见分类算法包括决策树、贝叶斯、KNN、神经网络和支持向量机等。"}],"example":{"question":"「根据房屋面积、地段预测房价」和「根据客户资料判断是否会拖欠贷款」分别是什么任务？写出分类流程。","steps":["房价是连续数值：回归。","是否拖欠是离散类别：分类。","分类流程按划分数据、训练建模、测试评估、预测新样本作答。"],"answer":"房价预测属于回归；拖欠预测属于分类。分类步骤：训练集/测试集划分 → 训练集建模 → 测试集评估 → 未知样本分类。"}},{"id":"c3k2","title":"决策树结构与信息熵","priority":"必背公式","blocks":[{"type":"p","text":"决策树由决策节点（属性）、分支（属性取值）和叶节点（类标号）组成。ID3 使用信息增益，C4.5 使用信息增益率，CART 使用 Gini 系数。"},{"type":"formula","text":"Entropy(S) = −Σⱼ pⱼ log₂ pⱼ","caption":"pⱼ 是第 j 类在节点 S 中的比例；熵越小，节点越纯。"},{"type":"formula","text":"条件熵：Entropy_A(S) = Σᵥ (|Sᵥ|/|S|) Entropy(Sᵥ)"}],"example":{"question":"weather 数据共14个样本，play=yes 有9个、no 有5个。求 Entropy(S)。","steps":["已知：p_yes=9/14，p_no=5/14。","代入：Entropy(S)=−(9/14)log₂(9/14)−(5/14)log₂(5/14)。","计算得约0.940。"],"answer":"Entropy(S)≈0.940。"}},{"id":"c3k3","title":"ID3 与信息增益","priority":"必考大题","blocks":[{"type":"formula","text":"Gain(S,A) = Entropy(S) − Entropy_A(S)"},{"type":"p","text":"ID3 在每个节点选择信息增益最大的属性。考试通常只考某一节点选哪个属性的中间计算，不要求建立完整决策树。ID3 偏向取值较多的属性，且原始版本主要处理离散属性。"}],"example":{"question":"已知 Entropy(S)=0.940。按 outlook 划分：sunny 5个（2 yes/3 no），overcast 4个（全 yes），rain 5个（3 yes/2 no）。求 Gain(S,outlook)。","steps":["sunny 与 rain 的类别比例分别为2/3和3/2，熵均约0.971；overcast 全为 yes，熵为0。","条件熵=(5/14)×0.971+(4/14)×0+(5/14)×0.971≈0.694。","Gain=0.940−0.694≈0.246（按已保留三位的熵相减）。","若用未舍入熵：0.94028596−0.69353614=0.24674982，通常保留三位写0.247。","若与 temperature≈0.029、humidity≈0.152、wind≈0.049 比较，outlook 的增益最大，因此根节点选 outlook。"],"answer":"按题给0.940与0.694的口径，Gain≈0.246；用未舍入熵计算约0.24675（三位小数为0.247）。差异来自舍入，outlook仍为增益最大的属性。"}},{"id":"c3k4","title":"C4.5 与信息增益率","priority":"必考大题","blocks":[{"type":"formula","text":"SplitE(S,A) = −Σᵥ (|Sᵥ|/|S|) log₂(|Sᵥ|/|S|)"},{"type":"formula","text":"GainRatio(S,A) = Gain(S,A) / SplitE(S,A)","caption":"C4.5 用增益率选择属性，并可通过连续属性相邻值中点作为分裂点处理连续属性。"}],"example":{"question":"outlook 的三个分支大小为5、5、4，Gain≈0.246。求 SplitE 和 GainRatio。","steps":["SplitE=−(5/14)log₂(5/14)−(5/14)log₂(5/14)−(4/14)log₂(4/14)≈1.577。","GainRatio=0.246/1.577≈0.156。","若其他属性的增益率更小，则选择 outlook。"],"answer":"SplitE≈1.577，GainRatio≈0.156。","note":"素材另列的0.44与0.16需分别核实其对应的是增益、分裂信息还是增益率，核实前不要把两者直接连写成一个分式。本卡按题给 Gain≈0.246、SplitE≈1.577 计算，GainRatio≈0.156；与PPT的差异标「待核实」。"}},{"id":"c3k5","title":"CART 与 Gini 系数","priority":"必会计算","blocks":[{"type":"p","text":"CART 构建二叉树，使用 Gini 系数衡量节点纯度。"},{"type":"formula","text":"Gini(t) = 1 − Σⱼ pⱼ²"},{"type":"formula","text":"分裂后加权 Gini = Σchildren (|S_c|/|S|) Gini(S_c)；选择使 Gini 减少量最大的二元分裂。"}],"example":{"question":"父节点10个样本，其中6个正类、4个负类。分裂A：两个子节点各5个，类别分别为(4+,1−)和(2+,3−)；分裂B：子节点为6个(3+,3−)和4个(3+,1−)。比较两种分裂。","steps":["父节点 Gini=1−(6/10)²−(4/10)²=0.48。","A：G₁=1−0.8²−0.2²=0.32，G₂=1−0.4²−0.6²=0.48；加权值=0.5×0.32+0.5×0.48=0.40，减少0.08。","B：左 G=1−0.5²−0.5²=0.50，右 G=1−0.75²−0.25²=0.375；加权值=0.6×0.50+0.4×0.375=0.45，减少0.03。"],"answer":"A 的 Gini 减少量0.08大于B的0.03，因此优先选择分裂A。"}},{"id":"c3k6","title":"决策树剪枝与过拟合","priority":"老师特别提示","blocks":[{"type":"p","text":"过拟合表现为模型在训练集上效果很好，但在新样本或测试集上泛化较差。决策树分支过多、过细可能导致过拟合。"},{"type":"ul","items":["预剪枝：在树生长过程中提前停止或限制分裂。","后剪枝：先让树充分生长，再删去或合并多余分支。","核心作用：简化模型、防止过拟合、提高泛化能力。"]}],"example":{"question":"某决策树训练准确率99%，测试准确率只有70%。可采取什么树结构优化措施？其作用是什么？","steps":["训练与测试表现差距大，提示可能过拟合。","可采用预剪枝或后剪枝，去除过细、冗余分支。"],"answer":"进行决策树剪枝；作用是简化模型、降低过拟合风险、提高对未见样本的泛化能力。"}},{"id":"c3k7","title":"朴素贝叶斯与「朴素」的含义","priority":"必考大题","blocks":[{"type":"formula","text":"贝叶斯定理：P(H|X) = P(X|H)P(H) / P(X)"},{"type":"p","text":"「朴素」指给定类别后，各属性之间条件独立。因此 P(X|Cᵢ)=∏ₖ P(xₖ|Cᵢ)。离散属性常用计数频率，连续属性可假设高斯分布。比较类别时，P(X) 对所有类别相同，可只比较 P(X|Cᵢ)P(Cᵢ)。"}],"example":{"question":"weather 数据中 X={rain,hot,normal,weak}。yes 类9个，对应概率因子依次为3/9、2/9、6/9、6/9，P(yes)=9/14；no 类5个，对应为2/5、2/5、1/5、2/5，P(no)=5/14。比较两类未归一化后验。","steps":["yes：(3/9)×(2/9)×(6/9)×(6/9)×(9/14)≈0.02116。","no：(2/5)×(2/5)×(1/5)×(2/5)×(5/14)≈0.00457。","0.02116>0.00457，因此预测为 yes。"],"answer":"yes 约0.0212，no 约0.0046；预测 play=yes。","note":"素材中 no 类曾写0.0082，与所给频率连乘不一致；正确核算约0.00457，但不改变 yes 的结论。PPT 数值口径标为「待核实」。"}},{"id":"c3k8","title":"K 近邻 KNN","priority":"必考计算","blocks":[{"type":"ol","items":["计算待预测样本与训练样本的距离。","找出距离最近的 K 个样本。","统计这 K 个样本的类别，按少数服从多数预测。"]},{"type":"p","text":"KNN 不需要显式训练建模，属于惰性学习。缺点包括属性等权、样本较大时预测开销高，K 值和距离度量会影响结果。"}],"example":{"question":"训练样本：A(0,0)为+，B(1,0)为+，C(0,2)为−，D(3,0)为−。查询 X=(1,1)，取 K=3，按欧氏距离和多数表决预测。","steps":["d(X,A)=√2≈1.414，d(X,B)=1，d(X,C)=√2≈1.414，d(X,D)=√5≈2.236。","最近3个为A、B、C，类别为+、+、−。","两票+多于一票−。"],"answer":"X 预测为 + 类；KNN 无需先训练显式模型。"}},{"id":"c3k9","title":"混淆矩阵与 P、R、F1","priority":"必考计算","blocks":[{"type":"table","headers":["实际 \\ 预测","预测为正","预测为负"],"rows":[["实际为正","TP 真正例","FN 假反例"],["实际为负","FP 假正例","TN 真反例"]]},{"type":"formula","text":"Accuracy = (TP+TN)/(TP+FN+FP+TN)"},{"type":"formula","text":"查准率 P = TP/(TP+FP)；查全率 R = TP/(TP+FN)；F1 = 2PR/(P+R)"},{"type":"note","text":"查准率看「预测为正的里面有多少真为正」；查全率看「实际为正的里面找回了多少」。"}],"example":{"question":"某分类器 TP=40、FN=10、FP=5、TN=45。求准确率、P、R、F1。","steps":["样本总数 C=40+10+5+45=100；准确率=(40+45)/100=0.85。","P=40/(40+5)=40/45≈0.8889。","R=40/(40+10)=0.8。","F1=2×(40/45)×0.8/((40/45)+0.8)=16/19≈0.8421。"],"answer":"准确率85%；P≈0.889；R=0.8；F1≈0.842。"}},{"id":"c3k10","title":"数据集划分与交叉验证","priority":"概念，不考计算","blocks":[{"type":"ul","items":["保持法：按比例划分训练集和测试集，课堂常提约2/3训练、1/3测试。","随机子抽样：多次随机划分并重复评估。","k 折交叉验证：把数据分成 k 份，轮流用其中1份测试、其余 k−1份训练，最后汇总；常用 k=10。","留一法：每次只留1个样本作测试，是 k 折的特殊情况。"]}],"example":{"question":"简述10折交叉验证的基本过程。","steps":["将数据大致分成10份。","第1次用第1份测试、其余9份训练；依次轮换10次。","汇总10次评估结果。"],"answer":"轮流使用每1份作为测试集、其余9份作为训练集，共训练和评估10次，再汇总结果。"}},{"id":"c3k11","title":"回归概念与一元线性回归","priority":"只考概念","blocks":[{"type":"p","text":"回归预测连续数值。一元线性回归形式为 y=w₀+w₁x，可用最小二乘估计参数；多元回归和非线性回归按课程要求只掌握概念与应用，不考大题。"},{"type":"formula","text":"w₁ = Σ(xᵢ−x̄)(yᵢ−ȳ) / Σ(xᵢ−x̄)²；w₀ = ȳ−w₁x̄"}],"example":{"question":"判断：「根据历史面积和成交价格建立模型预测下一套房屋价格」属于分类还是回归？是否需要在本章准备完整回归大题？","steps":["预测目标是连续价格，因此是回归。","按录音要求，回归只考概念与应用场景，不考大题。"],"answer":"属于回归；重点准备概念和应用场景，不按回归大题复习。"}}],"questions":[{"id":"c3q1","type":"选择题","topic":"分类与回归","priority":"必考","stem":"下列任务中，最适合用回归模型解决的是哪一项？","options":["判断邮件是否为垃圾邮件","预测下月销售额","判断贷款是否拖欠","识别图像中是否包含猫"],"answerIndex":1,"explanation":"销售额是连续数值；其余三项都是离散类别判断。"},{"id":"c3q2","type":"选择题","topic":"决策树算法","priority":"必考","stem":"ID3、C4.5、CART 分别主要使用什么进行节点属性选择？","options":["信息增益、信息增益率、Gini系数","Gini系数、信息增益、欧氏距离","信息增益率、支持度、置信度","信息增益、Gini系数、Jaccard系数"],"answerIndex":0,"explanation":"ID3＝信息增益，C4.5＝信息增益率，CART＝Gini系数。"},{"id":"c3q3","type":"填空题","topic":"朴素贝叶斯","priority":"高频","stem":"朴素贝叶斯中的「朴素」是指：给定类别后，各属性之间相互____。","acceptedAnswers":["独立","条件独立","相互独立","条件相互独立"],"reference":"条件独立（相互独立）。","explanation":"因此可以把各属性的条件概率连乘，但这一假设在实际数据中不一定完全成立。"},{"id":"c3q4","type":"判断题","topic":"KNN","priority":"高频","stem":"KNN 需要先从训练数据中训练出一个显式的参数模型，才能对新样本进行预测。","options":["正确","错误"],"answerIndex":1,"explanation":"KNN 不需要显式训练建模，预测时计算距离并寻找最近的 K 个样本进行多数表决。"},{"id":"c3q5","type":"选择题","topic":"模型评估","priority":"基础","stem":"在10折交叉验证中，每一轮通常如何使用数据？","options":["10份全部用于训练，不再测试","用其中1份测试、其余9份训练，轮流进行10次","只用第1份训练，其余9份测试","每次随机选1个样本测试，只进行1次"],"answerIndex":1,"explanation":"k折交叉验证轮流以每一份作为测试集，其余 k−1 份作为训练集，最后汇总。"},{"id":"c3q6","type":"计算题","topic":"信息熵与信息增益","priority":"必考大题","stem":"某节点S有10个样本，其中6个属于正类、4个属于负类。按属性A划分为两组：S₁有5个样本（4正1负），S₂有5个样本（2正3负）。求：①Entropy(S)；②两组的熵；③Gain(S,A)。参考：log₂0.4≈−1.322，log₂0.6≈−0.737，log₂0.8≈−0.322。","reference":"Entropy(S)≈0.971；Entropy(S₁)≈0.722；Entropy(S₂)≈0.971；Gain≈0.1245（保留三位小数约0.125）。","steps":["已知：父节点 p₊=0.6、p₋=0.4；S₁为0.8/0.2；S₂为0.4/0.6。","父节点：Entropy(S)=−0.6log₂0.6−0.4log₂0.4≈0.442+0.529=0.971。","S₁：−0.8log₂0.8−0.2log₂0.2≈0.258+0.464=0.722（log₂0.2≈−2.322）。","S₂：−0.4log₂0.4−0.6log₂0.6≈0.529+0.442=0.971。","条件熵=(5/10)×0.722+(5/10)×0.971≈0.8465。","用未舍入的熵计算，条件熵≈0.846439，Gain≈0.124511，即约0.1245（保留三位小数为0.125）。"]},{"id":"c3q7","type":"计算题","topic":"信息增益率","priority":"必考大题","stem":"某属性A把14个样本划分为5、5、4三组，已知 Gain(S,A)=0.246。计算 SplitE(S,A) 和 GainRatio(S,A)（结果保留3位小数，log₂(5/14)≈−1.485，log₂(4/14)≈−1.807）。","reference":"SplitE≈1.577；GainRatio≈0.156。","steps":["公式：SplitE=−Σ(|Sᵥ|/|S|)log₂(|Sᵥ|/|S|)。","代入：−2×(5/14)×log₂(5/14)−(4/14)×log₂(4/14)。","计算：2×(5/14)×1.485+(4/14)×1.807≈1.061+0.516=1.577；用未舍入对数计算为1.577406，保留三位小数同样是1.577。","GainRatio=Gain/SplitE=0.246/1.577≈0.156。"]},{"id":"c3q8","type":"计算题","topic":"Gini","priority":"必会","stem":"父节点有10个样本（6正4负）。属性A的二元分裂为：左5个（4正1负），右5个（2正3负）。计算父节点Gini、分裂后的加权Gini和Gini减少量。","reference":"父Gini=0.48；子节点Gini分别为0.32、0.48；加权Gini=0.40；减少量=0.08。","steps":["Gini(t)=1−Σpⱼ²。父节点=1−0.6²−0.4²=1−0.36−0.16=0.48。","左节点=1−0.8²−0.2²=1−0.64−0.04=0.32。","右节点=1−0.4²−0.6²=1−0.16−0.36=0.48。","加权Gini=(5/10)×0.32+(5/10)×0.48=0.40。","减少量=0.48−0.40=0.08。"]},{"id":"c3q9","type":"计算题","topic":"朴素贝叶斯","priority":"必考大题","stem":"给定类别C₁的先验 P(C₁)=0.6，且三个属性在C₁下的条件概率分别为0.8、0.5、0.4；类别C₂的先验 P(C₂)=0.4，对应条件概率分别为0.3、0.6、0.5。按朴素贝叶斯的条件独立假设，计算两类的 P(X|C)P(C)，并判断预测类别。","reference":"C₁为0.096，C₂为0.036；预测C₁。","steps":["朴素假设：P(X|C)=∏P(xₖ|C)。","C₁：P(X|C₁)P(C₁)=0.8×0.5×0.4×0.6=0.16×0.6=0.096。","C₂：P(X|C₂)P(C₂)=0.3×0.6×0.5×0.4=0.09×0.4=0.036。","0.096>0.036；P(X)相同，无需归一化即可预测C₁。"]},{"id":"c3q10","type":"计算题","topic":"KNN","priority":"必考","stem":"训练样本：A(0,0)类别+，B(1,0)类别+，C(0,2)类别−，D(3,0)类别−。查询X=(1,1)，K=3，使用欧氏距离。写出距离、最近邻和预测类别。","reference":"d(X,A)=√2≈1.414，d(X,B)=1，d(X,C)=√2≈1.414，d(X,D)=√5≈2.236；最近3个为A、B、C；预测+。","steps":["公式：d=sqrt((x₁−y₁)²+(x₂−y₂)²)。","d(X,A)=√((1−0)²+(1−0)²)=√2≈1.414；d(X,B)=√((1−1)²+(1−0)²)=1；d(X,C)=√((1−0)²+(1−2)²)=√2≈1.414；d(X,D)=√((1−3)²+(1−0)²)=√5≈2.236。","最近3个为A、B、C，类别+,+,−，多数票为+。"]},{"id":"c3q11","type":"计算题","topic":"P/R/F1","priority":"必考","stem":"混淆矩阵为 TP=40、FN=10、FP=5、TN=45。计算查准率P、查全率R和F1。","reference":"P=40/45≈0.889；R=0.8；F1=16/19≈0.842。","steps":["P=TP/(TP+FP)=40/(40+5)=40/45≈0.8889。","R=TP/(TP+FN)=40/(40+10)=40/50=0.8。","F1=2PR/(P+R)=2×(40/45)×(4/5)/((40/45)+(4/5))=16/19≈0.8421。"]},{"id":"c3q12","type":"计算题","topic":"贝叶斯定理","priority":"PPT例题","stem":"A队获胜概率0.65，B队获胜概率0.35。A获胜时比赛在B主场的概率0.30，B获胜时在B主场的概率0.75。已知比赛在B主场，求A、B各自获胜的后验概率，并判断谁更可能获胜。","reference":"P(B主场)=0.4575；P(A胜|B主场)≈0.4262；P(B胜|B主场)≈0.5738；B更可能获胜。","steps":["设X表示在B主场。全概率：P(X)=0.30×0.65+0.75×0.35=0.195+0.2625=0.4575。","贝叶斯：P(A|X)=P(X|A)P(A)/P(X)=0.195/0.4575≈0.4262。","P(B|X)=0.2625/0.4575≈0.5738。","0.5738>0.4262，因此B队胜出的可能性更大。"]},{"id":"c3q13","type":"简答题","topic":"分类流程","priority":"必考概念","stem":"简述分类的一般步骤，并说明训练集和测试集的作用。","reference":"划分训练集和测试集；训练集用于建模，测试集用于评估；最后用于未知样本预测。","steps":["划分数据。","训练集用于学习模型。","测试集用于评估泛化效果。","把通过评估的模型用于未知类别样本。"]},{"id":"c3q14","type":"简答题","topic":"决策树剪枝","priority":"老师提示","stem":"什么是决策树剪枝？为什么要剪枝？","reference":"删去或合并多余分支，以简化模型、防止过拟合、提高泛化能力。","steps":["树过深、分支过细可能拟合训练数据中的噪声。","预剪枝限制生长，后剪枝删除多余分支。","最终目的是简化模型并提高对新数据的预测能力。"]},{"id":"c3q15","type":"简答题","topic":"保持法与交叉验证","priority":"概念","stem":"简述保持法、随机子抽样和k折交叉验证的基本思路，不要求计算。","reference":"保持法一次划分训练/测试集；随机子抽样多次随机划分；k折交叉验证轮流使用k份中的1份测试、其余训练并汇总。","steps":["保持法：按比例一次性划分。","随机子抽样：重复随机划分，得到较稳定的评估。","k折：轮换测试折，使每个样本都有机会作为测试数据。"]}]},{"id":"c4","number":4,"title":"聚类","short":"K-Means、一趟聚类与密度","description":"必考大题章节：能逐轮写出 K-Means 的样本分配和质心更新；掌握一趟聚类、层次与 DBSCAN 基本思路。","focus":"必考大题","knowledge":[{"id":"c4k1","title":"聚类定义与方法分类","priority":"基础","blocks":[{"type":"p","text":"聚类把相似对象聚成簇，使簇内对象尽量相似、簇间对象尽量不同。簇不是事先给定的，簇的数目和结构通常也没有事先假定，因此属于无监督学习。"},{"type":"table","headers":["方法","代表算法或思路"],"rows":[["基于划分","K-Means、K-Medoids"],["基于层次","凝聚（自下而上）、分裂（自上而下），如 BIRCH、CURE"],["基于密度","DBSCAN、OPTICS，可发现任意形状的簇并识别噪声"],["基于图","Chameleon、SNN；图方法计算量较大，考查概率很低"],["基于网格","STING 等"],["基于模型","EM 等，可用概率表示对象属于各簇的可能性"]]}],"example":{"question":"把未带类别标签的客户按消费距离分成若干组，属于什么任务？它与分类最核心的区别是什么？","steps":["客户没有预先给定的类标号，目标是按相似性形成簇：聚类。","分类有训练标签，聚类无监督且簇结构通常未知。"],"answer":"属于聚类。分类是有监督学习，聚类是无监督学习。"}},{"id":"c4k2","title":"K-Means 完整迭代","priority":"必考大题","blocks":[{"type":"ol","items":["选择 k 个初始簇中心。","分配步骤：把每个对象分到距离最近的中心所在簇。","更新步骤：把每个簇的均值作为新中心。","重复分配与更新，直到中心基本不变或达到停止条件。"]},{"type":"p","text":"缺点：k 较难事先确定、结果对初始中心敏感、难以发现非凸或大小差异很大的簇。"},{"type":"table","headers":["点","x","y"],"rows":[["P1","3","4"],["P2","3","6"],["P3","7","3"],["P4","4","7"],["P5","3","8"],["P6","8","5"],["P7","4","5"],["P8","4","1"],["P9","7","4"],["P10","5","5"]]}],"example":{"question":"对上表10个点取 k=2，初始中心为 P7(4,5)、P10(5,5)。按欧氏距离完成前两轮分配与中心更新。","steps":["第1轮分配：C1={P7,P1,P2,P4,P5,P8}，C2={P10,P3,P6,P9}。逐点比较到(4,5)和(5,5)的距离，例如P8到两中心为4与√17，所以入C1；P3为√13与√8，所以入C2。","第1轮更新：C1中心=((4+3+3+4+3+4)/6,(5+4+6+7+8+1)/6)=(21/6,31/6)=(3.5,5.167)；C2中心=((5+7+8+7)/4,(5+3+5+4)/4)=(27/4,17/4)=(6.75,4.25)。","PPT第2轮所列分配为：C1={P1,P2,P4,P5,P7,P10}，C2={P3,P6,P8,P9}，即P10转入C1、P8转入C2。","按PPT这一分配更新：C1=(22/6,35/6)≈(3.667,5.833)；C2=(26/4,13/4)=(6.5,3.25)。","严格按第1轮中心(3.5,5.167)与(6.75,4.25)复核，P8到两中心的距离约为4.197和4.257，仍应归入C1。因此欧氏距离直接计算时，第2轮为C1={P1,P2,P4,P5,P7,P8,P10}、C2={P3,P6,P9}，新中心为(26/7,36/7)≈(3.714,5.143)和(22/3,4)≈(7.333,4)。PPT该步归属与严格核算的差异待核实。","之后继续执行「分配—更新」，直到中心不再明显变化；题目只要求前两轮时，写到新中心即可。考试以任课教师最终口径为准，同时应在答卷上保留距离比较与求和过程。"],"answer":"第1轮中心(3.5,5.167)、(6.75,4.25)；PPT第2轮中心约(3.667,5.833)、(6.5,3.25)。严格欧氏距离复核时P8仍属C1，第2轮修正中心约(3.714,5.143)、(7.333,4.000)，差异待核实。"}},{"id":"c4k3","title":"一趟聚类","priority":"录音重点","blocks":[{"type":"ol","items":["按给定顺序读入对象。","将新对象与已有簇的质心比较，找到最近的簇。","若最小距离超过阈值 r，则新建一个簇；否则并入最近簇并更新质心。","只需扫描一遍数据，计算量近似线性，结果会受读入顺序和 r 影响。"]}],"example":{"question":"一维点按 1,2,8,9 的顺序读入，阈值 r=3。新点到簇质心的距离超过 r 就新建簇，否则加入并更新均值。写出聚类过程。","steps":["读入1：新建C1，质心1。","读入2：|2−1|=1≤3，加入C1，新质心(1+2)/2=1.5。","读入8：到C1质心距离|8−1.5|=6.5>3，新建C2，质心8。","读入9：到C2距离|9−8|=1≤3，加入C2，新质心8.5。"],"answer":"C1={1,2}，质心1.5；C2={8,9}，质心8.5。"}},{"id":"c4k4","title":"层次聚类：聚合与分裂","priority":"只考思路","blocks":[{"type":"ul","items":["凝聚（聚合，自下而上）：开始把每个对象看作一个簇，逐步合并最相近的簇。","分裂（自上而下）：开始把所有对象看作一个簇，逐步分裂成较小的簇。"]},{"type":"p","text":"按录音要求，不要求掌握具体层次合并计算流程。"}],"example":{"question":"「最初每个样本各自成簇，然后不断合并相近簇」和「最初所有样本同属一簇，然后逐步拆分」分别是什么层次聚类思路？","steps":["自下而上、不断合并：凝聚/聚合。","自上而下、不断拆分：分裂。"],"answer":"前者是凝聚（聚合）；后者是分裂。"}},{"id":"c4k5","title":"DBSCAN 密度聚类","priority":"作业难度","blocks":[{"type":"p","text":"DBSCAN 用 Eps 邻域和 MinPts 描述局部密度。核心点的 Eps 邻域内至少包含 MinPts 个点；边界点落在核心点邻域内但自身不一定满足核心点条件；不属于任何簇的点可视为噪声。"},{"type":"p","text":"需理解直接密度可达、密度可达、密度相连，以及密度相连点形成簇的思想。它可以发现任意形状的簇，并能识别噪声；具体计算掌握到课后作业难度。"}],"example":{"question":"若 MinPts=3（计数包含点自身），点p的Eps邻域内共有4个点，点q位于p的邻域内但q自身邻域只有2个点。p和q分别更可能是什么点？","steps":["p的邻域点数4≥3，满足核心点条件：核心点。","q位于核心点p的邻域内，但自身不满足核心点条件：边界点。"],"answer":"p为核心点，q为边界点。是否为噪声还要看它是否属于某个密度相连的簇。"}},{"id":"c4k6","title":"图聚类、EM 与聚类评价","priority":"了解","blocks":[{"type":"p","text":"Chameleon 可结合 k 近邻图、图划分和层次合并，用相对互连度 RI、相对紧密度 RC 衡量合并；因计算量大，考查概率很低。"},{"type":"p","text":"EM 是基于模型的软聚类思路：期望步计算对象属于各簇的概率，最大化步更新模型参数。聚类评价可使用 CH、DB、Dunn、Xie-Beni 等内部指标和外部指标；CH 通常越大越好，具体指标口径以课件为准。"}],"example":{"question":"判断：Chameleon 属于基于图的聚类，考试要求与 K-Means 一样掌握完整大规模计算。","options":[],"steps":["Chameleon 确实属于图聚类。","但录音明确说明图聚类计算量大、考的概率很低，只需掌握基础概念。"],"answer":"前半句正确，后半句不符合本课程复习要求；Chameleon 只需了解，不按 K-Means 大题准备。"}}],"questions":[{"id":"c4q1","type":"选择题","topic":"聚类概念","priority":"必考","stem":"关于聚类，下列说法正确的是哪一项？","options":["训练样本必须预先带有类别标号","簇的数目和结构通常事先完全确定","聚类是无监督学习，目标是使簇内相似、簇间相异","聚类只能发现球形簇，不能识别噪声"],"answerIndex":2,"explanation":"聚类无预先类标号，追求簇内高相似、簇间低相似；不同算法能力不同，例如 DBSCAN 可发现任意形状簇并识别噪声。"},{"id":"c4q2","type":"填空题","topic":"K-Means","priority":"必考","stem":"K-Means 在每次迭代中先把对象分配给最近的中心，再把每个簇的____作为新的簇中心。","acceptedAnswers":["均值","平均值","均值中心","质心","均值（质心）"],"reference":"均值（质心）。","explanation":"K-Means 的名称即来自用簇内对象均值更新中心。"},{"id":"c4q3","type":"判断题","topic":"层次聚类","priority":"基础","stem":"层次聚类只有自下而上的凝聚方式，没有自上而下的分裂方式。","options":["正确","错误"],"answerIndex":1,"explanation":"层次聚类包括凝聚（聚合）和分裂两种基本思路。"},{"id":"c4q4","type":"简答题","topic":"K-Means","priority":"必考大题","stem":"写出 K-Means 的基本迭代步骤，并列出至少两个缺点。","reference":"选初始k个中心 → 按最近中心分配 → 按簇均值更新中心 → 迭代至稳定。缺点：k难定、对初始中心敏感、难发现非凸或大小差异大的簇。","steps":["初始化：确定k并选择初始中心。","分配：每个点加入最近中心对应的簇。","更新：重新计算各簇均值作为中心。","迭代：重复分配和更新，直到中心稳定或达到停止条件。","缺点任选两个：k难确定、初值敏感、对非凸/大小差异簇效果差、可能受离群点影响。"]},{"id":"c4q5","type":"计算题","topic":"K-Means","priority":"必考大题","stem":"10个点为P1(3,4)、P2(3,6)、P3(7,3)、P4(4,7)、P5(3,8)、P6(8,5)、P7(4,5)、P8(4,1)、P9(7,4)、P10(5,5)。k=2，初始中心为P7(4,5)和P10(5,5)。按欧氏距离完成前两轮分配和中心更新。","reference":"第1轮：C1={P7,P1,P2,P4,P5,P8}，中心(3.5,5.167)；C2={P10,P3,P6,P9}，中心(6.75,4.25)。PPT第2轮：C1={P1,P2,P4,P5,P7,P10}，中心(3.667,5.833)；C2={P3,P6,P8,P9}，中心(6.5,3.25)。严格欧氏距离复核的P8归属差异见解析，待核实。","steps":["第1轮分配：逐点比较到(4,5)与(5,5)的距离，得到C1={P7,P1,P2,P4,P5,P8}，C2={P10,P3,P6,P9}。","第1轮C1更新：x和=21，y和=31，n=6，所以中心=(21/6,31/6)=(3.5,5.167)。","第1轮C2更新：x和=27，y和=17，n=4，所以中心=(27/4,17/4)=(6.75,4.25)。","PPT第2轮分配：C1={P1,P2,P4,P5,P7,P10}，C2={P3,P6,P8,P9}。","按PPT分配，第2轮C1：x和=22，y和=35，n=6，中心=(22/6,35/6)≈(3.667,5.833)；C2：x和=26，y和=13，n=4，中心=(26/4,13/4)=(6.5,3.25)。","严格距离复核：P8到C1中心约4.197，到C2中心约4.257，应仍属C1；此时第2轮C1增加P8，共7点，x和=26、y和=36，中心=(26/7,36/7)≈(3.714,5.143)，C2={P3,P6,P9}，中心=(22/3,4)≈(7.333,4.000)。PPT该步差异待核实。","若题目要求继续迭代，应重复上述过程直到中心不再变化；不能仅凭前两轮就声称已经收敛。"]},{"id":"c4q6","type":"计算题","topic":"一趟聚类","priority":"录音重点","stem":"一维点按1,2,8,9顺序读入，阈值r=3。若新点到最近簇质心的距离≤r则加入并更新均值，否则新建簇。写出最终簇及质心。","reference":"C1={1,2}，质心1.5；C2={8,9}，质心8.5。","steps":["1读入后新建C1，质心1。","2到1的距离1≤3，加入C1，质心更新为1.5。","8到1.5的距离6.5>3，新建C2，质心8。","9到8的距离1≤3，加入C2，质心更新为8.5。","最终：C1={1,2}，质心1.5；C2={8,9}，质心8.5。"]},{"id":"c4q7","type":"选择题","topic":"DBSCAN","priority":"作业难度","stem":"在 DBSCAN 中，判断一个点是否为核心点，主要依据是什么？","options":["它是否位于所有簇的几何中心","其Eps邻域内的点数是否达到MinPts","它的类别标号是否已知","它到所有其他点的距离是否完全相等"],"answerIndex":1,"explanation":"核心点要求 Eps 邻域内的点数达到 MinPts；边界点可位于核心点邻域内但自身不满足核心点条件。"},{"id":"c4q8","type":"简答题","topic":"密度聚类","priority":"概念","stem":"简述 DBSCAN 中核心点、边界点和噪声点的区别，并说明其发现任意形状簇的能力。","reference":"核心点邻域密度达到MinPts；边界点位于核心点邻域但自身密度不足；噪声点不属于任何密度相连的簇。按密度相连关系扩展，可发现非凸、任意形状的簇。","steps":["核心点：Eps邻域内点数≥MinPts。","边界点：在核心点邻域内，但自身不满足核心点条件。","噪声点：不属于任何簇的点。","算法沿密度可达关系扩展簇，因此不局限于球形簇。"]},{"id":"c4q9","type":"选择题","topic":"图聚类与EM","priority":"了解","stem":"下列关于聚类方法的说法，符合本课程复习要求的是哪一项？","options":["Chameleon属于基于密度的算法，必须完成大规模手算","EM可通过期望步和最大化步进行基于概率的软聚类","层次聚类只要求掌握K-Means质心更新","DBSCAN只能发现球形簇且不能处理噪声"],"answerIndex":1,"explanation":"EM通过期望步计算归属概率、最大化步更新参数。Chameleon属图聚类且只作低概率了解；层次聚类考聚合/分裂思路；DBSCAN可发现任意形状簇并识别噪声。"}]},{"id":"c5","number":5,"title":"关联分析","short":"Apriori、支持度与置信度","description":"必考大题：掌握支持度、置信度、强规则、Apriori 剪枝和频繁项集生成；计算时可用字母代替商品。","focus":"必考大题","knowledge":[{"id":"c5k1","title":"项集、支持度与置信度","priority":"必背公式","blocks":[{"type":"p","text":"项集是项的集合，包含 k 个项的项集称为 k-项集。支持度计数 σ(X) 是事务库中包含 X 的事务数；支持度 s(X)=σ(X)/|T|。"},{"type":"p","text":"关联规则形如 X→Y，其中 X⊂I、Y⊂I，且 X∩Y=∅。"},{"type":"formula","text":"支持度：s(X→Y) = σ(X∪Y) / |T|"},{"type":"formula","text":"置信度：c(X→Y) = σ(X∪Y) / σ(X)"},{"type":"note","text":"支持度看整条规则在全部事务中出现的比例；置信度看包含 X 的事务中同时包含 Y 的比例。分母不同，考试务必写清。"}],"example":{"question":"4条事务：T100={Cola,Egg,Ham}，T200={Cola,Diaper,Beer}，T300={Cola,Diaper,Beer,Ham}，T400={Diaper,Beer}。求 {Diaper}→{Beer} 的支持度和置信度。","steps":["总事务数 |T|=4。同时包含 Diaper 和 Beer 的是T200、T300、T400，所以 σ(Diaper∪Beer)=3。","包含 Diaper 的事务也是T200、T300、T400，所以 σ(Diaper)=3。","支持度 s=3/4=0.75=75%。","置信度 c=3/3=1=100%。"],"answer":"支持度75%，置信度100%。"}},{"id":"c5k2","title":"强关联规则与关联分析两步任务","priority":"必考","blocks":[{"type":"p","text":"若规则的支持度和置信度都大于或等于给定最小阈值（按题干的「大于」或「不小于」表述执行），称为强关联规则。"},{"type":"ol","items":["找出所有满足最小支持度的频繁项集。","由频繁项集产生满足最小置信度的关联规则。"]},{"type":"p","text":"关联分析可用于购物篮促销、货架摆放、医疗症状与疾病共现分析、网页联系挖掘等；发现的是共现关系，不自动代表因果。"}],"example":{"question":"若 minsup=0.5、minconf=0.75，上一例 {Diaper}→{Beer} 的 s=0.75、c=1。它是否为强规则？","steps":["比较支持度：0.75≥0.5。","比较置信度：1≥0.75。","两个条件同时满足。"],"answer":"是强关联规则。本题0.75>0.5、1>0.75，即使题干要求严格「大于」也满足；只有指标恰好等于阈值时，才需要区分「大于」和「大于等于」。"}},{"id":"c5k3","title":"Apriori 先验原理与候选剪枝","priority":"高频 + 大题","blocks":[{"type":"p","text":"Apriori 性质：频繁项集的所有子集都是频繁的；反过来，若一个项集是非频繁的，则包含它的所有超集也一定非频繁。"},{"type":"p","text":"支持度具有反单调性：项集扩大时，其支持度计数不会增加。因此可以在扫描数据库前删除含有非频繁子集的候选，减少计算量。"}],"example":{"question":"已知 L2={AB,AC,BC,CE}。候选 ABC 的所有2-子集为AB、AC、BC；候选 ACE 的2-子集为AC、AE、CE，其中AE不在L2。哪个候选应被前剪枝？","steps":["ABC 的所有2-子集都频繁，保留并扫描计数。","ACE 含有非频繁子集AE，因此ACE本身必非频繁，直接剪枝。"],"answer":"ACE 被剪枝；ABC 可保留进入计数。"}},{"id":"c5k4","title":"频繁项集生成流程","priority":"必考大题","blocks":[{"type":"ol","items":["扫描事务库，统计候选1-项集 C1 的支持度，得到频繁1-项集 L1。","由 Lₖ₋₁ 产生候选 k-项集 Cₖ。","根据先验原理进行前剪枝：若候选的某个(k−1)-子集不频繁，则删除。","扫描数据库统计剩余候选的支持度，保留满足 minsup 的项集得到 Lₖ。","重复直到不能产生新的频繁项集；最终合并各阶 Lₖ。"]}],"example":{"question":"教材例题最小支持度计数为2。C1中面包A、牛奶B、啤酒C、花生D、尿布E的计数为3、3、3、1、2；C2统计后得到AB=3、AC=2、AE=1、BC=2、BE=1、CE=2。继续说明L1、L2和C3剪枝。","steps":["L1={A,B,C,E}；D花生计数1\u003c2，被删除。","L2={AB,AC,BC,CE}；AE和BE计数1\u003c2，被删除。","由L2列举候选C3={ABC,ACE,BCE}。","ABC的2-子集AB、AC、BC都在L2中，保留；ACE含非频繁子集AE，BCE含非频繁子集BE，均前剪枝。","扫描ABC，计数为2，满足阈值，所以L3={ABC}。最终频繁项集为L1∪L2∪L3。"],"answer":"L1={A,B,C,E}，L2={AB,AC,BC,CE}，L3={ABC}；ACE、BCE因非频繁子集被剪枝。"}},{"id":"c5k5","title":"提升度 Lift 与规则兴趣度","priority":"理解 + 计算","blocks":[{"type":"formula","text":"Lift(X→Y) = c(X→Y) / s(Y) = s(X∪Y) / (s(X)s(Y))"},{"type":"ul","items":["Lift>1：正相关；Lift\u003c1：负相关；Lift≈1：接近独立。","高置信度不一定代表规则有用：若Y本身就很常见，即使置信度高，Lift也可能小于1。","其他兴趣度还包括兴趣因子、相关系数φ、余弦IS等，按课件要求理解。"]}],"example":{"question":"5000人中，打篮球3000人，吃麦片3750人，两者都有2000人。规则{打篮球}→{吃麦片}的置信度为2000/3000≈0.667，求Lift并解释。","steps":["吃麦片的先验支持度 s(Y)=3750/5000=0.75。","c(X→Y)=2000/3000≈0.667。","Lift=0.667/0.75≈0.889\u003c1。","虽然置信度约66.7%，但低于全体人群吃麦片的先验比例75%，因此Lift\u003c1、呈负相关，规则可能误导。","若单独看不打篮球者，其中吃麦片的比例为(3750−2000)/(5000−3000)=1750/2000=87.5%。"],"answer":"Lift≈0.89\u003c1，为负相关；仅看支持度和置信度不足以判断规则是否有趣。"}}],"questions":[{"id":"c5q1","type":"选择题","topic":"关联规则概念","priority":"基础","stem":"关联规则 X→Y 中，X与Y应满足什么关系？","options":["X和Y必须完全相同","X⊂I、Y⊂I，且X∩Y=∅","X必须包含Y的全部项","X和Y都只能含一个项"],"answerIndex":1,"explanation":"X、Y都是项集I的子集且互不相交；它们可以包含多个项。"},{"id":"c5q2","type":"判断题","topic":"Apriori性质","priority":"必考","stem":"若一个项集是非频繁的，则包含它的所有超集也一定是非频繁的。","options":["正确","错误"],"answerIndex":0,"explanation":"这是Apriori先验原理的反向表述，利用支持度反单调性进行剪枝。"},{"id":"c5q3","type":"填空题","topic":"支持度","priority":"必背","stem":"规则X→Y的支持度等于包含X∪Y的事务数除以____。","acceptedAnswers":["总事务数","事务总数","|T|","N","全部事务数"],"reference":"总事务数 |T|。","explanation":"支持度分母是全部事务数；置信度分母才是包含X的事务数σ(X)。"},{"id":"c5q4","type":"简答题","topic":"强规则与算法步骤","priority":"必考","stem":"什么是强关联规则？关联分析通常分为哪两个主要步骤？","reference":"支持度和置信度同时达到给定阈值的规则为强规则；先产生频繁项集，再由频繁项集产生高置信度规则。","steps":["第一步：找出所有满足最小支持度的频繁项集。","第二步：从频繁项集产生满足最小置信度的规则。","强规则必须同时满足支持度和置信度阈值。"]},{"id":"c5q5","type":"计算题","topic":"支持度与置信度","priority":"必考大题","stem":"事务库有5条事务：T1={A,B}，T2={A,B,C}，T3={A,C}，T4={B,C}，T5={A,B,C}。求规则A→B的支持度和置信度。若minsup=0.6、minconf=0.7，且阈值要求「达到」，判断是否为强规则。","reference":"σ(A∪B)=3，σ(A)=4，|T|=5；s=0.6，c=0.75；两项均达到阈值，是强规则。","steps":["已知：总事务数|T|=5。","同时包含A和B的事务：T1、T2、T5，所以σ(A∪B)=3。","包含A的事务：T1、T2、T3、T5，所以σ(A)=4。","支持度公式：s=σ(A∪B)/|T|=3/5=0.6。","置信度公式：c=σ(A∪B)/σ(A)=3/4=0.75。","比较阈值：s=0.6达到0.6，c=0.75≥0.7，因此是强规则。"]},{"id":"c5q6","type":"计算题","topic":"Apriori剪枝","priority":"必考","stem":"已知频繁2-项集L2={AB,AC,BC,CE}。候选3-项集为ABC、ACE、BCE。分别检查它们的2-子集，指出哪些应在前剪枝阶段删除，并说明理由。","reference":"ABC保留；ACE和BCE删除。ACE含非频繁AE，BCE含非频繁BE。","steps":["ABC的2-子集为AB、AC、BC，均在L2中，保留。","ACE的2-子集为AC、AE、CE，其中AE不在L2，说明AE非频繁，因此ACE必非频繁，删除。","BCE的2-子集为BC、BE、CE，其中BE不在L2，因此BCE必非频繁，删除。","保留的ABC再进入数据库扫描计数。"]},{"id":"c5q7","type":"计算题","topic":"Apriori完整过程","priority":"必考大题","stem":"最小支持度计数为2。C1中A、B、C、D、E的计数依次为3、3、3、1、2；扫描后L1去掉D。由L1得到C2，计数AB=3、AC=2、AE=1、BC=2、BE=1、CE=2。请写出L1、L2，以及由L2列举的候选ABC、ACE、BCE的前剪枝结果；若ABC扫描计数为2，写出L3和最终频繁项集。","reference":"L1={A,B,C,E}；L2={AB,AC,BC,CE}；仅ABC保留并成为L3；最终L=L1∪L2∪L3。","steps":["C1计数与2比较：A、B、C、E保留，D=1删除，所以L1={A,B,C,E}。","C2中AB=3、AC=2、BC=2、CE=2均达到2；AE=1、BE=1删除，所以L2={AB,AC,BC,CE}。","ABC的子集AB、AC、BC均频繁，保留；ACE含非频繁AE，BCE含非频繁BE，均前剪枝。","ABC扫描计数2，达到阈值，所以L3={ABC}。","没有新的频繁项集继续生成时，最终频繁项集为L1∪L2∪L3。"]},{"id":"c5q8","type":"计算题","topic":"提升度","priority":"理解计算","stem":"某事务库共200条事务，包含A的有80条，包含B的有100条，同时包含A和B的有60条。求A→B的支持度、置信度和Lift，并判断A与B呈正相关还是负相关。","reference":"s=0.3，c=0.75，s(B)=0.5，Lift=1.5；正相关。","steps":["已知：|T|=200，σ(A)=80，σ(B)=100，σ(A∪B)=60。","支持度：s=60/200=0.3。","置信度：c=60/80=0.75。","B的支持度：s(B)=100/200=0.5。","Lift=c/s(B)=0.75/0.5=1.5>1，因此呈正相关。"]},{"id":"c5q9","type":"简答题","topic":"兴趣度","priority":"易混","stem":"为什么高置信度的关联规则仍可能具有误导性？请结合Lift说明。","reference":"若后件Y本身非常常见，即使c(X→Y)较高，也可能不高于Y的先验比例；Lift=c/s(Y)可能小于1，此时呈负相关。","steps":["置信度只比较包含X的事务中Y的比例。","还需与Y在全部事务中的常见程度比较。","Lift>1为正相关，Lift\u003c1为负相关，Lift≈1接近独立；因此不能只看置信度。"]}]},{"id":"c6","number":6,"title":"离群点检测","short":"检测思路与 OF1～OF4","description":"理解离群点与异常的区别，掌握统计、距离、密度、聚类思路及 OF1～OF4 的含义和计算。","focus":"概念 + 离群因子","knowledge":[{"id":"c6k1","title":"离群点不等于异常","priority":"高频判断","blocks":[{"type":"p","text":"离群点是明显偏离其他对象的数据对象；它可能来自测量、输入或系统错误，也可能是数据内在特性或客体特殊行为造成的。"},{"type":"note","text":"离群点 ≠ 异常。有些离群点可能是正常的特殊样本，例如高管的高工资。检测算法只提供可疑对象，是否为真正异常仍需领域知识判断。"}],"example":{"question":"判断：被距离算法判为离群点的记录一定是错误数据，应直接删除。","steps":["距离远只说明它与多数对象不同。","它可能是真实但少见的正常样本，是否错误需要核实。"],"answer":"错误。离群点不等于异常或错误，不能未经领域核查直接删除。"}},{"id":"c6k2","title":"四类基本检测思路","priority":"必考概念","blocks":[{"type":"table","headers":["思路","基本逻辑"],"rows":[["基于统计","假定数据符合某种概率分布，把出现概率很低或偏离分布的点视为可疑，例如正态分布的3σ思路；只掌握基本思路。"],["基于距离","用k近邻距离等衡量远离程度，近邻距离越大，越可能离群，如OF1。"],["基于密度","比较局部密度或相对密度，处于稀疏区域、且与邻域密度差异大的对象更可疑，如OF2。"],["基于聚类","先聚类，再根据对象到簇中心或簇之间的距离计算离群因子，如OF3、OF4。"]]},{"type":"p","text":"此外还有基于偏差、深度等方法。离群因子越大，通常表示越可疑；具体阈值需结合分布和题目给定规则。"}],"example":{"question":"「若对象附近很稀疏，其邻域平均密度与自身密度的比值较大」最接近哪一类检测思路？","steps":["关键词是局部密度和相对密度。","因此属于基于密度的方法，而不是仅看分布的统计方法。"],"answer":"基于密度的离群点检测，例如OF2。"}},{"id":"c6k3","title":"OF1：k近邻距离均值","priority":"公式必背","blocks":[{"type":"formula","text":"OF1(x) = (1/k) · Σ(y∈Nₖ(x)) d(x,y)"},{"type":"p","text":"Nₖ(x) 是x的k个最近邻，d是题目指定的距离（如欧氏或曼哈顿距离）。OF1越大，说明x整体离近邻越远，越可能是离群点。"}],"example":{"question":"采用PPT已列出的近邻距离：P1的两个近邻距离为6.08、1.41，P2的两个近邻距离为5、2，k=2。求OF1并比较。","steps":["公式：OF1=(两个近邻距离之和)/2。","OF1(P1)=(6.08+1.41)/2=7.49/2=3.745。","OF1(P2)=(5+2)/2=7/2=3.5。","3.745>3.5，因此按该组距离，P1比P2更可能离群。"],"answer":"OF1(P1)=3.745，OF1(P2)=3.5；P1更可疑。","caution":"PPT此处的点号与坐标存在对应疑义；以上严格使用题给的两组距离。若从(5,2)等坐标重新找k=2近邻，可能得到不同结果，考试以题干坐标和教师口径为准，该页待核实。"}},{"id":"c6k4","title":"局部密度与 OF2：相对密度","priority":"公式必背","blocks":[{"type":"formula","text":"density(x,k) = [ (1/|N|) · Σ(y∈N) d(x,y) ]⁻¹"},{"type":"formula","text":"OF2(x) = 邻域中各点密度的平均值 / density(x,k)"},{"type":"p","text":"自身平均近邻距离越大，密度越小。若周围邻居密度较高而x自身密度很低，OF2较大，x更可能处于稀疏区域。"}],"example":{"question":"k=2、曼哈顿距离。P4=(2,1)的近邻P5=(2,2)、P8=(3,1)到它的距离均为1，且P5、P8密度均为1；P15=(5,0)的近邻距离为2和1，两个近邻密度均为1。求OF2(P4)和OF2(P15)。","steps":["P4平均距离=(1+1)/2=1，所以density(P4)=1⁻¹=1；OF2(P4)=(1+1)/2÷1=1。","P15平均距离=(2+1)/2=1.5，所以density(P15)=1/1.5=2/3。","OF2(P15)=(1+1)/2÷(2/3)=1×3/2=1.5。","1.5>1，因此P15比P4更可能离群。"],"answer":"OF2(P4)=1，OF2(P15)=1.5；P15更可疑。","caution":"PPT第(2)问曾把OF2称为基于距离的离群因子，名称表述不准确；其计算对象是相对密度OF2。"}},{"id":"c6k5","title":"OF3：基于聚类的对象离群因子","priority":"公式必背 + 待核实","blocks":[{"type":"p","text":"聚类完成后，OF3衡量对象p到各簇中心距离的加权和：OF3(p)=Σⱼ wⱼ·d(p,cⱼ)，其中cⱼ为簇中心。若共有N个对象，本课例题采用的常见口径是 wⱼ=|Cⱼ|/N，即按簇大小加权；其他教材若给出不同归一化方式，以题干为准。"},{"type":"formula","text":"判定阈值：E = Ave_OF + β·Dev_OF；OF3(p) ≥ E 时判为可疑（β常取1或1.285，按题干）。"},{"type":"note","text":"本例三簇大小为|C1|=2、|C2|=1、|C3|=8，按|Cⱼ|/11应得权重2/11、1/11、8/11，总和为1。PPT写作3/11、1/11、8/11，总和为12/11，首项疑为笔误，标记「待核实」。两种权重都代入比较，可看出结论不变。"}],"example":{"question":"本例共有11个对象，三簇大小为|C1|=2、|C2|=1、|C3|=8。P1到三个簇中心的距离约为0.71、6.08、7.15。分别按PPT原列权重3/11、1/11、8/11和按簇大小权重2/11、1/11、8/11计算OF3(P1)，并与PPT的约5.9比较。","steps":["按簇大小加权：OF3(P1)=(2/11)×0.71+(1/11)×6.08+(8/11)×7.15。","按PPT原列权重：OF3(P1)=(3/11)×0.71+(1/11)×6.08+(8/11)×7.15。","按簇大小：分子=1.42+6.08+57.20=64.70，64.70/11≈5.88。","按PPT权重：分子=2.13+6.08+57.20=65.41，65.41/11≈5.95。","两种口径保留一位小数都约为5.9，P1离群程度较高的结论不变。"],"answer":"按簇大小权重OF3(P1)≈5.88；按PPT原列权重≈5.95；保留一位小数均为5.9。PPT首项权重3/11疑为2/11之笔误，待核实。"}},{"id":"c6k6","title":"OF4：基于聚类的类离群因子","priority":"公式必背 + 待核实","blocks":[{"type":"p","text":"OF4衡量一个类Cᵢ与其他类的疏远程度：OF4(Cᵢ)=Σ(j≠i) wᵢⱼ·d(cᵢ,cⱼ)。本课例题可统一写成 wᵢⱼ=|Cⱼ|/N，即用“其他簇的大小/对象总数”加权；计算Cᵢ时只对其他簇求和，所以权重随i改变。"},{"type":"note","text":"本页三组权重均符合 |Cⱼ|/11：C1对其他簇C2、C3用1/11、8/11；C2对C1、C3用2/11、8/11；C3对C1、C2用2/11、1/11。每组权重之和为(11−|Cᵢ|)/11，并不要求等于1，因此应称“按簇大小加权的加权和”。"}],"example":{"question":"三簇大小为|C1|=2、|C2|=1、|C3|=8，簇心C1(5.5,7.5)、C2(5,2)、C3(1.75,2.25)，距离d12≈5.52、d13≈6.45、d23≈3.26。按 wᵢⱼ=|Cⱼ|/11 计算OF4(C1)、OF4(C2)、OF4(C3)并比较。","steps":["OF4(C1)=(1/11)d12+(8/11)d13=(5.52+8×6.45)/11=57.12/11≈5.19。","OF4(C2)=(2/11)d12+(8/11)d23=(2×5.52+8×3.26)/11=37.12/11≈3.37。","OF4(C3)=(2/11)d13+(1/11)d23=(2×6.45+3.26)/11=16.16/11≈1.47。","OF4(C1)最大，说明按该例结果C1最疏远；PPT据此把C1中的对象判为离群对象。"],"answer":"OF4(C1)≈5.19，OF4(C2)≈3.37，OF4(C3)≈1.47；C1最大。三组权重均符合“其他簇大小/11”。"}},{"id":"c6k7","title":"检测效果评价","priority":"理解","blocks":[{"type":"ul","items":["检测率：真正离群对象中被检测出来的比例，越高越好。","误报率：正常对象中被误判为离群的比例，越低越好。","ROC曲线及曲线下面积用于观察不同阈值下检测率与误报率的权衡，按课件作概念理解。"]}],"example":{"question":"10个真正离群点中检出8个，100个正常点中有5个被误报。检测率和误报率分别是多少？","steps":["检测率=检出的真正离群点/全部真正离群点=8/10=0.8。","误报率=被误报的正常点/全部正常点=5/100=0.05。"],"answer":"检测率80%，误报率5%。"}}],"questions":[{"id":"c6q1","type":"判断题","topic":"基本概念","priority":"必考","stem":"离群点一定是错误数据，也就是真正的异常。","options":["正确","错误"],"answerIndex":1,"explanation":"离群点可能是正常但少见的特殊样本；是否为异常或错误需要领域判断。"},{"id":"c6q2","type":"选择题","topic":"检测思路","priority":"基础","stem":"基于统计的离群点检测的基本思想是什么？","options":["假定数据服从某种分布，把概率很低或明显偏离分布的对象视为可疑","只计算对象到k个近邻的平均距离","必须先知道每个对象的真实异常标签","只比较对象到两个固定簇中心的距离"],"answerIndex":0,"explanation":"统计方法依赖分布假设，例如正态分布的3σ思路；本课程只要求掌握基本思路。"},{"id":"c6q3","type":"计算题","topic":"OF1","priority":"公式必背","stem":"k=2时，对象x到两个最近邻的距离为4和8，对象y的两个最近邻距离为3和5。分别计算OF1，并判断谁更可能离群。","reference":"OF1(x)=6，OF1(y)=4；x更可能离群。","steps":["已知k=2，OF1为两个最近邻距离的均值。","OF1(x)=(4+8)/2=12/2=6。","OF1(y)=(3+5)/2=8/2=4。","6>4，所以x更可能离群。"]},{"id":"c6q4","type":"填空题","topic":"局部密度","priority":"公式必背","stem":"在OF2中，对象的局部密度定义为其近邻平均距离的____。","acceptedAnswers":["倒数","倒数（逆）","逆","倒数关系"],"reference":"倒数。","explanation":"近邻平均距离越大，局部密度越小；OF2再用邻域平均密度除以自身密度。"},{"id":"c6q5","type":"计算题","topic":"OF2","priority":"公式必背","stem":"对象x的两个近邻到x的距离分别为2和4，两个近邻的密度分别为3和5。求x的局部密度及OF2。","reference":"x的平均近邻距离为3，密度为1/3；邻域平均密度为4，OF2=12。","steps":["平均近邻距离=(2+4)/2=3。","局部密度density(x)=3⁻¹=1/3。","邻域平均密度=(3+5)/2=4。","OF2(x)=4÷(1/3)=12。","OF2越大，通常越可能离群。"]},{"id":"c6q6","type":"计算题","topic":"OF3阈值","priority":"聚类应用","stem":"某聚类结果中各对象OF3的均值Ave_OF=2.95，离群因子标准差Dev_OF=1.3，取β=1，判定条件为OF3≥Ave_OF+βDev_OF。求阈值E；若两个对象的OF3分别为5.9和3.4，是否被判为离群？","reference":"E=4.25；5.9≥4.25，判为离群；3.4\u003c4.25，不按该阈值判为离群。","steps":["公式：E=Ave_OF+βDev_OF。","代入：E=2.95+1×1.3=4.25。","比较5.9与4.25：5.9>4.25，判为可疑/离群对象。","比较3.4与4.25：3.4\u003c4.25，不满足该阈值条件。","PPT个别OF3数值和点号存在疑义，本题只使用题目明确给出的OF3。"]},{"id":"c6q7","type":"计算题","topic":"OF4","priority":"公式必背","stem":"按某课件例题给定的加权项，OF4(C1)=(1/11)×5.52+(8/11)×6.45，OF4(C2)=(2/11)×5.52+(8/11)×3.26。计算两者（保留两位小数），并指出哪个类更疏远。","reference":"OF4(C1)≈5.19，OF4(C2)≈3.37；C1的类离群因子更大。","steps":["OF4(C1)=(5.52+51.60)/11=57.12/11≈5.19。","OF4(C2)=(11.04+26.08)/11=37.12/11≈3.37。","5.19>3.37，因此按给定权重C1更疏远。","三组权重均符合“其他簇大小/11”：C1对C2、C3用1/11、8/11，C2对C1、C3用2/11、8/11；权重和不必等于1。"]},{"id":"c6q8","type":"简答题","topic":"OF3与OF4辨析","priority":"易混","stem":"OF3和OF4分别衡量什么？二者与聚类有什么关系？","reference":"OF3是基于聚类的对象离群因子，衡量对象到各簇中心距离按簇大小加权的加权和；OF4是类离群因子，衡量一个类到其他类中心距离按其他簇大小加权的加权和。二者都先利用聚类结果。","steps":["OF3的评价对象是单个对象p。","OF4的评价对象是整个类Ci。","两者都以簇中心和簇间距离为基础；本课例题权重为|Cⱼ|/11，具体以题干给定权重为准。"]},{"id":"c6q9","type":"选择题","topic":"效果评价","priority":"理解","stem":"检测率与误报率分别描述什么？","options":["检测率是正常点被误报的比例，误报率是离群点被检出的比例","检测率是真正离群点被检出的比例，误报率是正常点被误判的比例","二者都等于正确分类的总比例","检测率只与簇中心有关，误报率只与k有关"],"answerIndex":1,"explanation":"检测率关注真正离群点找出了多少；误报率关注正常点被错判了多少。ROC用于观察不同阈值下二者的权衡。"},{"id":"c6q10","type":"简答题","topic":"综合辨析","priority":"必考概念","stem":"为什么不能把所有离群点直接当作异常删除？请结合检测结果和领域判断说明。","reference":"离群只表示偏离多数数据，可能由测量错误造成，也可能是真实的特殊正常行为；算法结果是可疑线索，需要核查原因并由领域专家确认。","steps":["离群点可能源于错误，也可能源于真实差异。","直接删除可能丢失重要信息，例如欺诈或特殊高收入样本。","应先标记、核查，再决定修正、保留或进一步处理。"]}]}]}</script>
+  <script>(function (root, factory) {
+  const api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  if (root) root.ReviewCore = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+
+  const ANSWER_STATUSES = new Set(["unanswered", "correct", "wrong"]);
+
+  function createState() {
+    return {
+      version: 1,
+      mastery: {},
+      answers: {},
+      wrong: {},
+      questionMastery: {}
+    };
+  }
+
+  function isObject(value) {
+    return value !== null && typeof value === "object" && !Array.isArray(value);
+  }
+
+  function normalizeState(raw) {
+    const clean = createState();
+    if (!isObject(raw)) return clean;
+
+    if (isObject(raw.mastery)) {
+      for (const [id, value] of Object.entries(raw.mastery)) {
+        if (value === true) clean.mastery[id] = true;
+      }
+    }
+
+    if (isObject(raw.answers)) {
+      for (const [id, value] of Object.entries(raw.answers)) {
+        if (!isObject(value) || !ANSWER_STATUSES.has(value.status)) continue;
+        const status = value.status === "unanswered" ? "unanswered" : value.status;
+        clean.answers[id] = {
+          status,
+          selected: typeof value.selected === "number" || typeof value.selected === "string"
+            ? value.selected
+            : null,
+          attempts: Number.isFinite(value.attempts) && value.attempts > 0
+            ? Math.floor(value.attempts)
+            : (status === "unanswered" ? 0 : 1),
+          updatedAt: Number.isFinite(value.updatedAt) ? value.updatedAt : 0
+        };
+      }
+    }
+
+    if (isObject(raw.wrong)) {
+      for (const [id, value] of Object.entries(raw.wrong)) {
+        const addedAt = isObject(value) && Number.isFinite(value.addedAt)
+          ? value.addedAt
+          : 0;
+        clean.wrong[id] = { addedAt };
+      }
+    }
+
+    if (isObject(raw.questionMastery)) {
+      for (const [id, value] of Object.entries(raw.questionMastery)) {
+        if (value === true) clean.questionMastery[id] = true;
+      }
+    }
+
+    return clean;
+  }
+
+  function allQuestions(chapters) {
+    return chapters.flatMap(function (chapter) {
+      return chapter.questions.map(function (question) {
+        return Object.assign({}, question, {
+          chapterId: chapter.id,
+          chapterNumber: chapter.number,
+          chapterTitle: chapter.title,
+          chapterLabel: "第" + ["一", "二", "三", "四", "五", "六"][chapter.number - 1] + "章"
+        });
+      });
+    });
+  }
+
+  function answerStatus(state, questionId) {
+    const answer = state.answers[questionId];
+    return answer && ANSWER_STATUSES.has(answer.status) ? answer.status : "unanswered";
+  }
+
+  function chapterStats(chapter, state) {
+    const knowledgeTotal = chapter.knowledge.length;
+    const knowledgeMastered = chapter.knowledge.filter(function (item) {
+      return state.mastery[item.id] === true;
+    }).length;
+    const questionTotal = chapter.questions.length;
+    let correct = 0;
+    let wrong = 0;
+    let answered = 0;
+    let wrongCount = 0;
+
+    for (const question of chapter.questions) {
+      const status = answerStatus(state, question.id);
+      if (status === "correct") correct += 1;
+      if (status === "wrong") wrong += 1;
+      if (status !== "unanswered") answered += 1;
+      if (state.wrong[question.id]) wrongCount += 1;
+    }
+
+    return {
+      knowledgeTotal,
+      knowledgeMastered,
+      knowledgePercent: knowledgeTotal ? Math.round(knowledgeMastered / knowledgeTotal * 100) : 0,
+      questionTotal,
+      correct,
+      wrong,
+      answered,
+      wrongCount,
+      accuracy: questionTotal ? correct / questionTotal : 0,
+      accuracyPercent: questionTotal ? Math.round(correct / questionTotal * 100) : 0,
+      answeredAccuracy: answered ? correct / answered : 0,
+      answeredAccuracyPercent: answered ? Math.round(correct / answered * 100) : 0,
+      complete: knowledgeMastered === knowledgeTotal && correct === questionTotal
+    };
+  }
+
+  function overallStats(chapters, state) {
+    let knowledgeTotal = 0;
+    let knowledgeMastered = 0;
+    let questionTotal = 0;
+    let correct = 0;
+    let answered = 0;
+    let wrongCount = 0;
+    const chaptersStats = {};
+
+    for (const chapter of chapters) {
+      const stats = chapterStats(chapter, state);
+      chaptersStats[chapter.id] = stats;
+      knowledgeTotal += stats.knowledgeTotal;
+      knowledgeMastered += stats.knowledgeMastered;
+      questionTotal += stats.questionTotal;
+      correct += stats.correct;
+      answered += stats.answered;
+      wrongCount += stats.wrongCount;
+    }
+
+    return {
+      knowledgeTotal,
+      knowledgeMastered,
+      knowledgePercent: knowledgeTotal ? Math.round(knowledgeMastered / knowledgeTotal * 100) : 0,
+      questionTotal,
+      correct,
+      answered,
+      wrongCount,
+      accuracy: questionTotal ? correct / questionTotal : 0,
+      accuracyPercent: questionTotal ? Math.round(correct / questionTotal * 100) : 0,
+      answeredAccuracy: answered ? correct / answered : 0,
+      answeredAccuracyPercent: answered ? Math.round(correct / answered * 100) : 0,
+      allComplete: knowledgeTotal > 0 &&
+        knowledgeMastered === knowledgeTotal &&
+        questionTotal > 0 &&
+        correct === questionTotal,
+      chapters: chaptersStats
+    };
+  }
+
+  function normalizeSearch(value) {
+    return String(value == null ? "" : value)
+      .normalize("NFKC")
+      .toLocaleLowerCase("zh-CN")
+      .replace(/[\s\-_–—]+/g, "");
+  }
+
+  function normalizeFillAnswer(value) {
+    return normalizeSearch(value).replace(/[。．.，,；;：:！!？?、（）()【】\[\]“”"'‘’]/g, "");
+  }
+
+  function gradeObjective(question, response) {
+    if (question.type === "选择题" || question.type === "判断题") {
+      return Number(response) === Number(question.answerIndex);
+    }
+    if (question.type === "填空题") {
+      const actual = normalizeFillAnswer(response);
+      return Array.isArray(question.acceptedAnswers) && question.acceptedAnswers.some(function (accepted) {
+        return normalizeFillAnswer(accepted) === actual;
+      });
+    }
+    return null;
+  }
+
+  function recordAnswer(state, questionId, correct, selected, now) {
+    const previous = state.answers[questionId];
+    const timestamp = Number.isFinite(now) ? now : Date.now();
+    state.answers[questionId] = {
+      status: correct ? "correct" : "wrong",
+      selected: typeof selected === "number" || typeof selected === "string" ? selected : null,
+      attempts: (previous && Number.isFinite(previous.attempts) ? previous.attempts : 0) + 1,
+      updatedAt: timestamp
+    };
+    if (!correct) {
+      if (!state.wrong[questionId]) state.wrong[questionId] = { addedAt: timestamp };
+    }
+    return state.answers[questionId];
+  }
+
+  function setMastery(state, knowledgeId, mastered) {
+    if (mastered) state.mastery[knowledgeId] = true;
+    else delete state.mastery[knowledgeId];
+  }
+
+  function setQuestionMastery(state, questionId, mastered) {
+    if (mastered) state.questionMastery[questionId] = true;
+    else delete state.questionMastery[questionId];
+  }
+
+  function removeWrong(state, questionId) {
+    delete state.wrong[questionId];
+  }
+
+  function filterQuestions(questions, filters) {
+    const options = filters || {};
+    const state = options.state || createState();
+    const query = normalizeSearch(options.query || "");
+    return questions.filter(function (question) {
+      if (options.chapter && options.chapter !== "all" && question.chapterId !== options.chapter) return false;
+      if (options.type && options.type !== "all" && question.type !== options.type) return false;
+      if (options.status && options.status !== "all") {
+        const status = answerStatus(options.state || createState(), question.id);
+        if (status !== options.status) return false;
+      }
+      if (options.wrongOnly && !state.wrong[question.id]) return false;
+      if (query && !normalizeSearch(question.stem).includes(query)) return false;
+      return true;
+    });
+  }
+
+  return {
+    createState,
+    normalizeState,
+    allQuestions,
+    answerStatus,
+    chapterStats,
+    overallStats,
+    normalizeSearch,
+    normalizeFillAnswer,
+    gradeObjective,
+    recordAnswer,
+    setMastery,
+    setQuestionMastery,
+    removeWrong,
+    filterQuestions
+  };
+});
+</script>
+  <script>(function () {
+  "use strict";
+
+  function start() {
+    const dataNode = document.getElementById("course-data");
+    const DATA = JSON.parse(dataNode.textContent);
+    const core = window.ReviewCore;
+    if (!core) throw new Error("复习状态核心未加载");
+
+    const meta = DATA.meta;
+    const chapters = DATA.chapters;
+    const chapterMap = Object.fromEntries(chapters.map(function (chapter) { return [chapter.id, chapter]; }));
+    const questions = core.allQuestions(chapters);
+    const questionMap = Object.fromEntries(questions.map(function (question) { return [question.id, question]; }));
+    const questionIndex = new Map();
+    chapters.forEach(function (chapter) {
+      chapter.questions.forEach(function (question, index) {
+        questionIndex.set(question.id, index + 1);
+      });
+    });
+
+    const CN = ["一", "二", "三", "四", "五", "六"];
+    const TYPE_OPTIONS = ["选择题", "判断题", "填空题", "简答题", "计算题"];
+    const STORAGE_KEY = meta.storageKey || "data-mining-review-v1";
+    const app = document.getElementById("app");
+    const sideNav = document.getElementById("side-nav");
+    const wrongBubble = document.getElementById("wrong-bubble");
+    const toastNode = document.getElementById("toast");
+    const completionDialog = document.getElementById("completion-dialog");
+
+    let state = loadState();
+    let storageWarningShown = false;
+    let toastTimer = null;
+    let route = parseRoute();
+    let completedBefore = core.overallStats(chapters, state).allComplete;
+
+    const ui = {
+      chapterFilter: { type: "all", status: "all", query: "" },
+      practiceFilter: { chapter: "all", type: "all", status: "all", query: "" },
+      wrongFilter: { chapter: "all", type: "all", query: "" },
+      redo: new Set()
+    };
+
+    function loadState() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        return core.normalizeState(raw ? JSON.parse(raw) : null);
+      } catch (error) {
+        return core.createState();
+      }
+    }
+
+    function saveState() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (error) {
+        if (!storageWarningShown) {
+          storageWarningShown = true;
+          toast("浏览器未允许本地存储，本次操作在刷新后可能丢失。");
+        }
+      }
+    }
+
+    function esc(value) {
+      return String(value == null ? "" : value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function chapterLabel(chapter) {
+      return "第" + CN[chapter.number - 1] + "章";
+    }
+
+    function currentStats() {
+      return core.overallStats(chapters, state);
+    }
+
+    function showToast(message) {
+      window.clearTimeout(toastTimer);
+      toastNode.textContent = message;
+      toastNode.hidden = false;
+      toastTimer = window.setTimeout(function () { toastNode.hidden = true; }, 2800);
+    }
+
+    function parseRoute() {
+      const raw = (window.location.hash || "#/").replace(/^#/, "");
+      const parts = raw.split("?")[0].split("/").filter(Boolean);
+      if (parts.length === 0) return { name: "home" };
+      if (parts[0] === "chapter" && chapterMap[parts[1]]) {
+        return { name: "chapter", chapterId: parts[1] };
+      }
+      if (parts[0] === "practice") return { name: "practice" };
+      if (parts[0] === "wrong") return { name: "wrong" };
+      if (parts[0] === "exam") return { name: "exam" };
+      return { name: "notfound" };
+    }
+
+    function goTop() {
+      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    }
+
+    function renderSidebar() {
+      const overall = currentStats();
+      sideNav.innerHTML = chapters.map(function (chapter) {
+        const stats = overall.chapters[chapter.id];
+        const active = route.name === "chapter" && route.chapterId === chapter.id;
+        return `<a class="side-link" href="#/chapter/${esc(chapter.id)}"${active ? ' aria-current="page"' : ""}>
+          <span class="side-index">${String(chapter.number).padStart(2, "0")}</span>
+          <span>${esc(chapter.title.replace(/^[^·]*·\s*/, ""))}</span>
+          <span class="side-mini" aria-hidden="true"><span style="width:${stats.knowledgePercent}%"></span></span>
+        </a>`;
+      }).join("");
+    }
+
+    function updateChrome() {
+      const overall = currentStats();
+      wrongBubble.textContent = String(overall.wrongCount);
+      wrongBubble.dataset.count = String(overall.wrongCount);
+      document.querySelectorAll("[data-nav]").forEach(function (link) {
+        const active = link.dataset.nav === route.name ||
+          (link.dataset.nav === "home" && route.name === "notfound");
+        if (active) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+      renderSidebar();
+    }
+
+    function meter(label, value, max, options) {
+      const opts = options || {};
+      const percent = max ? Math.round(value / max * 100) : 0;
+      const variant = opts.variant ? " meter--" + opts.variant : "";
+      const accessibleLabel = esc(opts.label || label);
+      return `<div class="metric">
+        <div class="metric-label"><span>${esc(label)}</span><span class="metric-value">${value}/${max}</span></div>
+        <div class="meter${variant}" role="progressbar" aria-label="${accessibleLabel}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${value}"><span style="width:${percent}%"></span></div>
+        <div class="meter-text">${percent}%${opts.extra ? " · " + esc(opts.extra) : ""}</div>
+      </div>`;
+    }
+
+    function stageMessage(overall) {
+      if (overall.allComplete) {
+        return "<strong>恭喜您已完成全部复习！</strong>知识点已全部掌握，全部练习均已答对。";
+      }
+      if (overall.knowledgeMastered === overall.knowledgeTotal && overall.correct < overall.questionTotal) {
+        return `知识点已全部掌握。练习还有 <strong>${overall.questionTotal - overall.correct}</strong> 题未答对，优先清理错题和计算题步骤。`;
+      }
+      if (overall.correct === overall.questionTotal && overall.knowledgeMastered < overall.knowledgeTotal) {
+        return `全部练习已答对，但还有 <strong>${overall.knowledgeTotal - overall.knowledgeMastered}</strong> 个知识点未勾选掌握。`;
+      }
+      const percent = overall.knowledgePercent;
+      let advice = "先从第一章建立框架，再把第二、三章的公式和计算步骤练熟。";
+      if (percent >= 70) advice = "已进入后半程，建议集中处理错题、待核实口径和第三至第五章的大题。";
+      else if (percent >= 40) advice = "复习正在推进，继续按章节完成知识卡，并用章节练习检验。";
+      else if (percent > 0) advice = "保持节奏：每看完一个知识点和例题，就勾选掌握，再做对应练习。";
+      return `当前掌握 <strong>${percent}%</strong>。${advice}`;
+    }
+
+    function overallProgressPanel(overall) {
+      return `<section class="progress-panel" aria-label="整体复习进度">
+        <div class="progress-grid">
+          ${meter("全部知识点掌握", overall.knowledgeMastered, overall.knowledgeTotal, { label: "全部知识点掌握比例" })}
+          ${meter("全部练习题答对", overall.correct, overall.questionTotal, { variant: "success", label: "全部练习题答对比例", extra: "已答 " + overall.answered + " 题" })}
+        </div>
+        <p class="stage-note" id="stage-message">${stageMessage(overall)}</p>
+      </section>`;
+    }
+
+    function chapterProgressPanel(stats) {
+      return `<section class="progress-panel" id="chapter-progress" aria-label="本章进度">
+        <div class="progress-grid">
+          ${meter("本章知识点掌握", stats.knowledgeMastered, stats.knowledgeTotal, { label: "本章知识点掌握比例" })}
+          ${meter("本章练习题答对", stats.correct, stats.questionTotal, { variant: "success", label: "本章练习题答对比例", extra: "已答 " + stats.answered + " 题" })}
+        </div>
+        <p class="meter-text">题目正确率按“答对题数 ÷ 本章总题数”计算；已作答题目中的正确率为 ${stats.answeredAccuracyPercent}%。${stats.wrongCount ? "错题集保留 " + stats.wrongCount + " 题。" : ""}</p>
+      </section>`;
+    }
+
+    function priorityTag(priority) {
+      if (!priority) return "";
+      const focus = /必考|必背|高频|录音重点/.test(priority);
+      return `<span class="tag${focus ? " tag--focus" : ""}">${esc(priority)}</span>`;
+    }
+
+    function renderBlocks(blocks) {
+      return blocks.map(function (block) {
+        if (block.type === "p") return `<div class="content-block"><p>${esc(block.text)}</p></div>`;
+        if (block.type === "ul" || block.type === "ol") {
+          const items = block.items.map(function (item) { return `<li>${esc(item)}</li>`; }).join("");
+          return `<div class="content-block"><${block.type}>${items}</${block.type}></div>`;
+        }
+        if (block.type === "formula") {
+          return `<div class="formula-box">${esc(block.text)}${block.caption ? `<span class="formula-caption">${esc(block.caption)}</span>` : ""}</div>`;
+        }
+        if (block.type === "note") return `<div class="note-box">${esc(block.text)}</div>`;
+        if (block.type === "table") {
+          const headers = block.headers.map(function (header) { return `<th scope="col">${esc(header)}</th>`; }).join("");
+          const rows = block.rows.map(function (row) {
+            return "<tr>" + row.map(function (cell) { return `<td>${esc(cell)}</td>`; }).join("") + "</tr>";
+          }).join("");
+          return `<div class="table-wrap"><table><thead><tr>${headers}</tr></thead><tbody>${rows}</tbody></table></div>`;
+        }
+        return "";
+      }).join("");
+    }
+
+    function renderSteps(steps) {
+      if (!Array.isArray(steps) || steps.length === 0) return "";
+      return `<ol class="steps">${steps.map(function (step) { return `<li>${esc(step)}</li>`; }).join("")}</ol>`;
+    }
+
+    function renderExample(example) {
+      if (!example) return "";
+      const caution = example.caution || example.note;
+      return `<aside class="example" aria-label="知识点配套例题">
+        <p class="example-title">配套例题 · 先自己动手，再核对步骤</p>
+        <p class="example-question">${esc(example.question)}</p>
+        <details>
+          <summary>查看参考答案与推导</summary>
+          ${renderSteps(example.steps)}
+          ${example.answer ? `<div class="answer-box"><strong>参考答案：</strong>${esc(example.answer)}</div>` : ""}
+          ${caution ? `<div class="caution-box"><strong>待核实 / 注意：</strong>${esc(caution)}</div>` : ""}
+        </details>
+      </aside>`;
+    }
+
+    function renderKnowledge(chapter) {
+      return chapter.knowledge.map(function (item, index) {
+        const checked = state.mastery[item.id] === true;
+        return `<article class="knowledge-card${checked ? " is-mastered" : ""}" id="${esc(item.id)}">
+          <div class="knowledge-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</div>
+          <div class="knowledge-body">
+            <div class="knowledge-head"><h3>${esc(item.title)}</h3>${priorityTag(item.priority)}</div>
+            ${renderBlocks(item.blocks)}
+            ${renderExample(item.example)}
+            <label class="mastery-toggle">
+              <input type="checkbox" data-mastery="${esc(item.id)}"${checked ? " checked" : ""}>
+              <span>我已掌握这个知识点与例题</span>
+            </label>
+          </div>
+        </article>`;
+      }).join("");
+    }
+
+    function renderHome() {
+      const overall = currentStats();
+      const continueChapter = chapters.find(function (chapter) {
+        return !overall.chapters[chapter.id].complete;
+      }) || chapters[0];
+      const wrong = overall.wrongCount;
+
+      const cards = chapters.map(function (chapter) {
+        const stats = overall.chapters[chapter.id];
+        return `<a class="chapter-card" href="#/chapter/${esc(chapter.id)}">
+          <div class="chapter-top">
+            <span class="chapter-number">CHAPTER ${String(chapter.number).padStart(2, "0")}</span>
+            ${stats.complete ? '<span class="tag tag--done">已完成</span>' : priorityTag(chapter.focus)}
+          </div>
+          <h3>${esc(chapter.title)}</h3>
+          <p>${esc(chapter.description)}</p>
+          <div class="chapter-card-stats">
+            <div class="chapter-stat-line"><span>知识点掌握</span><strong>${stats.knowledgeMastered}/${stats.knowledgeTotal} · ${stats.knowledgePercent}%</strong></div>
+            <div class="meter" role="progressbar" aria-label="${chapterLabel(chapter)}知识点掌握" aria-valuemin="0" aria-valuemax="${stats.knowledgeTotal}" aria-valuenow="${stats.knowledgeMastered}"><span style="width:${stats.knowledgePercent}%"></span></div>
+            <div class="chapter-stat-line" style="margin-top:10px"><span>练习答对</span><strong>${stats.correct}/${stats.questionTotal}</strong></div>
+            ${stats.wrongCount ? `<div class="chapter-wrong">错题集保留 ${stats.wrongCount} 题 · 可继续重做</div>` : ""}
+          </div>
+        </a>`;
+      }).join("");
+
+      const calculations = meta.exam.mustCalculate.map(function (item) {
+        const chapter = chapterMap["c" + item.chapter];
+        return `<li><strong>${chapterLabel(chapter)}：</strong>${esc(item.text)}</li>`;
+      }).join("");
+
+      app.innerHTML = `<div class="page home-page">
+        <header class="page-head">
+          <p class="eyebrow">DATA MINING · 期末复习工作簿</p>
+          <h2 class="page-title">数据挖掘</h2>
+          <p class="page-lede">按“知识卡与例题 → 章节练习 → 错题重做”的顺序复习。所有勾选、答题和错题记录只保存在当前浏览器。</p>
+          <div class="meta-row"><span class="tag tag--chapter">六章 · ${overall.knowledgeTotal} 个知识专题</span><span class="tag">${overall.questionTotal} 道练习</span><span class="tag tag--focus">第三、四、五章为必考大题重点</span></div>
+        </header>
+        ${overallProgressPanel(overall)}
+        <section class="wrong-banner" aria-label="错题入口">
+          <div><h2>${wrong ? `错题集里有 ${wrong} 道题` : "错题集目前为空"}</h2><p>答错会自动收录；重新答对后可选择移出错题集，原题的错题标记会保留到你手动移出。</p></div>
+          <a class="btn${wrong ? "" : " btn--secondary"}" href="#/wrong">${wrong ? "去重做错题" : "查看错题集"}</a>
+        </section>
+        <div class="section-head"><div><h2>六章复习导航</h2><p>每章先学知识点和例题，再完成章节练习。</p></div><a class="text-link" href="#/chapter/${esc(continueChapter.id)}">${overall.knowledgeMastered ? "继续未完成章节" : "从第一章开始"} →</a></div>
+        <div class="chapter-grid">${cards}</div>
+        <div class="section-head"><div><h2>考前优先级</h2><p>以录音划重点为准，不把自建练习当作考试真题。</p></div><a class="text-link" href="#/exam">全部公式与应试提示 →</a></div>
+        <div class="focus-grid">
+          <section class="focus-panel"><h2>计算题主线</h2><ul>${calculations}</ul></section>
+          <aside class="exam-mini"><h2>大题书写提醒</h2><p>不要只写最终数值。至少写出已知条件、所用公式、代入过程和结果；决策树、K-Means、Apriori 还要保留分配或剪枝过程。</p><a class="text-link" href="#/exam">查看必背公式与“只需看懂”清单 →</a></aside>
+        </div>
+      </div>`;
+    }
+
+    function chapterQuestionData(chapter) {
+      return chapter.questions.map(function (question) {
+        return Object.assign({}, question, {
+          chapterId: chapter.id,
+          chapterNumber: chapter.number,
+          chapterTitle: chapter.title,
+          chapterLabel: chapterLabel(chapter)
+        });
+      });
+    }
+
+    function renderChapter() {
+      const chapter = chapterMap[route.chapterId];
+      const stats = currentStats().chapters[chapter.id];
+      ui.chapterFilter = { type: "all", status: "all", query: "" };
+      app.innerHTML = `<div class="page chapter-page">
+        <nav class="breadcrumb" aria-label="面包屑"><a href="#/">数据挖掘</a> / <span>${chapterLabel(chapter)}</span></nav>
+        <header class="page-head">
+          <p class="eyebrow">${chapterLabel(chapter)} · CHAPTER ${String(chapter.number).padStart(2, "0")}</p>
+          <h2 class="page-title">${esc(chapter.title)}</h2>
+          <p class="page-lede">${esc(chapter.description)}</p>
+          <div class="meta-row"><span class="tag tag--chapter">${chapterLabel(chapter)}</span>${priorityTag(chapter.focus)}<span class="tag">${chapter.knowledge.length} 个知识专题</span><span class="tag">${chapter.questions.length} 道练习</span></div>
+        </header>
+        ${chapterProgressPanel(stats)}
+        <div class="chapter-toolbar no-print"><button class="tool-btn" type="button" data-scroll="knowledge-section">↓ 知识点与例题</button><button class="tool-btn" type="button" data-scroll="practice-section">↓ 章节练习</button><button class="tool-btn" type="button" data-action="print">打印当前章</button></div>
+        <section id="knowledge-section" aria-labelledby="knowledge-heading">
+          <div class="section-head"><div><h2 id="knowledge-heading">知识点与配套例题</h2><p>展开例题核对推导，再勾选“我已掌握”。</p></div></div>
+          <div class="knowledge-list">${renderKnowledge(chapter)}</div>
+        </section>
+        <section class="practice-section" id="practice-section" aria-labelledby="practice-heading">
+          <div class="section-head"><div><h2 id="practice-heading">章节小练习</h2><p>客观题自动判分；简答与计算题对照步骤后自评。</p></div></div>
+          <div id="filter-area">${renderFilterBar("chapter", chapter.questions.length)}</div>
+          <p class="filter-result" id="filter-result" aria-live="polite"></p>
+          <div class="question-list" id="question-list"></div>
+        </section>
+        <nav class="pager" aria-label="章节翻页">
+          ${chapter.number > 1 ? `<a href="#/chapter/c${chapter.number - 1}"><span>上一章</span><strong>第${CN[chapter.number - 2]}章 · ${esc(chapterMap["c" + (chapter.number - 1)].title)}</strong></a>` : '<span></span>'}
+          ${chapter.number < 6 ? `<a href="#/chapter/c${chapter.number + 1}"><span>下一章</span><strong>第${CN[chapter.number]}章 · ${esc(chapterMap["c" + (chapter.number + 1)].title)}</strong></a>` : `<a href="#/exam"><span>复习完成后</span><strong>查看公式与应试提示 →</strong></a>`}
+        </nav>
+      </div>`;
+      refreshQuestionArea();
+    }
+
+    function typeOptions(selected) {
+      return TYPE_OPTIONS.map(function (type) {
+        return `<option value="${esc(type)}"${selected === type ? " selected" : ""}>${esc(type)}</option>`;
+      }).join("");
+    }
+
+    function chapterOptions(selected) {
+      return chapters.map(function (chapter) {
+        return `<option value="${esc(chapter.id)}"${selected === chapter.id ? " selected" : ""}>${chapterLabel(chapter)} · ${esc(chapter.title)}</option>`;
+      }).join("");
+    }
+
+    function renderFilterBar(scope, total) {
+      let filters;
+      if (scope === "chapter") filters = ui.chapterFilter;
+      else if (scope === "wrong") filters = ui.wrongFilter;
+      else filters = ui.practiceFilter;
+
+      const idPrefix = "filter-" + scope;
+      const chapterField = scope !== "chapter" ? `<div class="field"><label for="${idPrefix}-chapter">章节</label><select id="${idPrefix}-chapter" data-filter="chapter"><option value="all"${filters.chapter === "all" ? " selected" : ""}>全部章节</option>${chapterOptions(filters.chapter)}</select></div>` : "";
+      const statusField = scope !== "wrong" ? `<div class="field"><label for="${idPrefix}-status">答题状态</label><select id="${idPrefix}-status" data-filter="status"><option value="all"${filters.status === "all" ? " selected" : ""}>全部状态</option>${[["unanswered", "未做"], ["correct", "已答对"], ["wrong", "答错"]].map(function (item) { return `<option value="${item[0]}"${filters.status === item[0] ? " selected" : ""}>${item[1]}</option>`; }).join("")}</select></div>` : "";
+
+      return `<div class="filter-bar" role="search" aria-label="题目筛选">
+        ${chapterField}
+        <div class="field"><label for="${idPrefix}-type">题型</label><select id="${idPrefix}-type" data-filter="type"><option value="all"${filters.type === "all" ? " selected" : ""}>全部题型</option>${typeOptions(filters.type)}</select></div>
+        ${statusField}
+        <div class="field search-field"><label for="${idPrefix}-query">题干关键词</label><input id="${idPrefix}-query" type="search" data-filter="query" value="${esc(filters.query)}" placeholder="例如：信息增益、K-Means、支持度"></div>
+      </div>`;
+    }
+
+    function questionContext() {
+      if (route.name === "chapter") {
+        const chapter = chapterMap[route.chapterId];
+        return {
+          scope: "chapter",
+          all: chapterQuestionData(chapter),
+          filters: ui.chapterFilter,
+          emptyTitle: "本章没有符合筛选条件的题目",
+          emptyText: "可以更换题型、答题状态或题干关键词。"
+        };
+      }
+      if (route.name === "wrong") {
+        return {
+          scope: "wrong",
+          all: questions,
+          filters: ui.wrongFilter,
+          wrongOnly: true,
+          emptyTitle: "错题集还是空的",
+          emptyText: "练习答错后会自动收录到这里。已经移出的题不会继续显示，但答题记录仍保留。"
+        };
+      }
+      return {
+        scope: "practice",
+        all: questions,
+        filters: ui.practiceFilter,
+        emptyTitle: "没有符合条件的题目",
+        emptyText: "尝试调整章节、题型、答题状态，或更换题干关键词。"
+      };
+    }
+
+    function refreshQuestionArea() {
+      const listNode = document.getElementById("question-list");
+      const resultNode = document.getElementById("filter-result");
+      if (!listNode || !resultNode) return;
+      const context = questionContext();
+      const filtered = core.filterQuestions(context.all, {
+        chapter: context.scope === "chapter" ? route.chapterId : context.filters.chapter,
+        type: context.filters.type,
+        status: context.filters.status,
+        query: context.filters.query,
+        state: state,
+        wrongOnly: context.wrongOnly === true
+      });
+
+      const baseCount = context.wrongOnly
+        ? context.all.filter(function (question) { return state.wrong[question.id]; }).length
+        : context.all.length;
+      resultNode.textContent = `显示 ${filtered.length} 题 / ${context.wrongOnly ? "错题集共 " + baseCount + " 题" : "本题库范围共 " + baseCount + " 题"}`;
+
+      if (filtered.length === 0) {
+        const noWrongAtAll = context.wrongOnly && baseCount === 0;
+        listNode.innerHTML = `<div class="empty-state">
+          <h3>${noWrongAtAll ? context.emptyTitle : "没有符合筛选条件的题目"}</h3>
+          <p>${noWrongAtAll ? context.emptyText : context.emptyText}</p>
+          ${noWrongAtAll ? '<a class="btn" href="#/practice">去题库做练习</a>' : '<button class="btn btn--secondary" type="button" data-action="clear-filters">清除筛选条件</button>'}
+        </div>`;
+        return;
+      }
+      listNode.innerHTML = filtered.map(function (question) { return renderQuestion(question, context.scope); }).join("");
+    }
+
+    function correctAnswerText(question) {
+      if (question.type === "选择题" || question.type === "判断题") {
+        const index = Number(question.answerIndex);
+        return String.fromCharCode(65 + index) + ". " + question.options[index];
+      }
+      if (question.type === "填空题") {
+        return (question.acceptedAnswers || []).join(" / ");
+      }
+      return question.reference || "见参考答案";
+    }
+
+    function renderQuestion(question, scope) {
+      const answer = state.answers[question.id];
+      const status = core.answerStatus(state, question.id);
+      const isWrong = Boolean(state.wrong[question.id]);
+      const isRedo = ui.redo.has(question.id);
+      const showResult = status !== "unanswered" && !isRedo;
+      const isObjective = ["选择题", "判断题", "填空题"].includes(question.type);
+      const number = questionIndex.get(question.id);
+      const selected = answer ? answer.selected : null;
+      const cardClass = "question-card" + (isWrong ? " is-wrong" : status === "correct" ? " is-correct" : "");
+      const masteredQuestion = state.questionMastery[question.id] === true;
+
+      let answerArea = "";
+      if (question.type === "选择题" || question.type === "判断题") {
+        const options = question.options.map(function (option, index) {
+          const checked = showResult ? Number(selected) === index : false;
+          return `<label class="option"><input type="radio" name="answer" value="${index}"${checked ? " checked" : ""}${showResult ? " disabled" : ""}><span>${String.fromCharCode(65 + index)}. ${esc(option)}</span></label>`;
+        }).join("");
+        answerArea = `<form class="answer-form" data-question="${esc(question.id)}">
+          <fieldset class="options"><legend>${esc(question.type)}选项</legend>${options}</fieldset>
+          ${showResult ? "" : '<button class="btn" type="submit">提交答案</button>'}
+        </form>`;
+      } else if (question.type === "填空题") {
+        answerArea = showResult
+          ? `<p><strong>你的答案：</strong>${esc(selected || "未填写")}</p>`
+          : `<form class="answer-form" data-question="${esc(question.id)}"><div class="fill-wrap"><label for="fill-${esc(question.id)}" class="tag">填写答案</label><input class="fill-input" id="fill-${esc(question.id)}" name="fill" type="text" autocomplete="off" placeholder="输入后提交" value=""><button class="btn" type="submit">提交答案</button></div></form>`;
+      } else if (!showResult) {
+        answerArea = `<details class="answer-details"><summary>查看参考答案与分步解析</summary>${renderReference(question)}
+          <div class="subjective-actions"><p>请对照步骤诚实自评；自评“答错”会自动进入错题集。</p><div class="btn-row"><button class="btn btn--small" type="button" data-self-grade="correct" data-question="${esc(question.id)}">我答对了</button><button class="btn btn--small btn--secondary" type="button" data-self-grade="wrong" data-question="${esc(question.id)}">我答错了</button></div></div>
+        </details>`;
+      }
+
+      let feedback = "";
+      if (showResult) {
+        const correct = status === "correct";
+        if (isObjective) {
+          feedback = `<div class="feedback ${correct ? "feedback--correct" : "feedback--wrong"}" data-feedback-for="${esc(question.id)}" tabindex="-1">
+            <h4>${correct ? "✓ 回答正确" : "× 回答错误"}</h4>
+            ${!correct ? `<p><strong>正确答案：</strong>${esc(correctAnswerText(question))}</p>` : ""}
+            <p>${esc(question.explanation || "")}</p>
+            ${isWrong && !correct ? "<p>已自动收录到错题集。可查看解析后点击“再做一次”。</p>" : ""}
+            ${isWrong && correct ? "<p>本题已订正，但仍保留在错题集中；可手动移出。</p>" : ""}
+          </div>`;
+        } else {
+          feedback = `<div class="feedback ${correct ? "feedback--correct" : "feedback--wrong"}" data-feedback-for="${esc(question.id)}" tabindex="-1">
+            <h4>${correct ? "✓ 已自评答对" : "× 已自评答错"}</h4>
+            <p>${!correct ? "本题已自动收录到错题集。请按步骤重新推导，再点击“再做一次”。" : "已记录为答对。计算或简答题以你刚才的诚实自评为依据。"}</p>
+          </div>
+          <div class="reference-box"><h4>参考答案与分步解析</h4>${renderSteps(question.steps)}<p><strong>参考答案：</strong>${esc(question.reference)}</p>${question.explanation ? `<p>${esc(question.explanation)}</p>` : ""}</div>`;
+        }
+      }
+
+      const wrongActions = isWrong && status === "correct" ? `<div class="btn-row">
+        <button class="btn btn--small btn--secondary" type="button" data-remove-wrong="${esc(question.id)}" data-mark-mastered="false">移出错题集</button>
+        <button class="btn btn--small" type="button" data-remove-wrong="${esc(question.id)}" data-mark-mastered="true">标记本题已掌握并移出</button>
+      </div>` : "";
+
+      const redoAction = showResult ? `<button class="btn btn--ghost btn--small" type="button" data-redo="${esc(question.id)}">再做一次</button>` : "";
+      const masteredNote = masteredQuestion ? '<span class="question-mastered-note">✓ 已标记本题掌握</span>' : "";
+
+      return `<article class="${cardClass}" data-question-card="${esc(question.id)}">
+        <div class="question-head">
+          <span class="q-number">${question.chapterNumber}-${number}</span>
+          <span class="tag tag--chapter">${esc(question.chapterLabel)}</span>
+          <span class="tag">${esc(question.type)}</span>
+          <span class="tag">${esc(question.topic)}</span>
+          ${priorityTag(question.priority)}
+          ${isWrong ? '<span class="tag tag--wrong">错题</span>' : ""}
+          ${isWrong && status === "correct" ? '<span class="tag tag--done">已订正</span>' : ""}
+        </div>
+        <p class="q-stem">${esc(question.stem)}</p>
+        ${answerArea}
+        ${feedback}
+        <div class="btn-row">${redoAction}${masteredNote}</div>
+        ${wrongActions}
+      </article>`;
+    }
+
+    function renderReference(question) {
+      return `${renderSteps(question.steps)}<div class="answer-box"><strong>参考答案：</strong>${esc(question.reference)}</div>${question.explanation ? `<p>${esc(question.explanation)}</p>` : ""}`;
+    }
+
+    function renderPractice() {
+      const total = questions.length;
+      app.innerHTML = `<div class="page practice-page">
+        <header class="page-head">
+          <p class="eyebrow">QUESTION BANK · 全题库检索</p>
+          <h2 class="page-title">练习题库</h2>
+          <p class="page-lede">章节、题型和答题状态可以组合筛选，也可以直接搜索题干关键词。每道题都保留所属章节与题型标签。</p>
+          <div class="meta-row"><span class="tag tag--chapter">${total} 道题</span><span class="tag">客观题自动判分</span><span class="tag">简答 / 计算题分步自评</span></div>
+        </header>
+        <div id="filter-area">${renderFilterBar("practice", total)}</div>
+        <p class="filter-result" id="filter-result" aria-live="polite"></p>
+        <div class="question-list" id="question-list"></div>
+      </div>`;
+      refreshQuestionArea();
+    }
+
+    function renderWrong() {
+      const count = currentStats().wrongCount;
+      app.innerHTML = `<div class="page wrong-page">
+        <header class="page-head">
+          <p class="eyebrow">WRONG QUESTIONS · 错题重做</p>
+          <h2 class="page-title">错题集</h2>
+          <p class="page-lede">答错自动收录，答对后仍会保留“已订正”和错题标记，直到你手动移出。可按章节、题型筛选并重新作答。</p>
+          <div class="meta-row"><span class="tag tag--wrong">${count} 道保留错题</span><span class="tag">重做不影响历史尝试次数</span></div>
+        </header>
+        <div id="filter-area">${renderFilterBar("wrong", count)}</div>
+        <p class="filter-result" id="filter-result" aria-live="polite"></p>
+        <div class="question-list" id="question-list"></div>
+      </div>`;
+      refreshQuestionArea();
+    }
+
+    function renderExam() {
+      const overview = meta.exam.overview.map(function (item) { return `<li>${esc(item)}</li>`; }).join("");
+      const calculate = meta.exam.mustCalculate.map(function (item) {
+        return `<li><strong>第${CN[item.chapter - 1]}章：</strong>${esc(item.text)}</li>`;
+      }).join("");
+      const understand = meta.exam.understandOnly.map(function (item) { return `<li>${esc(item)}</li>`; }).join("");
+      const sourceNotes = meta.exam.sourceNotes.map(function (item) { return `<li>${esc(item)}</li>`; }).join("");
+      const formulas = chapters.map(function (chapter) {
+        const items = meta.exam.formulas.filter(function (formula) { return formula.chapter === chapter.number; });
+        if (!items.length) return "";
+        return `<section class="formula-group"><h3>${chapterLabel(chapter)} · ${esc(chapter.title)}</h3><div class="formula-list">${items.map(function (item) {
+          return `<div class="formula-item"><strong>${esc(item.name)}</strong><code>${esc(item.formula)}</code></div>`;
+        }).join("")}</div></section>`;
+      }).join("");
+
+      app.innerHTML = `<div class="page exam-page">
+        <header class="page-head">
+          <p class="eyebrow">EXAM BRIEF · 应试提示与公式</p>
+          <h2 class="page-title">应试提示与必背公式</h2>
+          <p class="page-lede">先掌握第三、四、五章的大题流程，再用第二章和第六章的公式题巩固。标记“待核实”的内容不要当成教师已确认的唯一答案。</p>
+          <div class="meta-row"><button class="btn btn--secondary btn--small" type="button" data-action="print">打印本页</button></div>
+        </header>
+        <div class="exam-grid">
+          <section class="info-panel"><h2>考试与答题提醒</h2><ul>${overview}</ul></section>
+          <section class="info-panel"><h2>必考计算范围</h2><ul>${calculate}</ul></section>
+          <section class="info-panel"><h2>只需看懂 / 降低准备优先级</h2><ul>${understand}</ul></section>
+          <section class="info-panel"><h2>计算过程自查</h2><ol><li>先写已知量、样本数和阈值。</li><li>写出公式及每个符号的含义。</li><li>保留代入、分支、计数或质心求和。</li><li>最后写结果，并按题目要求判断类别、簇或规则强弱。</li><li>遇到PPT数值不一致，保留正确核算与“待核实”，不要擅自编造教师口径。</li></ol></section>
+          <section class="info-panel info-panel--wide"><h2>核心公式速查</h2><div class="formula-groups">${formulas}</div></section>
+          <section class="info-panel info-panel--wide"><h2>素材范围与数值疑义说明</h2><ul class="source-note">${sourceNotes}</ul></section>
+        </div>
+      </div>`;
+    }
+
+    function renderNotFound() {
+      app.innerHTML = `<div class="empty-state"><h2>没有找到这个页面</h2><p>请返回六章首页继续复习。</p><a class="btn" href="#/">返回首页</a></div>`;
+    }
+
+    function renderRoute() {
+      route = parseRoute();
+      if (route.name === "home") renderHome();
+      else if (route.name === "chapter") renderChapter();
+      else if (route.name === "practice") renderPractice();
+      else if (route.name === "wrong") renderWrong();
+      else if (route.name === "exam") renderExam();
+      else renderNotFound();
+      updateChrome();
+    }
+
+    function afterProgressMutation() {
+      saveState();
+      updateChrome();
+      const overall = currentStats();
+      if (overall.allComplete && !completedBefore) showCompletion();
+      completedBefore = overall.allComplete;
+    }
+
+    function showCompletion() {
+      if (completionDialog && typeof completionDialog.showModal === "function") {
+        if (!completionDialog.open) completionDialog.showModal();
+      } else {
+        showToast("恭喜您已完成全部复习！");
+      }
+    }
+
+    function clearCurrentFilters() {
+      let filters;
+      if (route.name === "chapter") filters = ui.chapterFilter;
+      else if (route.name === "wrong") filters = ui.wrongFilter;
+      else filters = ui.practiceFilter;
+      Object.keys(filters).forEach(function (key) {
+        if (key === "query") filters[key] = "";
+        else filters[key] = "all";
+      });
+      renderRoute();
+    }
+
+    document.addEventListener("change", function (event) {
+      const target = event.target;
+      if (target.matches("[data-mastery]")) {
+        const id = target.dataset.mastery;
+        core.setMastery(state, id, target.checked);
+        const card = target.closest(".knowledge-card");
+        if (card) card.classList.toggle("is-mastered", target.checked);
+        const chapter = chapterMap[route.chapterId];
+        if (chapter && route.name === "chapter") {
+          const panel = document.getElementById("chapter-progress");
+          if (panel) panel.outerHTML = chapterProgressPanel(currentStats().chapters[chapter.id]);
+        }
+        afterProgressMutation();
+        return;
+      }
+
+      if (target.matches("[data-filter]")) {
+        const key = target.dataset.filter;
+        let filters;
+        if (route.name === "chapter") filters = ui.chapterFilter;
+        else if (route.name === "wrong") filters = ui.wrongFilter;
+        else filters = ui.practiceFilter;
+        filters[key] = target.value;
+        refreshQuestionArea();
+      }
+    });
+
+    document.addEventListener("input", function (event) {
+      const target = event.target;
+      if (target.matches('[data-filter="query"]')) {
+        let filters;
+        if (route.name === "chapter") filters = ui.chapterFilter;
+        else if (route.name === "wrong") filters = ui.wrongFilter;
+        else filters = ui.practiceFilter;
+        filters.query = target.value;
+        refreshQuestionArea();
+      }
+    });
+
+    document.addEventListener("submit", function (event) {
+      const form = event.target;
+      if (!form.matches(".answer-form")) return;
+      event.preventDefault();
+      const qid = form.dataset.question;
+      const question = questionMap[qid];
+      if (!question) return;
+      let response;
+      if (question.type === "填空题") {
+        response = form.querySelector('input[name="fill"]').value.trim();
+        if (!response) { showToast("请先填写答案。"); return; }
+      } else {
+        const selectedOption = Array.from(form.querySelectorAll('input[name="answer"]')).find(function (input) { return input.checked; });
+        if (!selectedOption) { showToast("请先选择一个答案。"); return; }
+        response = Number(selectedOption.value);
+      }
+      const correct = core.gradeObjective(question, response);
+      core.recordAnswer(state, qid, correct, response);
+      ui.redo.delete(qid);
+      refreshQuestionArea();
+      afterProgressMutation();
+      const feedback = document.querySelector(`[data-feedback-for="${qid}"]`);
+      if (feedback) feedback.focus({ preventScroll: true });
+    });
+
+    document.addEventListener("click", function (event) {
+      const target = event.target.closest("button, a");
+      if (!target) return;
+
+      if (target.matches("[data-self-grade]")) {
+        const qid = target.dataset.question;
+        const correct = target.dataset.selfGrade === "correct";
+        core.recordAnswer(state, qid, correct, null);
+        ui.redo.delete(qid);
+        refreshQuestionArea();
+        afterProgressMutation();
+        const feedback = document.querySelector(`[data-feedback-for="${qid}"]`);
+        if (feedback) feedback.focus({ preventScroll: true });
+        return;
+      }
+
+      if (target.matches("[data-redo]")) {
+        ui.redo.add(target.dataset.redo);
+        refreshQuestionArea();
+        const card = document.querySelector(`[data-question-card="${target.dataset.redo}"]`);
+        if (card) {
+          const input = card.querySelector("input, button");
+          if (input) input.focus({ preventScroll: true });
+        }
+        return;
+      }
+
+      if (target.matches("[data-remove-wrong]")) {
+        const qid = target.dataset.removeWrong;
+        core.removeWrong(state, qid);
+        if (target.dataset.markMastered === "true") core.setQuestionMastery(state, qid, true);
+        saveState();
+        refreshQuestionArea();
+        updateChrome();
+        showToast("已移出错题集，答题记录仍保留。");
+        return;
+      }
+
+      if (target.matches('[data-action="print"]')) {
+        window.print();
+        return;
+      }
+
+      if (target.matches('[data-action="clear-filters"]')) {
+        clearCurrentFilters();
+        return;
+      }
+
+      if (target.matches("[data-scroll]")) {
+        const node = document.getElementById(target.dataset.scroll);
+        if (node) node.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+
+      if (target.id === "completion-close") {
+        completionDialog.close();
+        return;
+      }
+
+      if (target.matches('a[href^="#"]') && target.getAttribute("href") === "#main-content") {
+        event.preventDefault();
+        const main = document.getElementById("main-content");
+        main.focus();
+        main.scrollIntoView({ block: "start" });
+      }
+    });
+
+    window.addEventListener("hashchange", function () {
+      renderRoute();
+      goTop();
+    });
+
+    renderRoute();
+  }
+
+  try {
+    start();
+  } catch (error) {
+    console.error("数据挖掘复习网站初始化失败：", error);
+    const app = document.getElementById("app");
+    if (app) {
+      app.innerHTML = '<div class="empty-state"><h2>页面交互暂时无法启动</h2><p>请使用最新版浏览器重新打开文件。浏览器禁用脚本时，可查看页面底部的完整课程内容；本地进度功能需要启用 JavaScript。</p></div>';
+    }
+  }
+})();
+</script>
+</body>
+</html>

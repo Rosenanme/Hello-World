@@ -1,0 +1,15 @@
+{
+  "name": "datamining-review-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "《数据挖掘》六章离线复习网站的可维护源码与构建脚本",
+  "scripts": {
+    "build": "python3 build.py",
+    "test:core": "node test_review_core.js",
+    "test:dom": "node test_dom_runtime.js",
+    "test": "npm run test:core && npm run test:dom"
+  },
+  "devDependencies": {
+    "linkedom": "^0.18.12"
+  }
+}

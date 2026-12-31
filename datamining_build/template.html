@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="数据挖掘期末复习：六章知识点、例题、章节练习、错题重做与本地进度保存。">
+  <title>数据挖掘 · 期末复习网站</title>
+  <style>__STYLES__</style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <div hidden aria-hidden="true"><span id="/"></span><span id="/practice"></span><span id="/wrong"></span><span id="/exam"></span></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#/" aria-label="数据挖掘复习首页">
+        <span class="brand-mark" aria-hidden="true">DM</span>
+        <span class="brand-text">
+          <h1 class="brand-title">数据挖掘</h1>
+          <span class="brand-subtitle">期末复习 · 知识例题 / 章节练习 / 错题重做</span>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="主导航">
+        <a class="nav-link" href="#/" data-nav="home">首页</a>
+        <a class="nav-link" href="#/practice" data-nav="practice">题库</a>
+        <a class="nav-link" href="#/wrong" data-nav="wrong">错题<span class="count-bubble" id="wrong-bubble" data-count="0">0</span></a>
+        <a class="nav-link" href="#/exam" data-nav="exam">公式与提示</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" aria-label="六章章节导航">
+      <p class="side-label">复习章节</p>
+      <nav class="side-nav" id="side-nav"></nav>
+      <div class="side-tools">
+        <p>进度自动保存在当前浏览器。</p>
+        <a class="text-link" href="#/exam">考前公式与范围说明 →</a>
+      </div>
+    </aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div id="app"></div>
+      <noscript>
+        <div class="noscript">
+          <h2>无脚本阅读模式</h2>
+          <p>当前浏览器未启用 JavaScript，因此不能使用勾选、答题、筛选和本地保存。以下保留完整知识点、例题、练习与参考答案；启用 JavaScript 后可使用全部交互。</p>
+          __NOSCRIPT_CONTENT__
+        </div>
+      </noscript>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner"><span>数据挖掘 · 六章期末复习工作簿</span><span>进度仅存储于本机浏览器 · 清除浏览器数据会删除记录</span></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog class="completion-dialog" id="completion-dialog" aria-labelledby="completion-title">
+    <div class="completion-inner">
+      <div class="completion-mark" aria-hidden="true">✓</div>
+      <h2 id="completion-title">恭喜您已完成全部复习！</h2>
+      <p>全部知识点均已勾选掌握，全部练习题均已答对。错题集是否移出不影响完成判定。</p>
+      <button class="btn" id="completion-close" type="button">继续巩固</button>
+    </div>
+  </dialog>
+
+  <script id="course-data" type="application/json">__COURSE_DATA__</script>
+  <script>__REVIEW_CORE__</script>
+  <script>__APP_JS__</script>
+</body>
+</html>

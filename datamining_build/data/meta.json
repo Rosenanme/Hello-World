@@ -1,0 +1,120 @@
+{
+  "title": "数据挖掘",
+  "subtitle": "期末复习 · 六章知识、例题与分章练习",
+  "storageKey": "data-mining-review-v1",
+  "exam": {
+    "overview": [
+      "填空、判断等客观题约 30 分，计算题是主要分值来源。",
+      "必考大题重点：第三章分类、第四章聚类、第五章关联分析；第二章和第六章也有公式计算。",
+      "计算题不能只写结果，要写清已知、公式、代入和结果；结果有误但过程正确仍可能得到部分步骤分。",
+      "问答题答到得分点即可，不会的内容不要堆砌无关文字。"
+    ],
+    "mustCalculate": [
+      {
+        "chapter": 2,
+        "text": "中位数、中列数、众数；Min-Max；欧氏、曼哈顿、余弦、Jaccard"
+      },
+      {
+        "chapter": 3,
+        "text": "信息熵、信息增益、信息增益率、Gini；朴素贝叶斯、KNN；P/R/F1"
+      },
+      {
+        "chapter": 4,
+        "text": "K-Means 每轮分配与质心更新；一趟聚类"
+      },
+      {
+        "chapter": 5,
+        "text": "支持度、置信度、强规则判定、Apriori 频繁项集生成"
+      },
+      {
+        "chapter": 6,
+        "text": "OF1～OF4 的距离、密度和加权计算逻辑"
+      }
+    ],
+    "understandOnly": [
+      "z-score 规范化：能看懂，不要求背公式。",
+      "Canberra 距离、Pearson 相关系数：能看懂。",
+      "回归：只考概念与应用场景，不考大题。",
+      "层次聚类：理解聚合与分裂，不要求具体计算。",
+      "Chameleon 等基于图的聚类：计算量大，考查概率很低。",
+      "基于统计的离群点检测：只掌握基本思路。"
+    ],
+    "formulas": [
+      {
+        "chapter": 2,
+        "name": "Min-Max 规范化",
+        "formula": "x′ = (x − min_f) / (max_f − min_f)"
+      },
+      {
+        "chapter": 2,
+        "name": "余弦相似度",
+        "formula": "cos(p,q) = (p·q) / (‖p‖₂ ‖q‖₂) = Σpᵢqᵢ / sqrt(Σpᵢ² · Σqᵢ²)"
+      },
+      {
+        "chapter": 2,
+        "name": "欧氏距离",
+        "formula": "d₂(p,q) = sqrt(Σᵢ (pᵢ − qᵢ)²)"
+      },
+      {
+        "chapter": 2,
+        "name": "曼哈顿距离",
+        "formula": "d₁(p,q) = Σᵢ |pᵢ − qᵢ|"
+      },
+      {
+        "chapter": 2,
+        "name": "Jaccard 系数",
+        "formula": "J(p,q) = n₁₁ / (n₁₁ + n₁₀ + n₀₁)；不计 n₀₀"
+      },
+      {
+        "chapter": 3,
+        "name": "信息熵",
+        "formula": "Entropy(S) = −Σⱼ pⱼ log₂ pⱼ"
+      },
+      {
+        "chapter": 3,
+        "name": "信息增益",
+        "formula": "Gain(S,A) = Entropy(S) − Σᵥ (|Sᵥ|/|S|) Entropy(Sᵥ)"
+      },
+      {
+        "chapter": 3,
+        "name": "信息增益率",
+        "formula": "GainRatio(S,A) = Gain(S,A) / SplitE(S,A)"
+      },
+      {
+        "chapter": 3,
+        "name": "Gini 系数",
+        "formula": "Gini(t) = 1 − Σⱼ pⱼ²"
+      },
+      {
+        "chapter": 5,
+        "name": "支持度",
+        "formula": "s(X→Y) = σ(X∪Y) / |T|"
+      },
+      {
+        "chapter": 5,
+        "name": "置信度",
+        "formula": "c(X→Y) = σ(X∪Y) / σ(X)"
+      },
+      {
+        "chapter": 6,
+        "name": "OF1",
+        "formula": "OF1(x,k) = k 个最近邻距离的均值"
+      },
+      {
+        "chapter": 6,
+        "name": "OF2",
+        "formula": "OF2(x) = 邻域平均密度 / density(x)；density(x) = 近邻平均距离的倒数"
+      },
+      {
+        "chapter": 6,
+        "name": "OF3 / OF4",
+        "formula": "OF3(p)=Σⱼ(|Cⱼ|/N)d(p,cⱼ)；OF4(Cᵢ)=Σ(j≠i)(|Cⱼ|/N)d(cᵢ,cⱼ)。N为对象总数；本课PPT的OF3首项权重疑为笔误，考试以题干给定权重为准。"
+      }
+    ],
+    "sourceNotes": [
+      "网站依据本轮可读取的录音、10 张照片、2 段课件视频及用户提供的详细复习提纲整理，不声称包含未提供的第 1～12 章教材全文。",
+      "例题中的自建数字仅用于练习公式，不代表新的考试真题或老师划定的新范围。",
+      "素材中 2-8、3-2、3-5、6-1、6-3、6-4 等位置存在 PPT 数值、坐标或权重不完全一致的情况。解析优先按公式正确核算；无法唯一确定的课堂口径标记为「待核实」，不把疑似笔误当成确定结论。"
+    ]
+  }
+}
